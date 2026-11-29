@@ -303,3 +303,10 @@ test('Omnibus od zewnętrznego sprzedawcy nie tworzy okazji', async () => {
   await checkAll(db2, f, { feed: async () => '', page: async () => mm(false) });
   assert.equal(dealOf(collectItems(db2, f)[0], Date.now(), 4)!.kind, 'omnibus'); // od samego sklepu — tak
 });
+
+test('perełka wymaga też kwoty: −30% z 40 zł to okazja, ale nie perełka', async () => {
+  const { db } = await run([[28, 40]]);
+  const d = dealOf(collectItems(db, file())[0], Date.UTC(2026, 10, 2), 4)!;
+  assert.equal(Math.round(d.pct), 30);
+  assert.equal(d.gem, false);
+});

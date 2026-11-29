@@ -40,7 +40,7 @@ Okazja wymaga co najmniej jednego z trzech **uczciwych powodów** (szczegóły n
 | Taniej niż gdzie indziej | następna najtańsza oferta tego samego produktu u **samego sklepu** (oferty zewnętrznych sprzedawców nie są odniesieniem) | ≥ 8% | „w Sklepie Y: X zł” (bez przekreślenia) |
 
 - **Indeks 0–100**: 3 pkt za 1% największej obniżki, +20 za najniższą cenę od 90 dni, +8 za każdy dodatkowy powód.
-- **Perełka**: oszczędność ≥ 25%. Najmocniejsza jest „Perełką dnia” na górze strony.
+- **Perełka**: oszczędność ≥ 25% i ≥ 40 zł. Najmocniejsza jest „Perełką dnia” na górze strony.
 - Ceny odniesienia są brane tylko z bloku **produktu z danej strony**, a nie z produktów polecanych (testy w `test/core.test.ts`).
 - Oferty zewnętrznych sprzedawców MediaMarkt (marketplace) są pokazywane z podpisem „sprzedawca: …”.
 

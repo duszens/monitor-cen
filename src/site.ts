@@ -107,6 +107,8 @@ export interface Deal {
   gem: boolean;
 }
 export const GEM_PCT = 25;
+/** …i co najmniej tyle złotych oszczędności — 25% z 30 zł to jeszcze nie perełka. */
+export const GEM_MIN_SAVE = 40;
 
 /** Najlepsza (najniższa dostępna) cena produktu w czasie — każdy pomiar dowolnego sklepu to punkt osi. */
 export function bestTimeline(offers: Offer[]): PricePoint[] {
@@ -172,7 +174,7 @@ export function dealOf(it: Item, nowMs: number, minHistory = 4): Deal | null {
   const last90 = tl.filter((p) => Date.parse(p.at) >= nowMs - 90 * DAY);
   const lowest90 = last90.length >= minHistory && cur <= Math.min(...last90.map((p) => p.price));
   const score = Math.min(100, Math.round(main.pct * 3 + (lowest90 ? 20 : 0) + (reasons.length - 1) * 8));
-  return { kind: main.kind, ref: main.ref, refLabel: main.label, pct: main.pct, save: main.ref - cur, score, since, lowest90, cheaperThan: others.length, reasons, gem: main.pct >= GEM_PCT };
+  return { kind: main.kind, ref: main.ref, refLabel: main.label, pct: main.pct, save: main.ref - cur, score, since, lowest90, cheaperThan: others.length, reasons, gem: main.pct >= GEM_PCT && main.ref - cur >= GEM_MIN_SAVE };
 }
 
 /** Najniższa cena w oknie dni (wszystkie sklepy). */
@@ -566,7 +568,7 @@ export function buildSite(db: Db, file: ProductsFile, opts: SiteOpts): Map<strin
 <p class="nores" id="nores" role="status"></p>`;
 
     const gemsHtml = gems.length > 1
-      ? `<section><div class="sec"><h2>Perełki</h2><span class="note">Oszczędność co najmniej ${GEM_PCT}%</span></div>
+      ? `<section><div class="sec"><h2>Perełki</h2><span class="note">Oszczędność co najmniej ${GEM_PCT}% i ${GEM_MIN_SAVE} zł</span></div>
 <div class="gems">${gems.slice(1, cat ? 13 : 10).map((it) => gemCard(it, deals.get(it)!, root)).join('\n')}</div></section>`
       : '';
 
@@ -686,7 +688,7 @@ ${ds.length ? `<section><div class="sec"><h2>Okazje w ${esc(shop)}</h2></div><ul
   <div class="k-shops"><dt>Taniej niż gdzie indziej</dt><dd>Ten sam produkt w innym sklepie kosztuje co najmniej 8% więcej. To nie jest obniżka, tylko porównanie, więc nie przekreślamy tej ceny.</dd></div>
 </dl>
 <h2>Indeks okazji i perełki</h2>
-<p>Indeks (0–100) to 3 punkty za każdy procent największej obniżki, 20 punktów, gdy cena jest najniższa od 90 dni, i 8 punktów za każdy dodatkowy powód. <b>Perełka</b> to okazja z oszczędnością co najmniej ${GEM_PCT}%.</p>
+<p>Indeks (0–100) to 3 punkty za każdy procent największej obniżki, 20 punktów, gdy cena jest najniższa od 90 dni, i 8 punktów za każdy dodatkowy powód. <b>Perełka</b> to okazja z oszczędnością co najmniej ${GEM_PCT}% i ${GEM_MIN_SAVE} zł.</p>
 <h2>Skąd są ceny</h2>
 <p>Ceny czytamy ze stron sklepów (${shopsAll.map(esc).join(', ')}) z danych, które sklepy publikują dla wyszukiwarek, i z feedów partnerskich. Przestrzegamy pliku robots.txt, robimy przerwy między zapytaniami i nie obchodzimy blokad. Ceny sprawdzamy kilka razy dziennie, więc w sklepie może być już inna cena: obowiązuje cena w sklepie.</p>
 <p>Ten sam produkt w różnych sklepach łączymy po numerze zestawu (LEGO) albo po kodzie modelu, marce i pamięci. Oferty zewnętrznych sprzedawców w marketplace pomijamy, bo ich ceny bywają zawyżone.</p>
