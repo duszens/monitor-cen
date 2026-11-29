@@ -6,8 +6,53 @@ import type { Offer } from './types.ts';
  * bez pisania osobnych „scraperów” pod każdy layout.
  * Kolejność: JSON-LD → microdata (itemprop) → meta (og/product:price).
  */
-export function extractOffer(html: string): Offer | null {
-  return fromJsonLd(html) ?? fromMicrodata(html) ?? fromMeta(html);
+export function extractOffer(html: string, url?: string): Offer | null {
+  const o = fromJsonLd(html) ?? fromMicrodata(html) ?? fromMeta(html);
+  if (!o || !url) return o;
+  const refs = shopRefs(html, url);
+  // przyjmujemy tylko sensowne wartości: odniesienie wyższe od ceny (inaczej to nie obniżka), w granicach 5× ceny
+  const sane = (v?: number) => (v != null && v > o.price && v < o.price * 5 ? v : undefined);
+  return { ...o, lowest30: sane(refs.lowest30), strike: sane(refs.strike), ...(refs.marketplace ? { marketplace: true } : {}) };
+}
+
+/**
+ * Ceny odniesienia, które sklep pokazuje przy produkcie: najniższa z 30 dni przed obniżką (Omnibus)
+ * i cena przekreślona. Każdy sklep ma inny zapis — bierzemy wartości przypisane do produktu z tej strony,
+ * a nie do produktów polecanych na tej samej stronie.
+ */
+export function shopRefs(html: string, url: string): { lowest30?: number; strike?: number; marketplace?: boolean } {
+  let host = '';
+  try { host = new URL(url).host.replace(/^www\./, ''); } catch { return {}; }
+  if (host === 'mediamarkt.pl') {
+    const id = url.match(/-(\d+)\.html/)?.[1];
+    const m = id ? html.match(new RegExp(`"__typename":"CofrPriceFeature","id":"Media:pl:${id}"`)) : null;
+    if (!m || m.index == null) return {};
+    let body = html.slice(m.index, m.index + 6000);
+    body = body.slice(0, body.indexOf('"vatRate"') > 0 ? body.indexOf('"vatRate"') : undefined);
+    const st = body.match(/"strikePrice":\{"__typename":"[^"]+","amount":([\d.]+)[^}]*"type":"(\w+)"/);
+    const marketplace = /"isProductOfTypeMarketplace":true/.test(body);
+    // LOP = najniższa cena z 30 dni (Omnibus); RRP = cena sugerowana producenta — jej nie używamy
+    return { ...(st && st[2] === 'LOP' ? { lowest30: Number(st[1]) } : {}), ...(marketplace ? { marketplace } : {}) };
+  }
+  if (host === 'morele.net') {
+    const low = html.match(/data-testid="product-lowest-price">([^<]+)</)?.[1];
+    const old = html.match(/<div class="product-price-old">([^<]+)</)?.[1];
+    return { lowest30: parsePrice(low) ?? undefined, strike: parsePrice(old) ?? undefined };
+  }
+  if (host === 'sferis.pl') {
+    // tylko blok głównego produktu: od <h1> do pierwszego „Dodaj do koszyka” (dalej są produkty polecane)
+    const h1 = html.search(/<\/h1>/i);
+    if (h1 < 0) return {};
+    const end = html.indexOf('Dodaj do koszyka', h1);
+    const block = html.slice(h1, end > 0 ? end : h1 + 4000).replace(/<[^>]+>/g, ' ').replace(/[\s\u00a0]+/g, ' ');
+    const low = block.match(/Najniższa cena z ostatnich 30 dni przed obniżką:\s*([\d ]+,\d{2})/)?.[1];
+    // „2 399,00 zł 1 799,00 zł Najniższa…” → pierwsza (wyższa) kwota to cena przekreślona
+    const before = block.split('Najniższa cena')[0];
+    const prices = [...before.matchAll(/(\d{1,3}(?: \d{3})*,\d{2}) zł/g)].map((m) => parsePrice(m[1])!).filter(Boolean);
+    const strike = prices.length >= 2 && prices[prices.length - 2] > prices[prices.length - 1] ? prices[prices.length - 2] : undefined;
+    return { lowest30: parsePrice(low) ?? undefined, strike };
+  }
+  return {};
 }
 
 export function parsePrice(v: unknown): number | null {

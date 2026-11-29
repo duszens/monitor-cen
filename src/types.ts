@@ -84,12 +84,21 @@ export interface Offer {
   name?: string;
   image?: string;
   source: 'json-ld' | 'microdata' | 'meta' | 'feed';
+  /** Najniższa cena z 30 dni przed obniżką podana przez sklep (dyrektywa Omnibus) — tylko gdy sklep ją pokazuje. */
+  lowest30?: number;
+  /** Cena przekreślona pokazywana przez sklep (np. „było”). */
+  strike?: number;
+  /** Oferta zewnętrznego sprzedawcy (marketplace) — nie traktujemy jej jak oferty sklepu. */
+  marketplace?: boolean;
 }
 
 export interface PricePoint {
   at: string; // ISO
   price: number;
   available: boolean | null;
+  /** Omnibus i cena przekreślona z tego pomiaru (gdy sklep je podał). */
+  lowest30?: number | null;
+  strike?: number | null;
 }
 
 export interface Alert {

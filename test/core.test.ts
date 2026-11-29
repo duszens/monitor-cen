@@ -103,3 +103,40 @@ test('JSON-LD: produkt zagnieżdżony w BuyAction (MediaMarkt) i mainEntity', ()
   const page = `<script type="application/ld+json">{"@type":"WebPage","mainEntity":{"@type":"Product","name":"X","offers":[{"@type":"Offer","price":"99,90"}]}}</script>`;
   assert.equal(extractOffer(page)!.price, 99.9);
 });
+
+const ld = (price: number) => `<script type="application/ld+json">{"@type":"Product","name":"P","offers":{"price":${price},"priceCurrency":"PLN"}}</script>`;
+const mmPrice = (id: string, strike: string, market = false) =>
+  `"__typename":"CofrPriceFeature","id":"Media:pl:${id}","currency":"PLN","isProductOfTypeMarketplace":${market},"price":{"__typename":"X","amount":1},"strikePrice":${strike},"vatRate":0.23`;
+
+test('MediaMarkt: Omnibus (LOP) produktu ze strony, nie polecanego; RRP pomijane; marketplace', () => {
+  const url = 'https://mediamarkt.pl/pl/product/_ekspres-123.html';
+  const other = mmPrice('999', '{"__typename":"S","amount":5000,"shouldBeStruck":true,"type":"LOP"}');
+  const own = mmPrice('123', '{"__typename":"S","amount":1577,"shouldBeStruck":true,"type":"LOP"}');
+  assert.deepEqual([extractOffer(ld(1349) + other + own, url)!.lowest30, extractOffer(ld(1349) + other + own, url)!.strike], [1577, undefined]);
+  const rrp = mmPrice('123', '{"__typename":"S","amount":1999,"shouldBeStruck":true,"type":"RRP"}');
+  assert.equal(extractOffer(ld(1349) + rrp, url)!.lowest30, undefined);
+  assert.equal(extractOffer(ld(1349) + mmPrice('123', 'null', true), url)!.marketplace, true);
+});
+
+test('Morele: najniższa z 30 dni i cena przekreślona', () => {
+  const h = ld(3475.99) + '<div class="product-price-old">3 581,29 zł</div><span class="x" data-testid="product-lowest-price">3 581,29 zł</span>';
+  const o = extractOffer(h, 'https://www.morele.net/ekspres-6135624/')!;
+  assert.deepEqual([o.lowest30, o.strike], [3581.29, 3581.29]);
+});
+
+test('Sferis: tylko blok głównego produktu, nie rekomendacje', () => {
+  const main = '<h1>LEGO Concorde</h1><span>549,00 zł</span><button>Dodaj do koszyka</button>';
+  const reco = 'Możesz być zainteresowany: Rivendell 2 399,00 zł 1 799,00 zł Najniższa cena z ostatnich 30 dni przed obniżką: 1 879,00 zł';
+  const o = extractOffer(ld(549) + main + reco, 'https://www.sferis.pl/lego-concorde-i375088')!;
+  assert.deepEqual([o.lowest30, o.strike], [undefined, undefined]);
+  const promo = '<h1>Rivendell</h1> <s>2 399,00 zł</s> <b>1 799,00 zł</b> Najniższa cena z ostatnich 30 dni przed obniżką: <b>1 879,00 zł</b> Dodaj do koszyka';
+  const p = extractOffer(ld(1799) + promo, 'https://www.sferis.pl/lego-rivendell-i339618')!;
+  assert.deepEqual([p.lowest30, p.strike], [1879, 2399]);
+});
+
+test('odniesienie niższe od ceny albo absurdalnie wysokie jest ignorowane', () => {
+  const url = 'https://www.morele.net/x-1/';
+  assert.equal(extractOffer(ld(1000) + '<i data-testid="product-lowest-price">900 zł</i>', url)!.lowest30, undefined);
+  assert.equal(extractOffer(ld(100) + '<i data-testid="product-lowest-price">9000 zł</i>', url)!.lowest30, undefined);
+  assert.equal(extractOffer(ld(100) + '<i data-testid="product-lowest-price">900 zł</i>')!.lowest30, undefined); // bez adresu = bez odniesień
+});

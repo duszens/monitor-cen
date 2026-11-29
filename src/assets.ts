@@ -116,26 +116,100 @@ h1 { font-size:clamp(1.9rem, 4.6vw, 2.6rem) }
 .score span { font-weight:650; color:var(--sc) }
 .score.s-top { --sc:var(--ok) } .score.s-good { --sc:var(--brand) } .score.s-ok { --sc:var(--muted) }
 
-/* okazje */
-.sortbar { display:flex; gap:4px; padding:3px; border-radius:10px; background:var(--panel); box-shadow:inset 0 0 0 1px var(--line) }
-.sortbar button { font:inherit; font-size:.86rem; font-weight:600; padding:6px 11px; border-radius:8px; border:0; background:transparent; color:var(--muted); cursor:pointer }
-.sortbar button[aria-pressed="true"] { background:var(--panel-2); color:var(--text) }
-.deals { list-style:none; margin:0; padding:0; display:grid; gap:10px }
-.deal { display:grid; grid-template-columns:88px minmax(0,1fr) auto; gap:16px; align-items:center; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cat); border-radius:var(--r); padding:14px 16px }
-.deal .ico-lg { width:88px; height:88px }
-.deal h3 { font-family:var(--body); font-size:1.08rem; font-weight:650; letter-spacing:0; margin:5px 0 2px } .deal h3 a { text-decoration:none } .deal h3 a:hover { text-decoration:underline }
-.drow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0; font-size:.82rem; color:var(--muted) }
-.dprice { margin:6px 0 0; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline }
-.dprice b { font-family:var(--display); font-size:1.6rem; line-height:1 }
-.dprice s { color:var(--muted); font-size:.9rem }
-.deal .cta { display:flex; flex-direction:column; gap:8px; min-width:170px }
+/* pasek notowań */
+.ticker { border-bottom:1px solid var(--line); background:var(--panel); overflow:hidden; position:relative }
+.ticker::before, .ticker::after { content:''; position:absolute; top:0; bottom:0; width:40px; z-index:1; pointer-events:none }
+.ticker::before { left:0; background:linear-gradient(90deg, var(--panel), transparent) } .ticker::after { right:0; background:linear-gradient(270deg, var(--panel), transparent) }
+.ticker-track { display:flex; width:max-content; animation:tick 80s linear infinite }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state:paused }
+.ticker-set { display:flex }
+.ticker a { display:flex; align-items:center; gap:8px; padding:9px 20px; text-decoration:none; white-space:nowrap; font-size:.88rem; border-right:1px solid var(--line) }
+.ticker a span { color:var(--muted) } .ticker a b { font-weight:700 } .ticker a em { font-style:normal; font-weight:700; color:var(--drop) }
+.ticker a:hover span { color:var(--text) }
+@keyframes tick { to { transform:translateX(-50%) } }
+@media (prefers-reduced-motion:reduce) { .ticker { overflow-x:auto } .ticker-track { animation:none } .ticker-set[aria-hidden] { display:none } }
+
+/* hero z perełką dnia */
+.hero.with-top { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:start; gap:28px 40px }
+.hero-main .stats { margin-top:22px }
+.hero-main .search { margin-top:22px }
+.hero-top { display:grid; gap:10px }
+.kicker { margin:0; font-family:var(--display); font-weight:700; font-size:1rem; color:var(--warn); display:flex; align-items:center; gap:8px }
+.kicker::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--warn); box-shadow:0 0 0 4px color-mix(in srgb, var(--warn) 25%, transparent) }
+@media (max-width:860px) { .hero.with-top { grid-template-columns:1fr } }
+
+/* perełki */
+.gems { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px }
+.gem { position:relative; display:flex; flex-direction:column; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; min-width:0 }
+.gem::before { content:''; position:absolute; inset:0 0 auto 0; height:3px; border-radius:var(--r) var(--r) 0 0; background:var(--cat) }
+.gem-top { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.gem-pct { text-align:right; display:grid }
+.gem-pct b { font-family:var(--display); font-size:2.2rem; line-height:1; color:var(--drop); letter-spacing:-.02em }
+.gem-pct span { color:var(--muted); font-size:.82rem; margin-top:3px }
+.gem h3 { font-family:var(--body); font-size:1.02rem; font-weight:650; letter-spacing:0; line-height:1.3 }
+.gem h3 a { text-decoration:none; color:var(--text) } .gem h3 a:hover { text-decoration:underline }
+.gem-price { margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px }
+.gem-price b { font-family:var(--display); font-size:1.45rem; color:var(--text) }
+.ref { color:var(--muted); font-size:.86rem } .ref s { text-decoration-thickness:1.5px }
+.gem-cta { margin-top:auto; display:flex; gap:8px } .gem-cta .btn { flex:1; padding:10px 12px }
+.gem.lead { padding:22px; background:color-mix(in srgb, var(--cat) 7%, var(--panel)); border-color:color-mix(in srgb, var(--cat) 35%, var(--line)) }
+.gem.lead .gem-pct b { font-size:3.4rem }
+.gem.lead h3 { font-size:1.25rem }
+.gem.lead .gem-price b { font-size:2rem }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 }
+.chip { font-size:.74rem; font-weight:650; padding:3px 8px; border-radius:6px; background:var(--panel-2); color:var(--muted); box-shadow:inset 0 0 0 1px var(--line-2) }
+.chip.k-history { color:var(--brand) } .chip.k-omnibus { color:var(--warn) } .chip.k-shops { color:var(--c-elektronika) }
+.gemtag { font-size:.72rem; font-weight:750; color:#2b1a00; background:var(--warn); border-radius:5px; padding:1px 7px; margin-left:8px }
+
+/* lista okazji z filtrami */
+.count { font-family:var(--body); font-size:.85rem; font-weight:600; color:var(--muted); background:var(--panel-2); border-radius:999px; padding:2px 9px; margin-left:4px }
+.filters { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin:0 0 12px }
+.fgroup { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
+.fchip { font:inherit; font-size:.86rem; font-weight:600; padding:7px 12px; border-radius:999px; border:0; background:var(--panel); color:var(--muted); box-shadow:inset 0 0 0 1px var(--line); cursor:pointer }
+.fchip:hover { color:var(--text) }
+.fchip[aria-pressed="true"] { background:var(--brand); color:var(--on-brand); box-shadow:none }
+.fsel { display:flex; align-items:center; gap:7px; font-size:.84rem; color:var(--muted) }
+.fsel select { font:inherit; font-size:.88rem; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:6px 8px }
+.deals { list-style:none; margin:0; padding:0; display:grid; gap:8px }
+.deal { display:grid; grid-template-columns:46px minmax(0,1fr) auto; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cat); border-radius:var(--r); padding:12px 14px }
+.deal.is-gem { background:color-mix(in srgb, var(--warn) 4%, var(--panel)) }
+.deal.filtered { display:none }
+.deal h3 { font-family:var(--body); font-size:1rem; font-weight:650; letter-spacing:0; margin:4px 0 6px; line-height:1.3 } .deal h3 a { text-decoration:none } .deal h3 a:hover { text-decoration:underline }
+.drow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0; font-size:.8rem; color:var(--muted) }
+.dside { text-align:right; display:grid; gap:4px; justify-items:end }
+.dprice { margin:0; display:flex; gap:8px; align-items:center } .dprice b { font-family:var(--display); font-size:1.35rem; line-height:1 }
+.deal .cta { display:flex; gap:6px; margin-top:4px }
+.btn.sm { padding:8px 12px; font-size:.86rem; border-radius:9px }
+.star.sm { width:34px; height:34px }
 @media (max-width:640px) {
-  .deal { grid-template-columns:56px minmax(0,1fr); gap:12px; padding:12px }
-  .deal .ico-lg { width:56px; height:56px }
-  .deal .cta { grid-column:1 / -1; flex-direction:row } .deal .cta .btn { flex:1 }
+  .deal { grid-template-columns:40px minmax(0,1fr); gap:8px 12px; padding:12px }
+  .deal .ico-md { width:40px; height:40px; align-self:start }
+  .dside { grid-column:1 / -1; text-align:left; justify-items:start; grid-template-columns:auto 1fr; align-items:center; gap:4px 12px }
+  .dside .meta { grid-column:1 / -1; grid-row:2 } .deal .cta { grid-column:2; grid-row:1; justify-self:end; margin:0 }
 }
 .empty { display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px dashed var(--line-2); border-radius:var(--r); padding:18px 20px; color:var(--muted); margin:0 }
 .empty b { color:var(--text); display:block; margin-bottom:2px }
+
+/* różnice między sklepami */
+.gaps { list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); overflow:hidden }
+.gaps li { display:grid; grid-template-columns:24px minmax(0,1.6fr) auto minmax(60px,1fr) auto auto; gap:12px; align-items:center; padding:11px 14px; border-top:1px solid var(--line); font-size:.9rem }
+.gaps li:first-child { border-top:0 }
+.gname { text-decoration:none; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap } .gname:hover { text-decoration:underline }
+.glo b { color:var(--ok) } .glo, .ghi { white-space:nowrap; color:var(--muted) }
+.gbar { height:6px; border-radius:3px; background:var(--line-2); position:relative; overflow:hidden }
+.gbar i { position:absolute; inset:0 auto 0 0; width:var(--w); background:linear-gradient(90deg, var(--ok), var(--drop)); border-radius:3px }
+.gdiff { font-weight:750; color:var(--drop); white-space:nowrap }
+@media (max-width:760px) { .gaps li { grid-template-columns:24px minmax(0,1fr) auto; } .gbar, .ghi { display:none } .glo { grid-column:2 } .gdiff { grid-row:1; grid-column:3 } }
+.linkbtn { background:none; border:0; padding:0; font:inherit; font-size:.9rem; font-weight:600; color:var(--brand); cursor:pointer }
+.linkbtn:hover { text-decoration:underline }
+.share { margin-top:14px }
+
+/* podstrona: powody okazji */
+.saveline { margin:12px 0 0; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-weight:600 }
+.reasons { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px }
+.reasons li { display:grid; gap:2px; padding:10px 12px; border-radius:10px; background:var(--panel-2); border-left:3px solid var(--brand) }
+.reasons li.k-omnibus { border-color:var(--warn) } .reasons li.k-shops { border-color:var(--c-elektronika) }
+.reasons b { font-size:.92rem } .reasons span { color:var(--muted); font-size:.85rem }
 
 /* zmiany cen */
 .feed { list-style:none; margin:0; padding:0; border-left:2px solid var(--line); margin-left:6px }
@@ -192,6 +266,7 @@ th { color:var(--faint); font-weight:600; font-size:.82rem } td.num { font-weigh
 .hidden-by-search { display:none !important }
 .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
 .nores { display:none; color:var(--muted); margin:16px 0 0 } .nores.show { display:block }
+#dnores { margin-top:10px }
 
 footer { margin-top:56px; border-top:1px solid var(--line); color:var(--faint); font-size:.84rem }
 footer .wrap { display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px 24px; padding-top:24px; padding-bottom:36px; align-items:start }
@@ -210,6 +285,7 @@ export const APP_JS = `
   const ROOT = document.body.dataset.root || '';
   const EXT = document.body.dataset.ext ?? '.html';
   const KEY = 'monitor-cen:obserwowane';
+  const fmt = (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
   const zl = (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } };
   const save = (w) => { try { localStorage.setItem(KEY, JSON.stringify(w)); } catch {} };
@@ -310,18 +386,69 @@ export const APP_JS = `
   };
   document.querySelectorAll('time[data-rel]').forEach((t) => { const r = rel(t.getAttribute('datetime')); if (r) { t.title = t.textContent; t.textContent = r; } });
 
-  // sortowanie okazji: indeks / najświeższe
+  // filtry i sortowanie okazji (bez serwera)
   const deals = document.getElementById('deals');
-  document.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
-    const key = b.dataset.sort;
-    document.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const items = [...deals.children];
-    items.sort((a, c) => key === 'new' ? c.dataset.since.localeCompare(a.dataset.since) : Number(c.dataset.score) - Number(a.dataset.score));
-    deals.append(...items);
+  if (deals) {
+    let kind = '';
+    const fmin = document.getElementById('fmin'), fsort = document.getElementById('fsort');
+    const apply = () => {
+      const min = Number(fmin.value) || 0, key = fsort.value;
+      const items = [...deals.children];
+      items.sort((a, b) => key === 'new' ? b.dataset.since.localeCompare(a.dataset.since)
+        : key === 'price' ? Number(a.dataset.price) - Number(b.dataset.price)
+        : Number(b.dataset[key]) - Number(a.dataset[key]));
+      deals.append(...items);
+      let n = 0;
+      for (const li of items) {
+        const ok = Number(li.dataset.pct) >= min && (!kind || li.dataset.kinds.split(' ').includes(kind));
+        li.classList.toggle('filtered', !ok); if (ok) n++;
+      }
+      const c = document.getElementById('dcount'); if (c) c.textContent = String(n);
+      document.getElementById('dnores').classList.toggle('show', n === 0);
+    };
+    document.querySelectorAll('.fchip').forEach((b) => b.addEventListener('click', () => {
+      kind = b.dataset.kind;
+      document.querySelectorAll('.fchip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    fmin.addEventListener('change', apply); fsort.addEventListener('change', apply);
+  }
+
+  // ostatnio oglądane (tylko w tej przeglądarce)
+  const RKEY = 'monitor-cen:ostatnio';
+  const loadR = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]') || []; } catch { return []; } };
+  const saveR = (v) => { try { localStorage.setItem(RKEY, JSON.stringify(v)); } catch {} };
+  const viewed = document.body.dataset.viewed;
+  if (viewed) { try { const v = JSON.parse(viewed); saveR([v, ...loadR().filter((x) => x.slug !== v.slug)].slice(0, 8)); } catch {} }
+  function renderRecent() {
+    const box = document.getElementById('recent'), list = document.getElementById('recent-list');
+    if (!box || !list) return;
+    const r = loadR(); list.innerHTML = '';
+    for (const v of r) {
+      const p = prices[v.slug];
+      const li = document.createElement('li'); li.className = 'row';
+      const tpl = document.querySelector('.tabs .ico.c-' + v.cat) || document.querySelector('.tabs .ico');
+      if (tpl) { const ico = tpl.cloneNode(true); ico.classList.replace('ico-sm', 'ico-md'); li.append(ico); }
+      const d = document.createElement('div'); const h = document.createElement('h3'); const a = document.createElement('a');
+      a.href = ROOT + 'p/' + v.slug + EXT; a.textContent = v.name; h.append(a); d.append(h);
+      const sk = document.createElement('span'); sk.className = 'spark';
+      const pr = document.createElement('p'); pr.className = 'pr'; pr.textContent = p ? fmt(p.price) : '–';
+      li.append(d, sk, pr); list.append(li);
+    }
+    box.hidden = !r.length;
+  }
+  const rc = document.getElementById('recent-clear'); if (rc) rc.onclick = () => { saveR([]); renderRecent(); };
+
+  // udostępnianie: natywne na telefonie, kopiowanie linku na komputerze
+  document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+    const data = { title: b.dataset.share, url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(location.href); b.textContent = 'Skopiowano link'; setTimeout(() => (b.textContent = 'Udostępnij'), 2000); }
+    } catch {}
   }));
 
   // strona główna pokazuje po 8 produktów z kategorii: resztę wyników bierzemy z data/ceny.json
-  const fmt = (n) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
   function moreResults(words, visible) {
     const box = document.getElementById('more'), list = document.getElementById('more-list');
     if (!box || !list) return 0;
@@ -369,7 +496,7 @@ export const APP_JS = `
     if (nores) { nores.classList.toggle('show', words.length > 0 && shown === 0); nores.textContent = 'Nic nie pasuje do „' + q.value + '” na tej stronie. Spróbuj krótszej nazwy albo innej kategorii.'; }
   });
 
-  sync(); render();
-  fetch(ROOT + 'data/ceny.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { prices = d.products || {}; render(); sync(); }).catch(() => {});
+  sync(); render(); renderRecent();
+  fetch(ROOT + 'data/ceny.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { prices = d.products || {}; render(); sync(); renderRecent(); }).catch(() => {});
 })();
 `;

@@ -149,30 +149,34 @@ test('cleanUrls (Cloudflare Pages): linki, canonical i sitemap bez .html; demo n
   assert.match(buildSite(db, file(), { title: 'x' }).get('index.html')!, /href="p\/lego-10305\.html"/);
 });
 
-test('indeks okazji: odniesienie z historii najlepszej ceny, nie z różnic między sklepami', async () => {
+test('indeks okazji: historia najlepszej ceny i inne sklepy jako osobne powody', async () => {
   // A: 1500 przez 4 dni, potem 1200; B stale 1600
   const { db } = await run([[1500, 1600], [1500, 1600], [1500, 1600], [1500, 1600], [1200, 1600]]);
   const now = Date.UTC(2026, 10, 6);
   const [it] = collectItems(db, file());
   assert.deepEqual(bestTimeline(it.offers).map((p) => p.price), [1500, 1500, 1500, 1500, 1200]);
   const d = dealOf(it, now, 4)!;
-  assert.equal(d.ref, 1500);
-  assert.equal(Math.round(d.pct), 20);
+  const hist = d.reasons.find((r) => r.kind === 'history')!, shops = d.reasons.find((r) => r.kind === 'shops')!;
+  assert.deepEqual([hist.ref, Math.round(hist.pct)], [1500, 20]);
+  assert.deepEqual([shops.ref, Math.round(shops.pct), shops.label], [1600, 25, 'w Sklep B']);
+  assert.equal(d.kind, 'shops'); // główny powód = największa obniżka
+  assert.equal(d.gem, true);
   assert.equal(d.lowest90, true);
-  assert.equal(d.cheaperThan, 1);
-  assert.equal(d.score, Math.min(100, Math.round(20 * 3 + 20 + Math.min(10, (1600 - 1200) / 1200 * 100))));
+  assert.equal(d.score, Math.min(100, Math.round(25 * 3 + 20 + 8)));
   assert.equal(d.since, new Date(Date.UTC(2026, 10, 5)).toISOString());
   const page = buildSite(db, file(), { title: 'x', now: new Date(now) }).get('index.html')!;
-  assert.match(page, /class="deal c-[a-z-]+" data-score="\d+"/);
-  assert.match(page, /zwykle 1500,00 zł/);
+  assert.match(page, /class="deal c-[a-z-]+ is-gem" data-score="\d+"/);
+  assert.match(page, /w Sklep B: 1600,00 zł/);   // inny sklep: porównanie, bez przekreślenia
+  assert.doesNotMatch(page, /w Sklep B: <s>/);
 });
 
-test('bez okazji: za krótka historia albo tylko tańszy sklep bez spadku ceny', async () => {
+test('za krótka historia: brak powodu „historia”; sama różnica sklepów to osobny rodzaj okazji', async () => {
   const short = await run([[1500, 1600], [1200, 1600]]);
-  assert.equal(dealOf(collectItems(short.db, file())[0], Date.UTC(2026, 10, 3), 4), null);
-  const flat = await run([[1000, 1600], [1000, 1600], [1000, 1600], [1000, 1600], [1000, 1600]]);
+  const d1 = dealOf(collectItems(short.db, file())[0], Date.UTC(2026, 10, 3), 4)!;
+  assert.ok(!d1.reasons.some((r) => r.kind === 'history'));
+  const flat = await run([[1000, 1060], [1000, 1060], [1000, 1060], [1000, 1060], [1000, 1060]]);
   const [it] = collectItems(flat.db, file());
-  assert.equal(dealOf(it, Date.UTC(2026, 10, 6), 4), null);
+  assert.equal(dealOf(it, Date.UTC(2026, 10, 6), 4), null); // różnica 5,7% < 8% → bez okazji
   assert.match(buildSite(flat.db, file(), { title: 'x' }).get('index.html')!, /Jeszcze nic nie potaniało/);
 });
 
@@ -192,11 +196,14 @@ test('strony kategorii i brak zdjęć ze stron sklepów', async () => {
   assert.match(site.get('sitemap.xml')!, /k\/lego\.html/);
 });
 
-test('różnica cen między sklepami pierwszego dnia nie jest „obniżką” ani „najniższą”', async () => {
+test('różnica cen między sklepami pierwszego dnia: okazja „taniej niż gdzie indziej”, nie „spadek” ani „najniższa”', async () => {
   const { db } = await run([[669, 1058]]);
   const html = buildSite(db, file(), { title: 'x' }).get('index.html')!;
-  assert.doesNotMatch(html, /class="badge">−\d+%/);
+  const d = dealOf(collectItems(db, file())[0], Date.UTC(2026, 10, 2), 4)!;
+  assert.deepEqual(d.reasons.map((r) => r.kind), ['shops']);
   assert.doesNotMatch(html, /badge low">najniższa/);
+  assert.doesNotMatch(html, /zwykle: /);
+  assert.match(html, /Taniej niż gdzie indziej −37%/);
   assert.match(html, /2 sklepy, do 1058,00 zł/);
   assert.match(verdict(collectItems(db, file())[0]).text, /Za mało pomiarów/);
 });
@@ -207,7 +214,8 @@ test('jeden przebieg = jeden znacznik czasu dla wszystkich ofert', async () => {
   await checkAll(db, file(), { page: async () => '', feed: async (u) => feedXml(u === 'A' ? 1265 : 1106) }, () => new Date(Date.UTC(2026, 10, 1, 0, 0, n++)).toISOString());
   const [it] = collectItems(db, file());
   assert.equal(it.timeline.length, 1);
-  assert.doesNotMatch(buildSite(db, file(), { title: 'x' }).get('index.html')!, /class="badge">−\d+%/);
+  const d = dealOf(it, Date.UTC(2026, 10, 2), 4)!;
+  assert.ok(!d.reasons.some((r) => r.kind === 'history')); // jeden pomiar to nie spadek ceny
 });
 
 test('sklepy są sprawdzane równolegle, kolejność zapisu zgodna z plikiem', async () => {

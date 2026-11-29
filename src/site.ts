@@ -95,7 +95,18 @@ export function collectItems(db: Db, file: ProductsFile): Item[] {
   return items.sort((a, b) => (a.category ?? '').localeCompare(b.category ?? '') || a.title.localeCompare(b.title));
 }
 
-export interface Deal { ref: number; pct: number; score: number; since: string; lowest90: boolean; cheaperThan: number }
+export type DealKind = 'history' | 'omnibus' | 'shops';
+export interface DealReason { kind: DealKind; pct: number; ref: number; label: string }
+export interface Deal {
+  /** Najmocniejszy powód (największa obniżka) — jego cena odniesienia jest pokazywana jako przekreślona. */
+  kind: DealKind; ref: number; refLabel: string; pct: number;
+  /** Oszczędność w zł względem odniesienia głównego powodu. */
+  save: number; score: number; since: string; lowest90: boolean; cheaperThan: number;
+  reasons: DealReason[];
+  /** Perełka: oszczędność ≥ 25% potwierdzona historią, Omnibusem sklepu albo innymi sklepami. */
+  gem: boolean;
+}
+export const GEM_PCT = 25;
 
 /** Najlepsza (najniższa dostępna) cena produktu w czasie — każdy pomiar dowolnego sklepu to punkt osi. */
 export function bestTimeline(offers: Offer[]): PricePoint[] {
@@ -118,30 +129,47 @@ export function bestTimeline(offers: Offer[]): PricePoint[] {
 const median = (xs: number[]) => { const a = [...xs].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 
 /**
- * Okazja: obecna najlepsza cena vs „zwykle” (mediana najlepszej ceny z 30 dni przed obecną serią).
- * Indeks okazji 0–100: 3 pkt za każdy 1% obniżki, +20 za najniższą cenę od 90 dni, do +10 za przewagę nad innymi sklepami.
- * Brak okazji, gdy za mało historii (minHistory) albo obniżka < 3%.
+ * Okazja = najtańsza dostępna oferta produktu ma co najmniej jeden uczciwy powód:
+ *  - history: cena niższa niż „zwykle” (mediana najlepszej ceny z 30 dni przed obecną serią), ≥ 3%;
+ *  - omnibus: cena niższa niż najniższa cena z 30 dni przed obniżką podana przez sam sklep, ≥ 3%;
+ *  - shops: cena niższa niż w następnym najtańszym sklepie z tym samym produktem, ≥ 8%.
+ * Indeks 0–100: 3 pkt za 1% głównej obniżki, +20 za najniższą cenę od 90 dni, +8 za każdy dodatkowy powód.
  */
 export function dealOf(it: Item, nowMs: number, minHistory = 4): Deal | null {
-  const now = it.best.now;
-  if (now.available === false || it.best.stale) return null;
+  const best = it.best, now = best.now;
+  if (now.available === false || best.stale) return null;
+  const cur = now.price;
+  const reasons: DealReason[] = [];
   const tl = bestTimeline(it.offers);
-  if (!tl.length) return null;
-  const cur = tl.at(-1)!.price;
-  let k = tl.length - 1;
-  while (k > 0 && tl[k - 1].price === cur) k--;
-  const since = tl[k].at;
-  const before = tl.slice(0, k).filter((p) => Date.parse(p.at) >= nowMs - 30 * DAY);
-  if (before.length < minHistory - 1) return null;
-  const ref = median(before.map((p) => p.price));
-  const pct = (ref - cur) / ref * 100;
-  if (pct < 3) return null;
+  let since = now.at;
+  if (tl.length) {
+    let k = tl.length - 1;
+    while (k > 0 && tl[k - 1].price === tl.at(-1)!.price) k--;
+    since = tl[k].at;
+    const before = tl.slice(0, k).filter((p) => Date.parse(p.at) >= nowMs - 30 * DAY);
+    if (before.length >= minHistory - 1) {
+      const ref = median(before.map((p) => p.price));
+      const pct = (ref - cur) / ref * 100;
+      if (pct >= 3) reasons.push({ kind: 'history', pct, ref, label: 'zwykle' });
+    }
+  }
+  if (now.lowest30 && now.lowest30 > cur) {
+    const pct = (now.lowest30 - cur) / now.lowest30 * 100;
+    if (pct >= 3) reasons.push({ kind: 'omnibus', pct, ref: now.lowest30, label: `najniższa z 30 dni wg ${best.shop}` });
+  }
+  const others = it.offers.filter((o) => o !== best && !o.stale && o.now.available !== false && o.now.price > cur);
+  if (others.length) {
+    const next = others.reduce((a, b) => (b.now.price < a.now.price ? b : a));
+    const pct = (next.now.price - cur) / next.now.price * 100;
+    if (pct >= 8) reasons.push({ kind: 'shops', pct, ref: next.now.price, label: `w ${next.shop}` });
+  }
+  if (!reasons.length) return null;
+  reasons.sort((a, b) => b.pct - a.pct);
+  const main = reasons[0];
   const last90 = tl.filter((p) => Date.parse(p.at) >= nowMs - 90 * DAY);
   const lowest90 = last90.length >= minHistory && cur <= Math.min(...last90.map((p) => p.price));
-  const others = it.offers.filter((o) => o !== it.best && !o.stale && o.now.available !== false && o.now.price > cur);
-  const edge = others.length ? (Math.min(...others.map((o) => o.now.price)) - cur) / cur * 100 : 0;
-  const score = Math.min(100, Math.round(pct * 3 + (lowest90 ? 20 : 0) + Math.min(10, edge)));
-  return { ref, pct, score, since, lowest90, cheaperThan: others.length };
+  const score = Math.min(100, Math.round(main.pct * 3 + (lowest90 ? 20 : 0) + (reasons.length - 1) * 8));
+  return { kind: main.kind, ref: main.ref, refLabel: main.label, pct: main.pct, save: main.ref - cur, score, since, lowest90, cheaperThan: others.length, reasons, gem: main.pct >= GEM_PCT };
 }
 
 /** Najniższa cena w oknie dni (wszystkie sklepy). */
@@ -221,7 +249,11 @@ const BELL_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" st
 let navCats: string[] = [];
 const catHrefFor = (root: string, c?: string) => (c ? `${root}k/${slugify(c)}${ext}` : homeHref(root));
 
-function layout(opts: SiteOpts, root: string, page: { title: string; description: string; path: string; body: string; head?: string; cat?: string }): string {
+function layout(opts: SiteOpts, root: string, page0: { title: string; description: string; path: string; body: string; head?: string; cat?: string; viewed?: { slug: string; name: string; cat: string } }): string {
+  // pasek notowań (jeśli strona go ma) idzie pod nagłówek, na pełną szerokość
+  const tm = page0.body.match(/^<!--ticker:([^>]*)-->\n?/);
+  const page = { ...page0, body: tm ? page0.body.slice(tm[0].length) : page0.body };
+  const ticker = tm ? decodeURIComponent(tm[1]) : '';
   const canonical = opts.url ? `${opts.url}/${page.path === 'index.html' ? '' : page.path.replace(/\.html$/, ext)}` : '';
   const nav = `<nav class="tabs" aria-label="Kategorie"><a class="all" href="${homeHref(root)}"${page.path === 'index.html' ? ' aria-current="page"' : ''}>Wszystko</a>${navCats.map((c) =>
     `<a href="${catHrefFor(root, c)}"${c === page.cat ? ' aria-current="page"' : ''}>${catIcon(c, 'sm')}${esc(c)}</a>`).join('')}</nav>`;
@@ -243,7 +275,7 @@ ${opts.url ? `<meta property="og:image" content="${esc(opts.url)}/icon-512.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(opts.title)}: zmiany cen" href="${root}okazje.xml">
 ${page.head ?? ''}
 </head>
-<body data-root="${root}" data-ext="${ext}">
+<body data-root="${root}" data-ext="${ext}"${page.viewed ? ` data-viewed="${esc(JSON.stringify(page.viewed))}"` : ''}>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="${homeHref(root)}">${LOGO_SVG(28)}<span>${esc(opts.title)}</span></a>
   ${nav}
@@ -252,6 +284,7 @@ ${page.head ?? ''}
 <section class="panel" id="panel" hidden aria-label="Obserwowane produkty"><h2>Obserwowane</h2><ul></ul>
 <p class="note" style="margin-top:10px">Lista jest zapisana tylko w tej przeglądarce. Powiadomienie zobaczysz przy następnej wizycie na stronie.</p></section>
 <div class="toast" id="toast" role="status" hidden><span></span><div><button type="button" data-open>Pokaż</button> <button type="button" data-close aria-label="Zamknij powiadomienie">✕</button></div></div>
+${ticker}
 <main class="wrap">
 ${opts.demo ? '<p class="demo" role="note"><b>Wersja demonstracyjna.</b> Sklepy i ceny są symulowane (przykładowe dane), a nie prawdziwe oferty.</p>' : ''}
 ${page.body}
@@ -298,18 +331,46 @@ const scoreClass = (n: number) => (n >= 75 ? 's-top' : n >= 50 ? 's-good' : 's-o
 const scoreBadge = (n: number) =>
   `<span class="score ${scoreClass(n)}" title="Indeks okazji ${n}/100, liczony z historii cen"><b>${n}</b><i style="--v:${n}%"></i><span>${scoreLabel(n)}</span></span>`;
 
+const KIND_LABEL: Record<DealKind, string> = { history: 'Spadek ceny', omnibus: 'Promocja w sklepie', shops: 'Taniej niż gdzie indziej' };
+const KIND_HINT: Record<DealKind, string> = {
+  history: 'Cena niższa niż typowa z ostatnich 30 dni (nasze pomiary).',
+  omnibus: 'Cena niższa niż najniższa cena z 30 dni przed obniżką, którą podaje sam sklep (dyrektywa Omnibus).',
+  shops: 'Ten sam produkt w innym sklepie kosztuje więcej.',
+};
+const zl0 = (n: number) => Math.round(n).toLocaleString('pl-PL') + ' zł';
+/** Odniesienie: przekreślone tylko, gdy to wcześniejsza cena tego produktu (historia, Omnibus); inny sklep = porównanie. */
+const refHtml = (d: Deal) => d.kind === 'shops'
+  ? `<span class="ref">${esc(d.refLabel)}: ${zl(d.ref)}</span>`
+  : `<span class="ref">${esc(d.refLabel)}: <s>${zl(d.ref)}</s></span>`;
+const reasonChips = (d: Deal) => d.reasons.map((r) => `<span class="chip k-${r.kind}" title="${esc(KIND_HINT[r.kind])}">${KIND_LABEL[r.kind]} −${Math.round(r.pct)}%</span>`).join('');
+const dealData = (it: Item, d: Deal) =>
+  `data-score="${d.score}" data-since="${esc(d.since)}" data-pct="${d.pct.toFixed(1)}" data-save="${Math.round(d.save)}" data-price="${it.best.now.price}" data-kinds="${d.reasons.map((r) => r.kind).join(' ')}" data-cat="${esc(slugify(it.category ?? 'inne'))}"`;
+
+/** Duża karta perełki: oszczędność jest bohaterem. */
+function gemCard(it: Item, d: Deal, root: string, lead = false): string {
+  return `<article class="gem ${catClass(it.category)}${lead ? ' lead' : ''}" ${dealData(it, d)}>
+  <div class="gem-top">${catIcon(it.category, lead ? 'lg' : 'md')}<div class="gem-pct"><b>−${Math.round(d.pct)}%</b><span>oszczędzasz ${zl0(d.save)}</span></div></div>
+  <h3><a href="${productHref(root, it.slug)}">${esc(it.title)}</a></h3>
+  <p class="gem-price"><b>${zl(it.best.now.price)}</b>${refHtml(d)}</p>
+  <p class="chips">${reasonChips(d)}</p>
+  <div class="gem-cta"><a class="btn" href="${esc(affiliateLink(it.best.product))}" rel="sponsored noopener" target="_blank">Do sklepu ${esc(it.best.shop)}</a>${starBtn(it)}</div>
+</article>`;
+}
+
+/** Wiersz okazji na liście (filtrowanej i sortowanej w przeglądarce). */
 function dealCard(it: Item, d: Deal, root: string): string {
-  const now = it.best.now;
-  const why = [d.lowest90 ? 'najniższa cena od 90 dni' : '', d.cheaperThan ? `taniej niż w ${d.cheaperThan} ${d.cheaperThan === 1 ? 'innym sklepie' : 'innych sklepach'}` : ''].filter(Boolean).join(', ');
-  return `<li class="deal ${catClass(it.category)}" data-score="${d.score}" data-since="${esc(d.since)}">
-  <a href="${productHref(root, it.slug)}" tabindex="-1" aria-hidden="true">${catIcon(it.category, 'lg')}</a>
+  return `<li class="deal ${catClass(it.category)}${d.gem ? ' is-gem' : ''}" ${dealData(it, d)}>
+  ${catIcon(it.category, 'md')}
   <div>
-    <p class="drow">${scoreBadge(d.score)}<time data-rel datetime="${esc(d.since)}">${fmtTime(d.since)}</time></p>
+    <p class="drow">${scoreBadge(d.score)}<time data-rel datetime="${esc(d.since)}">${fmtTime(d.since)}</time>${d.gem ? '<span class="gemtag">Perełka</span>' : ''}</p>
     <h3><a href="${productHref(root, it.slug)}">${esc(it.title)}</a></h3>
-    <p class="dprice"><b>${zl(now.price)}</b><s title="typowa cena z ostatnich 30 dni">zwykle ${zl(d.ref)}</s><span class="badge">−${Math.round(d.pct)}%</span></p>
-    <p class="meta">${esc(it.best.shop)}${why ? `, ${esc(why)}` : ''}</p>
+    <p class="chips">${reasonChips(d)}</p>
   </div>
-  <div class="cta"><a class="btn" href="${esc(affiliateLink(it.best.product))}" rel="sponsored noopener" target="_blank">Do sklepu</a>${watchBtn(it)}</div>
+  <div class="dside">
+    <p class="dprice"><span class="badge">−${Math.round(d.pct)}%</span><b>${zl(it.best.now.price)}</b></p>
+    <p class="meta">${refHtml(d)}</p>
+    <div class="cta"><a class="btn sm" href="${esc(affiliateLink(it.best.product))}" rel="sponsored noopener" target="_blank">${esc(it.best.shop)}</a>${starBtn(it)}</div>
+  </div>
 </li>`;
 }
 
@@ -333,7 +394,7 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
     <td>${esc(o.shop)}${o === it.best ? ' <span class="badge low">najtaniej</span>' : ''}</td>
     <td class="num">${zl(o.now.price)}</td>
     <td>${o.stale ? 'brak danych' : o.now.available === false ? 'niedostępny' : o.now.available ? 'dostępny' : '—'}</td>
-    <td>${zl(Math.min(...o.hist.map((p) => p.price)))}</td>
+    <td>${o.now.lowest30 ? zl(o.now.lowest30) : '–'}</td>
     <td><a href="${esc(affiliateLink(o.product))}" rel="sponsored noopener" target="_blank">Do sklepu</a></td></tr>`).join('');
   const prices = live.map((o) => o.now.price);
   const jsonLd = {
@@ -351,8 +412,10 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
 </div>
 <div class="pgrid">
   <div class="box">
-    ${deal ? `<p style="margin:0 0 10px">${scoreBadge(deal.score)}</p>` : ''}
+    ${deal ? `<p style="margin:0 0 10px">${scoreBadge(deal.score)}${deal.gem ? '<span class="gemtag">Perełka</span>' : ''}</p>` : ''}
     <p class="bigprice">${zl(now.price)}<small>${now.available === false ? 'niedostępny' : `w ${esc(it.best.shop)}`}</small></p>
+    ${deal ? `<p class="saveline"><span class="badge">−${Math.round(deal.pct)}%</span> oszczędzasz ${zl0(deal.save)}, ${refHtml(deal)}</p>
+    <ul class="reasons">${deal.reasons.map((r) => `<li class="k-${r.kind}"><b>${KIND_LABEL[r.kind]} −${Math.round(r.pct)}%</b><span>${esc(KIND_HINT[r.kind])} ${r.kind === 'shops' ? `Następna oferta: ${esc(r.label.replace(/^w /, ''))}, ${zl(r.ref)}.` : r.kind === 'omnibus' ? `Według sklepu: ${zl(r.ref)}.` : `Zwykle: ${zl(r.ref)}.`}</span></li>`).join('')}</ul>` : ''}
     <p class="verdict ${v.cls}">${esc(v.text)}</p>
     <a class="btn" href="${esc(affiliateLink(it.best.product))}" rel="sponsored noopener" target="_blank">Do sklepu ${esc(it.best.shop)}</a>
     <form class="watchform" id="watchform" data-slug="${esc(it.slug)}" data-name="${esc(it.title)}" data-price="${now.price}">
@@ -360,6 +423,7 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
       <button class="btn ghost" type="submit">Obserwuj</button>
     </form>
     <p class="note" id="watchstate" aria-live="polite"></p>
+    <button type="button" class="linkbtn share" data-share="${esc(it.title)}">Udostępnij</button>
   </div>
   <div class="box">
     <h2>Historia ceny</h2>
@@ -373,12 +437,12 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
   </div>
 </div>
 <section><div class="sec"><h2>Ceny w sklepach</h2></div>
-<div class="box table-wrap" style="padding:6px 10px"><table><thead><tr><th>Sklep</th><th>Cena</th><th>Dostępność</th><th>Najniższa</th><th><span class="vh">Link</span></th></tr></thead><tbody>${rows}</tbody></table></div></section>
+<div class="box table-wrap" style="padding:6px 10px"><table><thead><tr><th>Sklep</th><th>Cena</th><th>Dostępność</th><th title="Najniższa cena z 30 dni przed obniżką, podana przez sklep (Omnibus)">Najniższa 30 dni wg sklepu</th><th><span class="vh">Link</span></th></tr></thead><tbody>${rows}</tbody></table></div></section>
 ${own.length ? `<section><div class="sec"><h2>Ostatnie zmiany</h2></div>${alertList(own, slugOf, root)}</section>` : ''}`;
   return layout(opts, root, {
     title: `${it.title}: historia ceny, najniższa ${zl(it.min)}`,
     description: `Aktualna cena ${it.title}: ${zl(now.price)} (${it.best.shop}). Najniższa cena w historii: ${zl(it.min)}. Porównanie sklepów i wykres zmian ceny.`,
-    path: `p/${it.slug}.html`, body, cat: it.category,
+    path: `p/${it.slug}.html`, body, cat: it.category, viewed: { slug: it.slug, name: it.title, cat: slugify(it.category ?? 'inne') },
     head: `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
   });
 }
@@ -417,40 +481,93 @@ export function buildSite(db: Db, file: ProductsFile, opts: SiteOpts): Map<strin
   const offersAll = items.reduce((n, it) => n + it.offers.filter((o) => !o.stale).length, 0);
   const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many);
 
+  const tickerHtml = (root: string, ds: Item[]) => {
+    if (ds.length < 3) return '';
+    const items = [...ds].sort((a, b) => deals.get(b)!.since.localeCompare(deals.get(a)!.since)).slice(0, 24).map((it) => {
+      const d = deals.get(it)!;
+      return `<a href="${productHref(root, it.slug)}">${catIcon(it.category, 'sm')}<span>${esc(it.title.length > 48 ? it.title.slice(0, 46) + '…' : it.title)}</span><b>${zl0(it.best.now.price)}</b><em>−${Math.round(d.pct)}%</em></a>`;
+    }).join('');
+    // treść powielona — pętla bez przeskoku; czytniki ekranu dostają jedną kopię
+    return `<div class="ticker" aria-label="Najnowsze okazje"><div class="ticker-track"><div class="ticker-set">${items}</div><div class="ticker-set" aria-hidden="true">${items}</div></div></div>`;
+  };
+
+  const gapsHtml = (root: string, its: Item[]) => {
+    const gaps = its.map((it) => {
+      const live = it.offers.filter((o) => !o.stale && o.now.available !== false);
+      if (live.length < 2) return null;
+      const lo = live.reduce((a, b) => (b.now.price < a.now.price ? b : a)), hi = live.reduce((a, b) => (b.now.price > a.now.price ? b : a));
+      return { it, lo, hi, diff: hi.now.price - lo.now.price, pct: (hi.now.price - lo.now.price) / hi.now.price * 100 };
+    }).filter((g): g is NonNullable<typeof g> => !!g && g.pct >= 10).sort((a, b) => b.diff - a.diff).slice(0, 10);
+    if (!gaps.length) return '';
+    return `<section><div class="sec"><h2>Największe różnice między sklepami</h2></div>
+<p class="note" style="margin:-4px 0 12px">Ten sam produkt, różne ceny. Przed zakupem warto sprawdzić, gdzie jest taniej.</p>
+<ol class="gaps">${gaps.map((g) => `<li class="${catClass(g.it.category)}">
+  ${catIcon(g.it.category, 'sm')}<a class="gname" href="${productHref(root, g.it.slug)}">${esc(g.it.title)}</a>
+  <span class="glo"><b>${zl0(g.lo.now.price)}</b> ${esc(g.lo.shop)}</span>
+  <span class="gbar" style="--w:${Math.min(100, g.pct * 2).toFixed(0)}%"><i></i></span>
+  <span class="ghi">${zl0(g.hi.now.price)} ${esc(g.hi.shop)}</span>
+  <span class="gdiff">−${zl0(g.diff)}</span>
+</li>`).join('')}</ol></section>`;
+  };
+
   const listing = (root: string, cat?: string) => {
     const its = items.filter((it) => !cat || it.category === cat);
-    const ds = its.filter((it) => deals.get(it)).sort((a, b) => deals.get(b)!.score - deals.get(a)!.score);
+    const ds = its.filter((it) => deals.get(it)).sort((a, b) => deals.get(b)!.score - deals.get(a)!.score || deals.get(b)!.save - deals.get(a)!.save);
+    const gems = ds.filter((it) => deals.get(it)!.gem).sort((a, b) => deals.get(b)!.pct - deals.get(a)!.pct);
+    const top = gems[0] ?? ds[0];
     const catShops = new Set(its.flatMap((it) => it.offers.filter((o) => !o.stale).map((o) => o.shop)));
-    const hero = `<div class="hero">
-  <div>
+    const saveSum = gems.reduce((n, it) => n + deals.get(it)!.save, 0);
+    const hero = `<div class="hero${top ? ' with-top' : ''}">
+  <div class="hero-main">
     <h1>${cat ? esc(cat) : 'Ceny, które naprawdę spadły'}</h1>
     <p class="lead">${cat
       ? `${its.length} ${plural(its.length, 'produkt', 'produkty', 'produktów')} z ${catShops.size} ${plural(catShops.size, 'sklepu', 'sklepów', 'sklepów')}. Sprawdzamy ceny kilka razy dziennie i pokazujemy, kiedy są niższe niż zwykle.`
-      : `Sprawdzamy ${its.length} ${plural(its.length, 'produkt', 'produkty', 'produktów')} w ${shopsAll.length} ${plural(shopsAll.length, 'sklepie', 'sklepach', 'sklepach')}: ${shopsAll.map(esc).join(', ')}. Okazja to cena niższa niż zwykle dla danego produktu, a nie przekreślona kwota ze sklepu.`}</p>
+      : `Sprawdzamy ${its.length} ${plural(its.length, 'produkt', 'produkty', 'produktów')} w ${shopsAll.length} ${plural(shopsAll.length, 'sklepie', 'sklepach', 'sklepach')}: ${shopsAll.map(esc).join(', ')}. Okazja to cena niższa niż zwykle, niższa niż najniższa z 30 dni podana przez sklep albo wyraźnie niższa niż w innych sklepach.`}</p>
+    <form class="search" role="search" onsubmit="return false">${SEARCH_SVG}<input type="search" id="q" placeholder="${cat ? `Szukaj w kategorii ${esc(cat)}` : 'Szukaj produktu, np. ekspres DeLonghi albo 10316'}" aria-label="Szukaj produktu" autocomplete="off"></form>
+    <ul class="stats">
+      <li><b>${gems.length}</b><span>${plural(gems.length, 'perełka', 'perełki', 'perełek')}</span></li>
+      <li><b>${ds.length}</b><span>${plural(ds.length, 'okazja', 'okazje', 'okazji')}</span></li>
+      <li><b>${its.length}</b><span>${plural(its.length, 'produkt', 'produkty', 'produktów')}</span></li>
+      ${saveSum ? `<li><b>${zl0(saveSum)}</b><span>do zaoszczędzenia na perełkach</span></li>` : ''}
+    </ul>
+    <p class="updated">Ostatnie sprawdzenie cen: ${updated}</p>
   </div>
-  <ul class="stats">
-    <li><b>${its.length}</b><span>${plural(its.length, 'produkt', 'produkty', 'produktów')}</span></li>
-    <li><b>${cat ? its.reduce((n, it) => n + it.offers.filter((o) => !o.stale).length, 0) : offersAll}</b><span>ofert</span></li>
-    <li><b>${ds.length}</b><span>${plural(ds.length, 'okazja', 'okazje', 'okazji')} teraz</span></li>
-  </ul>
+  ${top ? `<div class="hero-top"><p class="kicker">${gems.length ? 'Perełka dnia' : 'Najlepsza okazja teraz'}</p>${gemCard(top, deals.get(top)!, root, true)}</div>` : ''}
 </div>
-<form class="search" role="search" onsubmit="return false">${SEARCH_SVG}<input type="search" id="q" placeholder="${cat ? `Szukaj w kategorii ${esc(cat)}` : 'Szukaj produktu, np. ekspres DeLonghi albo 10316'}" aria-label="Szukaj produktu" autocomplete="off"></form>
-<p class="updated">Ostatnie sprawdzenie cen: ${updated}</p>
 <p class="nores" id="nores" role="status"></p>`;
+
+    const gemsHtml = gems.length > 1
+      ? `<section><div class="sec"><h2>Perełki</h2><span class="note">Oszczędność co najmniej ${GEM_PCT}%</span></div>
+<div class="gems">${gems.slice(1, cat ? 13 : 10).map((it) => gemCard(it, deals.get(it)!, root)).join('\n')}</div></section>`
+      : '';
+
+    const kindsHere = (['history', 'omnibus', 'shops'] as DealKind[]).filter((k) => ds.some((it) => deals.get(it)!.reasons.some((r) => r.kind === k)));
     const dealsHtml = ds.length
-      ? `<section><div class="sec"><h2>Okazje teraz</h2><div class="sortbar" role="group" aria-label="Sortowanie okazji"><button type="button" data-sort="score" aria-pressed="true">Największa obniżka</button><button type="button" data-sort="new" aria-pressed="false">Najświeższe</button></div></div>
-<ul class="deals" id="deals">${ds.slice(0, cat ? ds.length : 40).map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul>${!cat && ds.length > 40 ? `<p class="note" style="margin-top:10px">Pokazano 40 z ${ds.length} okazji. Pozostałe znajdziesz w kategoriach.</p>` : ''}</section>`
-      : `<section><div class="sec"><h2>Okazje teraz</h2></div><div class="empty">${LOGO_SVG(26)}<div><b>Jeszcze nic nie potaniało</b>${firstAt ? `Ceny śledzimy od ${fmtTime(firstAt).split(',')[0]}. ` : ''}Okazja pojawi się, gdy cena spadnie poniżej typowej z ostatnich dni. Oznacz produkty gwiazdką, a powiadomimy Cię na tej stronie.</div></div></section>`;
+      ? `<section id="okazje"><div class="sec"><h2>Wszystkie okazje <span class="count" id="dcount">${ds.length}</span></h2></div>
+<div class="filters" role="group" aria-label="Filtry okazji">
+  <div class="fgroup"><button type="button" class="fchip" data-kind="" aria-pressed="true">Wszystkie</button>${kindsHere.map((k) => `<button type="button" class="fchip" data-kind="${k}" aria-pressed="false" title="${esc(KIND_HINT[k])}">${KIND_LABEL[k]}</button>`).join('')}</div>
+  <div class="fgroup"><label class="fsel">Obniżka<select id="fmin"><option value="0">dowolna</option><option value="10">od 10%</option><option value="20">od 20%</option><option value="30">od 30%</option><option value="50">od 50%</option></select></label>
+  <label class="fsel">Sortuj<select id="fsort"><option value="score">indeks okazji</option><option value="pct">największa obniżka</option><option value="save">największa oszczędność</option><option value="price">najtańsze</option><option value="new">najświeższe</option></select></label></div>
+</div>
+<ul class="deals" id="deals">${ds.slice(0, cat ? ds.length : 60).map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul>
+${!cat && ds.length > 60 ? `<p class="note" style="margin-top:10px">Pokazano 60 z ${ds.length} okazji. Pozostałe znajdziesz w kategoriach.</p>` : ''}
+<p class="nores" id="dnores">Żadna okazja nie spełnia wybranych filtrów.</p></section>`
+      : `<section><div class="sec"><h2>Okazje</h2></div><div class="empty">${LOGO_SVG(26)}<div><b>Jeszcze nic nie potaniało</b>${firstAt ? `Ceny śledzimy od ${fmtTime(firstAt).split(',')[0]}. ` : ''}Okazja pojawi się, gdy cena spadnie poniżej typowej, poniżej najniższej z 30 dni podanej przez sklep albo wyraźnie poniżej cen w innych sklepach. Oznacz produkty gwiazdką, a powiadomimy Cię na tej stronie.</div></div></section>`;
+
     const list = (arr: Item[]) => `<ul class="rows">\n${arr.map((it) => productRow(it, root)).join('\n')}\n</ul>`;
     const products = cat
       ? `<section><div class="sec"><h2>Wszystkie produkty</h2></div>${list(its)}</section>`
       : cats.map((c) => {
         const inCat = its.filter((it) => it.category === c);
-        return `<section><div class="sec"><h2>${catIcon(c, 'sm')}${esc(c)}</h2><a href="${catHref(root, c)}">Zobacz wszystkie (${inCat.length})</a></div>${list(inCat.slice(0, 8))}</section>`;
+        return `<section><div class="sec"><h2>${catIcon(c, 'sm')}${esc(c)}</h2><a href="${catHref(root, c)}">Zobacz wszystkie (${inCat.length})</a></div>${list(inCat.slice(0, 6))}</section>`;
       }).join('\n') + (its.some((it) => !it.category) ? `<section><div class="sec"><h2>${catIcon(undefined, 'sm')}Pozostałe</h2></div>${list(its.filter((it) => !it.category))}</section>` : '');
     const changes = alerts.filter((a) => !cat || its.some((it) => it.offers.some((o) => o.product.id === a.product_id))).slice(0, 10);
-    return `${hero}
+    return `<!--ticker:${encodeURIComponent(tickerHtml(root, ds))}-->
+${hero}
+${gemsHtml}
 ${dealsHtml}
+${gapsHtml(root, its)}
+<section id="recent" hidden><div class="sec"><h2>Ostatnio oglądane</h2><button type="button" class="linkbtn" id="recent-clear">Wyczyść</button></div><ul class="rows" id="recent-list"></ul></section>
 ${products}
 ${cat ? '' : '<section id="more" hidden><div class="sec"><h2>Pozostałe wyniki</h2></div><ul class="rows" id="more-list"></ul></section>'}
 <section><div class="sec"><h2>Ostatnie zmiany cen</h2><a href="${root}okazje.xml">RSS</a></div>${alertList(changes, slugOf, root)}</section>`;
