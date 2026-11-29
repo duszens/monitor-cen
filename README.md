@@ -1,6 +1,6 @@
 # Monitor Cen
 
-Śledzi ceny i dostępność wybranych produktów w kilku sklepach. Zapisuje historię i generuje statyczną stronę z okazjami: podstrona każdego produktu ma wykres historii ceny, porównanie sklepów i linki partnerskie. Odwiedzający może obserwować produkty i dostaje powiadomienie **na stronie**, gdy cena spadnie.
+Śledzi ceny i dostępność wybranych produktów w kilku sklepach (LEGO, elektronika, AGD, gry i konsole). Zapisuje historię i generuje statyczną stronę z okazjami: lista okazji z **indeksem okazji 0–100**, strony kategorii, podstrona każdego produktu ma wykres historii ceny, porównanie sklepów i linki partnerskie. Odwiedzający może obserwować produkty i dostaje powiadomienie **na stronie**, gdy cena spadnie.
 
 **Źródła cen:**
 1. **Feedy produktowe z sieci afiliacyjnych** (główne źródło): Google Merchant XML, XML Ceneo albo CSV. Są legalne i stabilne, zawierają linki partnerskie i nie wymagają pobierania stron sklepów.
@@ -12,7 +12,7 @@
 npm install
 npm run demo     # symulacja 8 dni bez internetu: 2 feedy + 1 strona → alerty w konsoli + out/demo/
 python3 -m http.server -d out/demo 8000   # podgląd z działającym „Obserwuj” (http://localhost:8000)
-npm test         # 22 testy
+npm test         # 28 testów
 ```
 
 Na prawdziwych danych:
@@ -22,6 +22,18 @@ cp config/products.example.json config/products.json  # feedy, produkty, ceny do
 npm run check    # pobierz feedy i ceny, zapisz historię i alerty
 npm run site     # out/ — strona gotowa do wysłania na hosting
 ```
+
+## Aktualne źródła (29.11.2026)
+`config/products.json`: 24 produkty, 39 ofert ze stron **MediaMarkt**, **Morele** i **Planeta Klocków**. Każdy adres został sprawdzony: `robots.txt` pozwala, sklep odpowiada naszemu botowi, a cena jest w schema.org. Linki są zwykłe, bez prowizji, dopóki nie podepniesz programów partnerskich.
+- **Odrzucone sklepy**, bo blokują boty (403): x-kom, al.to, Media Expert, Neonet, RTV Euro AGD, OleOle, Avans, electro.pl, Allegro, lego.com. Empik: brak ceny w danych strukturalnych.
+- **Odrzucone oferty:** produkt po ekspozycji oraz ceny zewnętrznych sprzedawców i zestawów, które wyglądałyby na „okazję”.
+- Dodając nowy produkt, sprawdź go przez `npm run check`. Przed rozwojem warto przejrzeć regulaminy sklepów (sekcja „Prawo”).
+
+## Indeks okazji
+- „Zwykle” to mediana **najlepszej ceny** produktu z 30 dni przed obecną serią. Różnice między sklepami nie są traktowane jako obniżka.
+- Wynik: 3 pkt za każdy 1% obniżki, +20 za najniższą cenę od 90 dni, do +10 za przewagę nad innymi sklepami (maks. 100). Opisy: ≥ 75 „Świetna okazja”, ≥ 50 „Dobra okazja”, poniżej „Okazja”.
+- Okazja wymaga co najmniej `minHistory` pomiarów i obniżki ≥ 3%. Przez pierwsze dni strona pokazuje więc tylko produkty i ceny, bez okazji.
+- Wygląd celowo nie naśladuje Peppera: nie ma „temperatury”, głosowania ani ich nazewnictwa. Sortowanie: „Największa obniżka” i „Najświeższe”.
 
 ## Konfiguracja (`config/products.json`)
 - **`feeds`**: `id`, `shop` (nazwa sklepu na stronie), `url` (http(s) albo ścieżka do pliku), `format` (`google` / `ceneo` / `csv` z mapowaniem kolumn w `csv.columns`).
@@ -45,7 +57,7 @@ npm run site     # out/ — strona gotowa do wysłania na hosting
 - **„Obserwuj”**: odwiedzający klika przycisk przy produkcie (opcjonalnie ustawia cenę docelową na podstronie). Lista jest zapisana w jego przeglądarce (localStorage), bez konta i bez serwera. Przy kolejnej wizycie strona porównuje ceny z `data/ceny.json` i pokazuje powiadomienie oraz licznik przy 🔔. Ograniczenie: powiadomienie jest widoczne dopiero po wejściu na stronę.
 
 ## Strona (`npm run site`)
-`index.html` (okazje + wszystkie produkty) · `p/<grupa>.html` (wykres ceny w każdym sklepie, najniższa 30/90 dni, ocena „czy to dobra cena”, tabela sklepów, JSON-LD `AggregateOffer`) · `okazje.xml` (RSS) · `data/ceny.json` · `sitemap.xml` i `robots.txt` (gdy ustawiony `SITE_URL`). Oferta bez nowego pomiaru od 7 dni (np. zniknęła z feedu) nie jest liczona jako najtańsza.
+`index.html` i `k/<kategoria>.html` (okazje + wszystkie produkty) · `p/<grupa>.html` (wykres ceny w każdym sklepie, najniższa 30/90 dni, ocena „czy to dobra cena”, tabela sklepów, JSON-LD `AggregateOffer`) · `okazje.xml` (RSS) · `data/ceny.json` · `sitemap.xml` i `robots.txt` (gdy ustawiony `SITE_URL`). Oferta bez nowego pomiaru od 7 dni (np. zniknęła z feedu) nie jest liczona jako najtańsza.
 
 ## Publikacja
 **Cloudflare Pages (darmowo, jak stokradar)**: projekt `monitor-cen`, adres **https://monitor-cen.pages.dev**. Wrangler jest zalogowany na to samo konto.
@@ -53,7 +65,7 @@ npm run site     # out/ — strona gotowa do wysłania na hosting
 npm run deploy        # check nie jest wołany: buduje out/site z bazy i publikuje (adresy bez .html)
 npm run deploy:demo   # publikuje demo z banerem „dane przykładowe” (robots.txt blokuje indeksowanie)
 ```
-Obecnie (29.11.2026) opublikowane jest **demo**. Po podpięciu prawdziwych feedów `npm run check && npm run deploy` (albo automat) zastąpi je prawdziwą stroną. Własną domenę dodajesz w panelu Cloudflare: Pages → monitor-cen → Custom domains.
+Od 29.11.2026 opublikowana jest **prawdziwa strona** (ceny z MediaMarkt, Morele i Planety Klocków). Lokalnie: `npm run check && npm run deploy` (ustawienia w `.env`). Własną domenę dodajesz w panelu Cloudflare: Pages → monitor-cen → Custom domains.
 
 Alternatywa: zwykły hosting przez FTP (seohost). `npm run site` z `CLEAN_URLS=0` daje linki z `.html`, które działają na Apache.
 
@@ -102,5 +114,5 @@ Co 4 godziny: testy → `check` → `site` → publikacja. Historia cen jest prz
 
 ## Prawo
 - Ceny i nazwy produktów to fakty, ale **regulaminy sklepów** mogą zabraniać automatycznego pobierania. Przed dodaniem sklepu sprawdź regulamin i robots.txt albo korzystaj z feedów partnerskich.
-- Nie kopiuj opisów ani zdjęć produktów bez zgody (prawo autorskie). Feedy partnerskie zwykle na to pozwalają.
-- Linki partnerskie oznaczaj jako reklamowe (na stronie jest to w stopce i `rel="sponsored"`).
+- Nie kopiuj opisów ani zdjęć produktów bez zgody (prawo autorskie). **Strona nie pokazuje zdjęć pobranych ze stron sklepów**, tylko z feedów partnerskich (które zwykle na to pozwalają). Bez zdjęcia karta ma ikonę kategorii.
+- Linki partnerskie oznaczaj jako reklamowe. Stopka informuje o reklamie tylko wtedy, gdy jakiś link jest partnerski; linki mają `rel="sponsored"`.

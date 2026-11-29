@@ -96,3 +96,10 @@ Disallow: /tylko-dla-ludzi
   assert.equal(isAllowed(g, '/koszyk', 'MonitorCenBot'), true);
   assert.equal(isAllowed(g, '/tylko-dla-ludzi/a', 'MonitorCenBot'), false);
 });
+
+test('JSON-LD: produkt zagnieżdżony w BuyAction (MediaMarkt) i mainEntity', () => {
+  const buy = `<script type="application/ld+json">{"@context":"https://schema.org/","@type":"BuyAction","object":{"@type":"Product","name":"Ekspres","offers":{"@type":"Offer","price":2336,"priceCurrency":"PLN","availability":"https://schema.org/InStock"}}}</script>`;
+  assert.deepEqual([extractOffer(buy)!.price, extractOffer(buy)!.name], [2336, 'Ekspres']);
+  const page = `<script type="application/ld+json">{"@type":"WebPage","mainEntity":{"@type":"Product","name":"X","offers":[{"@type":"Offer","price":"99,90"}]}}</script>`;
+  assert.equal(extractOffer(page)!.price, 99.9);
+});

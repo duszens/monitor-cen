@@ -1,0 +1,323 @@
+{
+  "rules": {
+    "dropPercent": 8,
+    "lowestDays": 90,
+    "minHistory": 4
+  },
+  "targets": {},
+  "feeds": [],
+  "products": [
+    {
+      "id": "delonghi-ecam-22-110-b-mediamarkt",
+      "group": "delonghi-ecam-22-110-b",
+      "name": "Ekspres DeLonghi Magnifica S ECAM 22.110.B",
+      "category": "AGD",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_ekspres-cisnieniowy-de-longhi-ecam-22110b-1114783.html"
+    },
+    {
+      "id": "delonghi-ecam-22-110-b-morele",
+      "group": "delonghi-ecam-22-110-b",
+      "name": "Ekspres DeLonghi Magnifica S ECAM 22.110.B",
+      "category": "AGD",
+      "shop": "Morele",
+      "url": "https://www.morele.net/ekspres-cisnieniowy-delonghi-magnifica-s-ecam-22-110-b-15814703/"
+    },
+    {
+      "id": "delonghi-magnifica-evo-mediamarkt",
+      "group": "delonghi-magnifica-evo",
+      "name": "Ekspres DeLonghi Magnifica Evo",
+      "category": "AGD",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_ekspres-do-kawy-delonghi-magnifica-evo-1800-ml-srebrny-czarny-175635983.html"
+    },
+    {
+      "id": "philips-ep2220-mediamarkt",
+      "group": "philips-ep2220",
+      "name": "Ekspres Philips 2200 EP2220/10",
+      "category": "AGD",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_ekspres-do-espresso-philips-2200-series-ep222010-czarny-98981377.html"
+    },
+    {
+      "id": "philips-ep2220-morele",
+      "group": "philips-ep2220",
+      "name": "Ekspres Philips 2200 EP2220/10",
+      "category": "AGD",
+      "shop": "Morele",
+      "url": "https://www.morele.net/ekspres-cisnieniowy-philips-ep2220-10-5938496/"
+    },
+    {
+      "id": "roborock-qrevo-curv-mediamarkt",
+      "group": "roborock-qrevo-curv",
+      "name": "Robot Roborock Qrevo Curv",
+      "category": "AGD",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_robot-odkurzajacy-roborock-qrevo-curv-5a1-czarny-bialy-160713748.html"
+    },
+    {
+      "id": "roborock-saros-10-mediamarkt",
+      "group": "roborock-saros-10",
+      "name": "Robot Roborock Saros 10",
+      "category": "AGD",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_robot-odkurzajacy-roborock-saros-10-bialy-154894616.html"
+    },
+    {
+      "id": "airpods-pro-3-mediamarkt",
+      "group": "airpods-pro-3",
+      "name": "Apple AirPods Pro 3",
+      "category": "Elektronika",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_sluchawki-apple-airpods-pro-3-bialy-1498049.html"
+    },
+    {
+      "id": "iphone-17-pro-512-mediamarkt",
+      "group": "iphone-17-pro-512",
+      "name": "Apple iPhone 17 Pro 512 GB",
+      "category": "Elektronika",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_smartfon-apple-iphone-17-pro-5g-512-gb-pomaranczowy-168733955.html"
+    },
+    {
+      "id": "kindle-paperwhite-signature-mediamarkt",
+      "group": "kindle-paperwhite-signature",
+      "name": "Kindle Paperwhite Signature Edition 32 GB",
+      "category": "Elektronika",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_czytnik-e-bookow-kindle-paperwhite-signature-edt-najnowsza-generacja-32gb-czarny-metalik-150525008.html"
+    },
+    {
+      "id": "sony-wh-1000xm5-mediamarkt",
+      "group": "sony-wh-1000xm5",
+      "name": "Słuchawki Sony WH-1000XM5",
+      "category": "Elektronika",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_sluchawki-bezprzewodowe-sony-wh-1000xm5-anc-srebrny-1465696.html"
+    },
+    {
+      "id": "sony-wh-1000xm6-mediamarkt",
+      "group": "sony-wh-1000xm6",
+      "name": "Słuchawki Sony WH-1000XM6",
+      "category": "Elektronika",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_sluchawki-sony-wh-1000xm6-czarny-1493411.html"
+    },
+    {
+      "id": "dualsense-bialy-mediamarkt",
+      "group": "dualsense-bialy",
+      "name": "Kontroler Sony DualSense (biały)",
+      "category": "Gry i konsole",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_kontroler-bezprzewodowy-sony-dualsense-bialy-166764622.html"
+    },
+    {
+      "id": "switch-2-mario-kart-mediamarkt",
+      "group": "switch-2-mario-kart",
+      "name": "Nintendo Switch 2 + Mario Kart World",
+      "category": "Gry i konsole",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_konsola-nintendo-switch-2-mario-kart-world-nso-3m-czarny-1507984.html"
+    },
+    {
+      "id": "xbox-series-x-mediamarkt",
+      "group": "xbox-series-x",
+      "name": "Konsola Xbox Series X 1 TB",
+      "category": "Gry i konsole",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_konsola-do-gier-microsoft-xbox-series-x-1tb-czarny-146857941.html"
+    },
+    {
+      "id": "lego-10305-mediamarkt",
+      "group": "lego-10305",
+      "name": "LEGO Icons 10305 Zamek rycerzy herbu Lew",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_klocki-lego-icons-10305-zamek-rycerzy-herbu-lew-146178171.html"
+    },
+    {
+      "id": "lego-10305-morele",
+      "group": "lego-10305",
+      "name": "LEGO Icons 10305 Zamek rycerzy herbu Lew",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-zamek-rycerzy-herbu-lew-10305-11479887/"
+    },
+    {
+      "id": "lego-10316-mediamarkt",
+      "group": "lego-10316",
+      "name": "LEGO Władca Pierścieni 10316 Rivendell",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_zabawki-do-budowania-lego-10316-wielobarwny-146364642.html"
+    },
+    {
+      "id": "lego-10316-morele",
+      "group": "lego-10316",
+      "name": "LEGO Władca Pierścieni 10316 Rivendell",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-lord-of-the-rings-wladca-pierscieni-rivendell-10316-12921309/"
+    },
+    {
+      "id": "lego-10332-mediamarkt",
+      "group": "lego-10332",
+      "name": "LEGO Icons 10332 Średniowieczny plac miejski",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_klocki-lego-10332-wielobarwny-146365116.html"
+    },
+    {
+      "id": "lego-10332-morele",
+      "group": "lego-10332",
+      "name": "LEGO Icons 10332 Średniowieczny plac miejski",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-sredniowieczny-plac-miejski-10332-13252963/"
+    },
+    {
+      "id": "lego-10333-mediamarkt",
+      "group": "lego-10333",
+      "name": "LEGO Władca Pierścieni 10333 Barad-dûr",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_zabawki-do-budowania-lego-10333-wielobarwny-146178074.html"
+    },
+    {
+      "id": "lego-10333-morele",
+      "group": "lego-10333",
+      "name": "LEGO Władca Pierścieni 10333 Barad-dûr",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-wladca-pierscieni-barad-d-r-10333-14136786/"
+    },
+    {
+      "id": "lego-10341-morele",
+      "group": "lego-10341",
+      "name": "LEGO Icons 10341 Rakieta SLS NASA Artemis",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-rakieta-sls-nasa-artemis-10341-14127760/"
+    },
+    {
+      "id": "lego-10342-mediamarkt",
+      "group": "lego-10342",
+      "name": "LEGO Botanicals 10342 Piękny bukiet różowych kwiatów",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_klocki-lego-botanicals-piekny-bukiet-rozowych-kwiatow-10342-1488939.html"
+    },
+    {
+      "id": "lego-10342-morele",
+      "group": "lego-10342",
+      "name": "LEGO Botanicals 10342 Piękny bukiet różowych kwiatów",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-botanicals-piekny-bukiet-rozowych-kwiatow-10342-14455790/"
+    },
+    {
+      "id": "lego-10342-planetaklockow",
+      "group": "lego-10342",
+      "name": "LEGO Botanicals 10342 Piękny bukiet różowych kwiatów",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10342-botanicals-piekny-bukiet-rozowych-kwiatow"
+    },
+    {
+      "id": "lego-42115-mediamarkt",
+      "group": "lego-42115",
+      "name": "LEGO Technic 42115 Lamborghini Sián FKP 37",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_zabawki-do-budowania-lego-42115-technic-lamborghini-sian-fkp-37-wielokolorowy-108169124.html"
+    },
+    {
+      "id": "lego-42115-morele",
+      "group": "lego-42115",
+      "name": "LEGO Technic 42115 Lamborghini Sián FKP 37",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-technic-lamborghini-si-n-fkp-37-42115-5943873/"
+    },
+    {
+      "id": "lego-42143-mediamarkt",
+      "group": "lego-42143",
+      "name": "LEGO Technic 42143 Ferrari Daytona SP3",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_klocki-lego-technic-42143-ferrari-daytona-sp3-wielobarwny-133782966.html"
+    },
+    {
+      "id": "lego-42143-morele",
+      "group": "lego-42143",
+      "name": "LEGO Technic 42143 Ferrari Daytona SP3",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-technic-ferrari-daytona-sp3-42143-11479886/"
+    },
+    {
+      "id": "lego-42143-planetaklockow",
+      "group": "lego-42143",
+      "name": "LEGO Technic 42143 Ferrari Daytona SP3",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-42143-technic-ferrari-daytona-sp3"
+    },
+    {
+      "id": "lego-42171-mediamarkt",
+      "group": "lego-42171",
+      "name": "LEGO Technic 42171 Mercedes-AMG F1 W14 E Performance",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_zabawki-do-budowania-lego-42171-wielobarwny-143862157.html"
+    },
+    {
+      "id": "lego-42171-morele",
+      "group": "lego-42171",
+      "name": "LEGO Technic 42171 Mercedes-AMG F1 W14 E Performance",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-technic-mercedes-amg-f1-w14-e-performance-42171-13179900/"
+    },
+    {
+      "id": "lego-42171-planetaklockow",
+      "group": "lego-42171",
+      "name": "LEGO Technic 42171 Mercedes-AMG F1 W14 E Performance",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-42171-technic-mercedes-amg-f1-w14-e-performance"
+    },
+    {
+      "id": "lego-42172-mediamarkt",
+      "group": "lego-42172",
+      "name": "LEGO Technic 42172 McLaren P1",
+      "category": "LEGO",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_klocki-lego-technic-42172-mclaren-p1-wielobarwny-145962733.html"
+    },
+    {
+      "id": "lego-42172-morele",
+      "group": "lego-42172",
+      "name": "LEGO Technic 42172 McLaren P1",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-technic-mclaren-p1-42172-13809731/"
+    },
+    {
+      "id": "lego-42172-planetaklockow",
+      "group": "lego-42172",
+      "name": "LEGO Technic 42172 McLaren P1",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-42172-technic"
+    },
+    {
+      "id": "lego-75355-morele",
+      "group": "lego-75355",
+      "name": "LEGO Star Wars 75355 Myśliwiec X-Wing",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-star-wars-mysliwiec-x-wing-75355-13093201/"
+    }
+  ]
+}

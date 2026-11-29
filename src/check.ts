@@ -20,6 +20,8 @@ const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
  */
 export async function checkAll(db: Db, file: ProductsFile, get: Fetchers, at = () => new Date().toISOString()): Promise<Alert[]> {
   const found: { p: Product; offer: Offer }[] = [];
+  // jeden znacznik czasu na przebieg: oferty z różnych sklepów to ten sam pomiar, a nie kolejne
+  const runAt = at();
 
   for (const src of file.feeds ?? []) {
     try {
@@ -51,7 +53,7 @@ export async function checkAll(db: Db, file: ProductsFile, get: Fetchers, at = (
   const candidates: Alert[] = [];
   for (const { p, offer } of found) {
     const prev = history(db, p.id);
-    const point = { at: at(), price: offer.price, available: offer.available };
+    const point = { at: runAt, price: offer.price, available: offer.available };
     savePrice(db, p.id, offer, point.at);
     console.log(`${p.id}: ${offer.price} ${offer.currency}${offer.available === false ? ' (brak)' : ''} [${offer.source}]`);
     const a = strongest(evaluate(p, prev, point, file.rules));
@@ -72,7 +74,7 @@ export async function checkAll(db: Db, file: ProductsFile, get: Fetchers, at = (
       if (groupsAlerted.has(g) || (cheapest && cheapest.p.id !== a.product.id && cheapest.last!.price < a.price)) continue;
       groupsAlerted.add(g);
     }
-    saveAlert(db, a, at());
+    saveAlert(db, a, runAt);
     console.log(`  [ALERT] ${a.message}`);
     sent.push(a);
   }

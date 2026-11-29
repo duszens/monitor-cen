@@ -37,12 +37,13 @@ const availability = (v: unknown): boolean | null => {
 
 type Json = Record<string, unknown>;
 
-function* walk(node: unknown): Generator<Json> {
-  if (Array.isArray(node)) for (const n of node) yield* walk(n);
+/** Wszystkie obiekty w JSON-LD, także zagnieżdżone (@graph, BuyAction.object, WebPage.mainEntity…). */
+function* walk(node: unknown, depth = 0): Generator<Json> {
+  if (depth > 8) return;
+  if (Array.isArray(node)) for (const n of node) yield* walk(n, depth + 1);
   else if (node && typeof node === 'object') {
     yield node as Json;
-    const o = node as Json;
-    if (o['@graph']) yield* walk(o['@graph']);
+    for (const v of Object.values(node as Json)) if (v && typeof v === 'object') yield* walk(v, depth + 1);
   }
 }
 

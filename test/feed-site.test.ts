@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { checkAll } from '../src/check.ts';
 import { openDb, recentAlerts, storedProducts } from '../src/db.ts';
 import { feedAvailability, filterItems, groupKey, itemToProduct, parseCeneoFeed, parseCsv, parseCsvFeed, parseGoogleFeed, slugify } from '../src/feed.ts';
-import { buildSite, collectItems, verdict } from '../src/site.ts';
+import { bestTimeline, buildSite, collectItems, dealOf, verdict } from '../src/site.ts';
 import type { FeedSource, ProductsFile } from '../src/types.ts';
 
 const fx = (f: string) => readFileSync(new URL(`fixtures/${f}`, import.meta.url), 'utf8');
@@ -146,4 +146,65 @@ test('cleanUrls (Cloudflare Pages): linki, canonical i sitemap bez .html; demo n
   assert.ok(!demo.has('sitemap.xml'));
   // bez cleanUrls (FTP) zostaje .html
   assert.match(buildSite(db, file(), { title: 'x' }).get('index.html')!, /href="p\/lego-10305\.html"/);
+});
+
+test('indeks okazji: odniesienie z historii najlepszej ceny, nie z różnic między sklepami', async () => {
+  // A: 1500 przez 4 dni, potem 1200; B stale 1600
+  const { db } = await run([[1500, 1600], [1500, 1600], [1500, 1600], [1500, 1600], [1200, 1600]]);
+  const now = Date.UTC(2026, 10, 6);
+  const [it] = collectItems(db, file());
+  assert.deepEqual(bestTimeline(it.offers).map((p) => p.price), [1500, 1500, 1500, 1500, 1200]);
+  const d = dealOf(it, now, 4)!;
+  assert.equal(d.ref, 1500);
+  assert.equal(Math.round(d.pct), 20);
+  assert.equal(d.lowest90, true);
+  assert.equal(d.cheaperThan, 1);
+  assert.equal(d.score, Math.min(100, Math.round(20 * 3 + 20 + Math.min(10, (1600 - 1200) / 1200 * 100))));
+  assert.equal(d.since, new Date(Date.UTC(2026, 10, 5)).toISOString());
+  const page = buildSite(db, file(), { title: 'x', now: new Date(now) }).get('index.html')!;
+  assert.match(page, /class="deal" data-score="\d+"/);
+  assert.match(page, /zwykle 1500,00 zł/);
+});
+
+test('bez okazji: za krótka historia albo tylko tańszy sklep bez spadku ceny', async () => {
+  const short = await run([[1500, 1600], [1200, 1600]]);
+  assert.equal(dealOf(collectItems(short.db, file())[0], Date.UTC(2026, 10, 3), 4), null);
+  const flat = await run([[1000, 1600], [1000, 1600], [1000, 1600], [1000, 1600], [1000, 1600]]);
+  const [it] = collectItems(flat.db, file());
+  assert.equal(dealOf(it, Date.UTC(2026, 10, 6), 4), null);
+  assert.match(buildSite(flat.db, file(), { title: 'x' }).get('index.html')!, /Brak okazji w tej chwili/);
+});
+
+test('strony kategorii i brak zdjęć ze stron sklepów', async () => {
+  const db = openDb(':memory:');
+  const f: ProductsFile = { rules: file().rules, products: [
+    { id: 'e1', name: 'Słuchawki', category: 'Elektronika', url: 'https://s.pl/1' },
+    { id: 'l1', name: 'Zestaw', category: 'LEGO', url: 'https://s.pl/2' },
+  ] };
+  const html = '<script type="application/ld+json">{"@type":"Product","image":"https://s.pl/foto.jpg","offers":{"price":100}}</script>';
+  await checkAll(db, f, { page: async () => html, feed: async () => '' });
+  const site = buildSite(db, f, { title: 'x', url: 'https://o.example' });
+  assert.ok(site.has('k/elektronika.html') && site.has('k/lego.html'));
+  assert.match(site.get('k/lego.html')!, /Zestaw/);
+  assert.doesNotMatch(site.get('k/lego.html')!, /Słuchawki<\/a>/);
+  assert.doesNotMatch(site.get('index.html')!, /foto\.jpg/);
+  assert.match(site.get('sitemap.xml')!, /k\/lego\.html/);
+});
+
+test('różnica cen między sklepami pierwszego dnia nie jest „obniżką” ani „najniższą”', async () => {
+  const { db } = await run([[669, 1058]]);
+  const html = buildSite(db, file(), { title: 'x' }).get('index.html')!;
+  assert.doesNotMatch(html, /class="badge">−\d+%/);
+  assert.doesNotMatch(html, /badge low">najniższa/);
+  assert.match(html, /2 sklepy: 669,00 zł – 1058,00 zł/);
+  assert.match(verdict(collectItems(db, file())[0]).text, /Za mało pomiarów/);
+});
+
+test('jeden przebieg = jeden znacznik czasu dla wszystkich ofert', async () => {
+  const db = openDb(':memory:');
+  let n = 0;
+  await checkAll(db, file(), { page: async () => '', feed: async (u) => feedXml(u === 'A' ? 1265 : 1106) }, () => new Date(Date.UTC(2026, 10, 1, 0, 0, n++)).toISOString());
+  const [it] = collectItems(db, file());
+  assert.equal(it.timeline.length, 1);
+  assert.doesNotMatch(buildSite(db, file(), { title: 'x' }).get('index.html')!, /class="badge">−\d+%/);
 });

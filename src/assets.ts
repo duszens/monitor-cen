@@ -65,6 +65,36 @@ th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line) }
 .watchform .btn { flex:0 0 auto }
 .note { color:var(--muted); font-size:.85rem; margin:8px 0 0 }
 .demo { margin:16px 0 0; padding:10px 14px; border-radius:10px; border:1px dashed var(--accent); background:var(--soft); font-size:.9rem }
+.tabs { display:flex; gap:6px; overflow-x:auto; padding:14px 0 2px; margin:0 -16px; padding-left:16px; padding-right:16px; scrollbar-width:none }
+.tabs a { flex:0 0 auto; text-decoration:none; padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:.9rem; white-space:nowrap }
+.tabs a[aria-current="page"] { background:var(--text); color:var(--bg); border-color:var(--text) }
+.sortbar { display:flex; gap:6px; margin:0 0 10px }
+.sortbar button { font:inherit; font-size:.88rem; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer }
+.sortbar button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600 }
+.deals { list-style:none; margin:0; padding:0; display:grid; gap:10px }
+.deal { display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:14px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px }
+.deal .thumb { width:96px; height:96px; border-radius:10px; background:var(--bg); display:grid; place-items:center; overflow:hidden; text-decoration:none; font-size:2.4rem }
+.deal .thumb img { width:100%; height:100%; object-fit:contain; background:#fff }
+.deal h3 { margin:2px 0; font-size:1.05rem; line-height:1.3 } .deal h3 a { text-decoration:none } .deal h3 a:hover { text-decoration:underline }
+.drow { margin:0; font-size:.82rem; color:var(--muted) }
+.dprice { margin:4px 0 0; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline }
+.dprice b { font-size:1.35rem; color:var(--text); font-variant-numeric:tabular-nums } .dprice s { color:var(--muted); font-size:.9rem } .dprice .shop { font-size:.85rem; color:var(--muted) }
+.deal .meta { margin-top:4px }
+.deal .cta { display:flex; flex-direction:column; gap:8px; min-width:170px }
+.deal .cta .btn { background:var(--text); color:var(--bg) }
+.score { display:inline-flex; align-items:center; gap:6px; font-size:.8rem; color:var(--text) }
+.score b { font-size:.95rem; font-variant-numeric:tabular-nums; min-width:1.6em }
+.score i { width:54px; height:6px; border-radius:3px; background:var(--line); position:relative; overflow:hidden }
+.score i::after { content:""; position:absolute; inset:0 auto 0 0; width:var(--v); background:var(--sc); border-radius:3px }
+.score span { font-weight:600; color:var(--sc) }
+.score.s-top { --sc:var(--ok) } .score.s-good { --sc:#0e7490 } .score.s-ok { --sc:var(--muted) }
+@media (prefers-color-scheme: dark) { .score.s-good { --sc:#22d3ee } }
+@media (max-width:640px) {
+  .deal { grid-template-columns:64px minmax(0,1fr); gap:10px }
+  .deal .thumb { width:64px; height:64px; font-size:1.8rem }
+  .deal .cta { grid-column:1 / -1; flex-direction:row; min-width:0 } .deal .cta .btn { flex:1 }
+}
+.empty { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:16px; color:var(--muted); margin:0 }
 footer { color:var(--muted); font-size:.8rem; padding:32px 0 }
 `;
 
@@ -165,6 +195,26 @@ export const APP_JS = `
     toast.querySelector('[data-close]').onclick = markSeen;
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel && !panel.hidden) { panel.hidden = true; bell.setAttribute('aria-expanded', 'false'); } });
+
+  // czas względny („2 godz. temu”) — strona jest statyczna, więc liczymy w przeglądarce
+  const rel = (iso) => {
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (!(m >= 0)) return null;
+    if (m < 60) return m <= 1 ? 'przed chwilą' : m + ' min temu';
+    const h = Math.round(m / 60); if (h < 24) return h + ' godz. temu';
+    const d = Math.round(h / 24); return d === 1 ? 'wczoraj' : d + ' dni temu';
+  };
+  document.querySelectorAll('time[data-rel]').forEach((t) => { const r = rel(t.getAttribute('datetime')); if (r) { t.title = t.textContent; t.textContent = r; } });
+
+  // sortowanie okazji: indeks / najświeższe
+  const deals = document.getElementById('deals');
+  document.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.sort;
+    document.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const items = [...deals.children];
+    items.sort((a, c) => key === 'new' ? c.dataset.since.localeCompare(a.dataset.since) : Number(c.dataset.score) - Number(a.dataset.score));
+    deals.append(...items);
+  }));
 
   sync(); render();
   fetch(ROOT + 'data/ceny.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { prices = d.products || {}; render(); sync(); }).catch(() => {});
