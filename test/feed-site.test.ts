@@ -258,3 +258,20 @@ test('sklep, który przestał odpowiadać, jest pomijany po kilku błędach z rz
   const meta = db.prepare("SELECT last_error FROM meta WHERE product_id = 'z19'").get() as { last_error: string };
   assert.match(meta.last_error, /pominięto/);
 });
+
+test('strony sklepów, „jak liczymy”, 404, okazje.json, PWA', async () => {
+  const { db } = await run([[669, 1058]]);
+  const site = buildSite(db, file(), { title: 'x', url: 'https://o.example', cleanUrls: true });
+  const shopA = site.get('s/sklep-a.html')!, shopB = site.get('s/sklep-b.html')!;
+  assert.match(shopA, /tu najtaniej/);
+  assert.match(shopB, /taniej w Sklep A: 669 zł/);
+  assert.match(site.get('p/lego-10305.html')!, /<a href="\.\.\/s\/sklep-a">Sklep A<\/a>/);
+  assert.match(site.get('jak-liczymy.html')!, /Promocja w sklepie/);
+  assert.ok(site.has('404.html'));
+  const okazje = JSON.parse(site.get('data/okazje.json')!);
+  assert.equal(okazje.deals[0].reasons[0].kind, 'shops');
+  assert.equal(JSON.parse(site.get('manifest.webmanifest')!).display, 'standalone');
+  assert.match(site.get('sw.js')!, /const V = 'mc-\d+'/);
+  assert.match(site.get('sitemap.xml')!, /\/s\/sklep-a</);
+  assert.match(site.get('index.html')!, /<a href="s\/sklep-b">Sklep B<\/a>/); // stopka
+});

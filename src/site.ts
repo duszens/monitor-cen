@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { affiliateLink } from './alerts.ts';
-import { APP_JS, STYLE_CSS } from './assets.ts';
+import { APP_JS, STYLE_CSS, SW_JS } from './assets.ts';
 import { catClass, catIcon, LOGO_SVG } from './brand.ts';
 import { getMeta, history, recentAlerts, storedProducts, type Db, type StoredAlert } from './db.ts';
 import { slugify } from './feed.ts';
@@ -206,13 +206,14 @@ const shortDate = (t: number) => new Date(t).toLocaleDateString('pl-PL', { day: 
 const dayHour = (t: number) => new Date(t).toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
 
 /** Wykres historii ceny: linia schodkowa na sklep (cena obowiązuje do następnego pomiaru). */
-export function priceChart(offers: Offer[]): string {
+export function priceChart(offers: Offer[], refLine?: { value: number; label: string }): string {
   const series = offers.filter((o) => o.hist.length).slice(0, 5);
   const all = series.flatMap((o) => o.hist);
   if (all.length < 2) return '<p class="note">Wykres pojawi się po kolejnych pomiarach.</p>';
   const W = 720, H = 260, L = 86, R = 12, T = 12, B = 28;
   const t0 = Math.min(...all.map((p) => Date.parse(p.at))), t1 = Math.max(...all.map((p) => Date.parse(p.at)));
-  const lo = Math.min(...all.map((p) => p.price)), hi = Math.max(...all.map((p) => p.price));
+  const vals = all.map((p) => p.price).concat(refLine ? [refLine.value] : []);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
   const step = niceStep(hi - lo || hi * 0.1);
   const yMin = Math.floor((lo - step * 0.3) / step) * step, yMax = Math.ceil((hi + step * 0.3) / step) * step;
   const x = (t: number) => L + ((t - t0) / (t1 - t0 || 1)) * (W - L - R);
@@ -237,17 +238,21 @@ export function priceChart(offers: Offer[]): string {
   }).join('');
   const legend = series.map((o, i) => `<li><i style="background:var(--s${i + 1})"></i>${esc(o.shop)}</li>`).join('');
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Historia ceny od ${shortDate(t0)} do ${shortDate(t1)}: od ${zl(lo)} do ${zl(hi)}">
-<g class="grid">${grid.join('')}</g>${xl}${lines}</svg>
-<ul class="legend">${legend}<li>pusta kropka = niedostępny</li></ul>`;
+<g class="grid">${grid.join('')}</g>${xl}${refLine ? `<line x1="${L}" x2="${W - R}" y1="${y(refLine.value).toFixed(1)}" y2="${y(refLine.value).toFixed(1)}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="6 5"/><text class="reflbl" x="${W - R}" y="${(y(refLine.value) - 6).toFixed(1)}" text-anchor="end">${esc(refLine.label)}</text>` : ''}${lines}</svg>
+<ul class="legend">${legend}${refLine ? '<li><i style="background:var(--warn)"></i>najniższa z 30 dni wg sklepu</li>' : ''}<li>pusta kropka = niedostępny</li></ul>`;
 }
 
 const STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
 const SEARCH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
 const BELL_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
 
-/** Kategorie w nagłówku (ustawiane na początku buildSite). */
+/** Kategorie w nagłówku (ustawiane na początku buildSite) i liczba okazji w każdej. */
 let navCats: string[] = [];
+let navDeals = new Map<string, number>();
 const catHrefFor = (root: string, c?: string) => (c ? `${root}k/${slugify(c)}${ext}` : homeHref(root));
+const shopHref = (root: string, shop: string) => `${root}s/${slugify(shop)}${ext}`;
+let shopPages = new Set<string>();
+const shopLink = (root: string, shop: string) => (shopPages.has(shop) ? `<a href="${shopHref(root, shop)}">${esc(shop)}</a>` : esc(shop));
 
 function layout(opts: SiteOpts, root: string, page0: { title: string; description: string; path: string; body: string; head?: string; cat?: string; viewed?: { slug: string; name: string; cat: string } }): string {
   // pasek notowań (jeśli strona go ma) idzie pod nagłówek, na pełną szerokość
@@ -256,7 +261,7 @@ function layout(opts: SiteOpts, root: string, page0: { title: string; descriptio
   const ticker = tm ? decodeURIComponent(tm[1]) : '';
   const canonical = opts.url ? `${opts.url}/${page.path === 'index.html' ? '' : page.path.replace(/\.html$/, ext)}` : '';
   const nav = `<nav class="tabs" aria-label="Kategorie"><a class="all" href="${homeHref(root)}"${page.path === 'index.html' ? ' aria-current="page"' : ''}>Wszystko</a>${navCats.map((c) =>
-    `<a href="${catHrefFor(root, c)}"${c === page.cat ? ' aria-current="page"' : ''}>${catIcon(c, 'sm')}${esc(c)}</a>`).join('')}</nav>`;
+    `<a href="${catHrefFor(root, c)}"${c === page.cat ? ' aria-current="page"' : ''}>${catIcon(c, 'sm')}${esc(c)}${navDeals.get(c) ? `<span class="tabn" title="okazje">${navDeals.get(c)}</span>` : ''}</a>`).join('')}</nav>`;
   return `<!doctype html>
 <html lang="pl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -269,6 +274,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}"><meta property="og
 ${opts.url ? `<meta property="og:image" content="${esc(opts.url)}/icon-512.png">` : ''}
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="icon" href="${root}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
+<link rel="manifest" href="${root}manifest.webmanifest">
 <link rel="preload" href="${root}assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/style.css">
@@ -291,6 +297,7 @@ ${page.body}
 </main>
 <footer><div class="wrap">
   <a class="brand" href="${homeHref(root)}">${LOGO_SVG(22)}<span>${esc(opts.title)}</span></a>
+  <nav class="fnav" aria-label="Stopka"><a href="${root}jak-liczymy${ext || '.html'}">Jak liczymy okazje</a>${[...shopPages].map((sh) => `<a href="${shopHref(root, sh)}">${esc(sh)}</a>`).join('')}<a href="${root}okazje.xml">RSS</a></nav>
   <p>Ceny sprawdzamy automatycznie na stronach sklepów i w feedach partnerskich. Obowiązuje cena w sklepie. ${hasAffiliate ? 'Część linków „Do sklepu” to linki partnerskie (reklama): kupując przez nie, wspierasz stronę bez dodatkowych kosztów.' : 'Nie jesteśmy powiązani ze sklepami.'} Zmiany cen możesz śledzić w <a href="${root}okazje.xml">kanale RSS</a>.</p>
 </div></footer>
 <script src="${root}assets/app.js" defer></script>
@@ -316,7 +323,7 @@ function productRow(it: Item, root: string): string {
     off >= 5 ? `<span class="badge">−${off}%</span>` : '',
     isLowest ? '<span class="badge low">najniższa</span>' : '',
   ].join('');
-  return `<li class="row${now.available === false ? ' na' : ''}">
+  return `<li class="row${now.available === false ? ' na' : ''}" data-name="${esc(it.title.toLowerCase())}" data-price="${now.price}" data-shops="${shops}">
   ${catIcon(it.category, 'md')}
   <div><h3><a href="${productHref(root, it.slug)}">${esc(it.title)}</a></h3><div class="sub">${sub}</div></div>
   ${sparkline(tl) || '<span class="spark" aria-hidden="true"></span>'}
@@ -325,6 +332,7 @@ function productRow(it: Item, root: string): string {
 </li>`;
 }
 
+const sortSelect = () => `<label class="fsel">Sortuj<select data-sortrows><option value="">domyślnie</option><option value="price">najtańsze</option><option value="-price">najdroższe</option><option value="name">nazwa A–Z</option><option value="-shops">najwięcej sklepów</option></select></label>`;
 const scoreLabel = (n: number) => (n >= 75 ? 'Świetna okazja' : n >= 50 ? 'Dobra okazja' : 'Okazja');
 const scoreClass = (n: number) => (n >= 75 ? 's-top' : n >= 50 ? 's-good' : 's-ok');
 /** Wskaźnik indeksu: liczba + pasek + opis słowny. */
@@ -385,13 +393,13 @@ function alertList(alerts: StoredAlert[], slugOf: Map<string, string>, root: str
   }).join('')}</ul>`;
 }
 
-function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Map<string, string>, nowMs: number): string {
+function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Map<string, string>, nowMs: number, similar = ''): string {
   const root = '../', now = it.best.now, v = verdict(it);
   const min30 = minSince(it.allPoints, 30, nowMs), min90 = minSince(it.allPoints, 90, nowMs);
   const first = it.allPoints.reduce((m, p) => (p.at < m ? p.at : m), now.at);
   const live = it.offers.filter((o) => !o.stale);
   const rows = it.offers.map((o) => `<tr>
-    <td>${esc(o.shop)}${o === it.best ? ' <span class="badge low">najtaniej</span>' : ''}</td>
+    <td>${shopLink('../', o.shop)}${o === it.best ? ' <span class="badge low">najtaniej</span>' : ''}</td>
     <td class="num">${zl(o.now.price)}</td>
     <td>${o.stale ? 'brak danych' : o.now.available === false ? 'niedostępny' : o.now.available ? 'dostępny' : '—'}</td>
     <td>${o.now.lowest30 ? zl(o.now.lowest30) : '–'}</td>
@@ -427,7 +435,7 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
   </div>
   <div class="box">
     <h2>Historia ceny</h2>
-    ${priceChart(it.offers)}
+    ${priceChart(it.offers, now.lowest30 ? { value: now.lowest30, label: `Omnibus ${it.best.shop}: ${zl0(now.lowest30)}` } : undefined)}
     <dl class="stats-p">
       <div><dt>Najniższa od ${fmtTime(first).split(',')[0]}</dt><dd>${zl(it.min)}</dd></div>
       <div><dt>Najniższa 30 dni</dt><dd>${min30 != null ? zl(min30) : '–'}</dd></div>
@@ -438,7 +446,8 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
 </div>
 <section><div class="sec"><h2>Ceny w sklepach</h2></div>
 <div class="box table-wrap" style="padding:6px 10px"><table><thead><tr><th>Sklep</th><th>Cena</th><th>Dostępność</th><th title="Najniższa cena z 30 dni przed obniżką, podana przez sklep (Omnibus)">Najniższa 30 dni wg sklepu</th><th><span class="vh">Link</span></th></tr></thead><tbody>${rows}</tbody></table></div></section>
-${own.length ? `<section><div class="sec"><h2>Ostatnie zmiany</h2></div>${alertList(own, slugOf, root)}</section>` : ''}`;
+${own.length ? `<section><div class="sec"><h2>Ostatnie zmiany</h2></div>${alertList(own, slugOf, root)}</section>` : ''}
+${similar ? `<section><div class="sec"><h2>Podobne okazje</h2>${it.category ? `<a href="${catHrefFor(root, it.category)}">Wszystkie w kategorii ${esc(it.category)}</a>` : ''}</div><div class="gems">${similar}</div></section>` : ''}`;
   return layout(opts, root, {
     title: `${it.title}: historia ceny, najniższa ${zl(it.min)}`,
     description: `Aktualna cena ${it.title}: ${zl(now.price)} (${it.best.shop}). Najniższa cena w historii: ${zl(it.min)}. Porównanie sklepów i wykres zmian ceny.`,
@@ -476,6 +485,7 @@ export function buildSite(db: Db, file: ProductsFile, opts: SiteOpts): Map<strin
   const deals = new Map(items.map((it) => [it, dealOf(it, nowMs, file.rules.minHistory)] as const));
   const firstAt = items.flatMap((i) => i.allPoints.map((p) => p.at)).sort()[0];
   navCats = cats;
+  navDeals = new Map(cats.map((c) => [c, items.filter((it) => it.category === c && deals.get(it)).length]));
   const catHref = catHrefFor;
   const shopsAll = [...new Set(items.flatMap((it) => it.offers.filter((o) => !o.stale).map((o) => o.shop)))].sort();
   const offersAll = items.reduce((n, it) => n + it.offers.filter((o) => !o.stale).length, 0);
@@ -556,7 +566,7 @@ ${!cat && ds.length > 60 ? `<p class="note" style="margin-top:10px">Pokazano 60 
 
     const list = (arr: Item[]) => `<ul class="rows">\n${arr.map((it) => productRow(it, root)).join('\n')}\n</ul>`;
     const products = cat
-      ? `<section><div class="sec"><h2>Wszystkie produkty</h2></div>${list(its)}</section>`
+      ? `<section><div class="sec"><h2>Wszystkie produkty</h2>${sortSelect()}</div>${list(its).replace('<ul class="rows">', '<ul class="rows" id="sortable">')}</section>`
       : cats.map((c) => {
         const inCat = its.filter((it) => it.category === c);
         return `<section><div class="sec"><h2>${catIcon(c, 'sm')}${esc(c)}</h2><a href="${catHref(root, c)}">Zobacz wszystkie (${inCat.length})</a></div>${list(inCat.slice(0, 6))}</section>`;
@@ -585,13 +595,98 @@ ${cat ? '' : '<section id="more" hidden><div class="sec"><h2>Pozostałe wyniki</
       path: `k/${slugify(c)}.html`, body: listing('../', c), cat: c,
     }));
   }
-  for (const it of items) out.set(`p/${it.slug}.html`, productPage(it, opts, alerts, slugOf, nowMs));
+  // strony sklepów: okazje, w których ten sklep jest najtańszy, i wszystkie jego produkty
+  shopPages = new Set(shopsAll);
+  for (const shop of shopsAll) {
+    const root = '../';
+    const its = items.filter((it) => it.offers.some((o) => o.shop === shop && !o.stale));
+    const ds = its.filter((it) => deals.get(it) && it.best.shop === shop).sort((a, b) => deals.get(b)!.score - deals.get(a)!.score);
+    const rowsHtml = its.map((it) => {
+      const o = it.offers.find((x) => x.shop === shop && !x.stale)!;
+      const cheaper = it.best.shop !== shop && it.best.now.price < o.now.price;
+      return `<li class="row${o.now.available === false ? ' na' : ''}" data-name="${esc(it.title.toLowerCase())}" data-price="${o.now.price}" data-shops="${it.offers.filter((x) => !x.stale).length}">
+  ${catIcon(it.category, 'md')}
+  <div><h3><a href="${productHref(root, it.slug)}">${esc(it.title)}</a></h3><div class="sub">${cheaper ? `<span class="badge">taniej w ${esc(it.best.shop)}: ${zl0(it.best.now.price)}</span>` : it.offers.filter((x) => !x.stale).length > 1 ? '<span class="badge low">tu najtaniej</span>' : ''}${it.category ? `<span>${esc(it.category)}</span>` : ''}</div></div>
+  ${sparkline(o.hist) || '<span class="spark" aria-hidden="true"></span>'}
+  <p class="pr">${zl(o.now.price)}${o.now.available === false ? '<small>niedostępny</small>' : ''}</p>
+  ${starBtn(it)}
+</li>`;
+    }).join('\n');
+    const cheapest = its.filter((it) => it.best.shop === shop && it.offers.filter((x) => !x.stale).length > 1).length;
+    const multi = its.filter((it) => it.offers.filter((x) => !x.stale).length > 1).length;
+    out.set(`s/${slugify(shop)}.html`, layout(opts, root, {
+      title: `${shop}: okazje i historia cen | ${opts.title}`,
+      description: `Ceny ${its.length} produktów w sklepie ${shop}: okazje, historia cen i porównanie z innymi sklepami.`,
+      path: `s/${slugify(shop)}.html`,
+      body: `<div class="hero"><div class="hero-main">
+  <p class="crumbs" style="margin:0 0 8px"><a href="${homeHref(root)}">Wszystko</a> / sklepy</p>
+  <h1>${esc(shop)}</h1>
+  <p class="lead">Śledzimy tu ${its.length} ${plural(its.length, 'produkt', 'produkty', 'produktów')}. ${multi ? `Spośród ${multi} porównywanych z innymi sklepami ${shop} jest najtańszy w ${cheapest}.` : ''}</p>
+  <ul class="stats"><li><b>${ds.length}</b><span>${plural(ds.length, 'okazja', 'okazje', 'okazji')}</span></li><li><b>${its.length}</b><span>${plural(its.length, 'produkt', 'produkty', 'produktów')}</span></li>${multi ? `<li><b>${Math.round(cheapest / multi * 100)}%</b><span>najtaniej spośród porównywanych</span></li>` : ''}</ul>
+</div></div>
+${ds.length ? `<section><div class="sec"><h2>Okazje w ${esc(shop)}</h2></div><ul class="deals">${ds.slice(0, 30).map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul></section>` : ''}
+<section><div class="sec"><h2>Wszystkie produkty</h2>${sortSelect()}</div><ul class="rows" id="sortable">${rowsHtml}</ul></section>`,
+    }));
+  }
+
+  for (const it of items) {
+    const similar = items.filter((o) => o !== it && o.category === it.category && deals.get(o))
+      .sort((a, b) => deals.get(b)!.score - deals.get(a)!.score).slice(0, 4).map((o) => gemCard(o, deals.get(o)!, '../')).join('\n');
+    out.set(`p/${it.slug}.html`, productPage(it, opts, alerts, slugOf, nowMs, similar));
+  }
 
   out.set('data/ceny.json', JSON.stringify({
     generatedAt: new Date(nowMs).toISOString(),
     products: Object.fromEntries(items.map((it) => [it.slug, { name: it.title, price: it.best.now.price, available: it.best.now.available, min: it.min, shop: it.best.shop, cat: slugify(it.category ?? 'inne') }])),
   }));
   out.set('okazje.xml', rss(alerts, slugOf, opts));
+
+  // Jak liczymy okazje — przejrzystość buduje zaufanie
+  out.set('jak-liczymy.html', layout(opts, '', {
+    title: `Jak liczymy okazje | ${opts.title}`,
+    description: 'Skąd bierzemy ceny, co to jest indeks okazji, perełka i cena Omnibus. Zasady bez ukrytych gwiazdek.',
+    path: 'jak-liczymy.html',
+    body: `<article class="doc">
+<h1>Jak liczymy okazje</h1>
+<p class="lead">Przekreślona cena w sklepie potrafi być fikcją. Dlatego okazję uznajemy tylko wtedy, gdy potwierdza ją co najmniej jedno z trzech źródeł.</p>
+<h2>Trzy powody okazji</h2>
+<dl class="kinds">
+  <div class="k-history"><dt>Spadek ceny</dt><dd>Cena jest co najmniej 3% niższa niż zwykle, czyli niż mediana najniższej ceny tego produktu z ostatnich 30 dni w naszych pomiarach.</dd></div>
+  <div class="k-omnibus"><dt>Promocja w sklepie</dt><dd>Cena jest niższa niż <b>najniższa cena z 30 dni przed obniżką</b>, którą sklep musi podać przy promocji (dyrektywa Omnibus). Ceny „sugerowanej przez producenta” nie bierzemy pod uwagę.</dd></div>
+  <div class="k-shops"><dt>Taniej niż gdzie indziej</dt><dd>Ten sam produkt w innym sklepie kosztuje co najmniej 8% więcej. To nie jest obniżka, tylko porównanie, więc nie przekreślamy tej ceny.</dd></div>
+</dl>
+<h2>Indeks okazji i perełki</h2>
+<p>Indeks (0–100) to 3 punkty za każdy procent największej obniżki, 20 punktów, gdy cena jest najniższa od 90 dni, i 8 punktów za każdy dodatkowy powód. <b>Perełka</b> to okazja z oszczędnością co najmniej ${GEM_PCT}%.</p>
+<h2>Skąd są ceny</h2>
+<p>Ceny czytamy ze stron sklepów (${shopsAll.map(esc).join(', ')}) z danych, które sklepy publikują dla wyszukiwarek, i z feedów partnerskich. Przestrzegamy pliku robots.txt, robimy przerwy między zapytaniami i nie obchodzimy blokad. Ceny sprawdzamy kilka razy dziennie, więc w sklepie może być już inna cena: obowiązuje cena w sklepie.</p>
+<p>Ten sam produkt w różnych sklepach łączymy po numerze zestawu (LEGO) albo po kodzie modelu, marce i pamięci. Oferty zewnętrznych sprzedawców w marketplace pomijamy, bo ich ceny bywają zawyżone.</p>
+<h2>Powiadomienia</h2>
+<p>Gwiazdka przy produkcie zapisuje go w tej przeglądarce (bez konta). Gdy cena spadnie poniżej ustawionego celu albo poniżej ceny z chwili dodania, zobaczysz powiadomienie przy następnej wizycie. Zmiany cen są też w <a href="okazje.xml">kanale RSS</a>.</p>
+</article>`,
+  }));
+
+  out.set('404.html', layout(opts, '/', {
+    title: `Nie ma takiej strony | ${opts.title}`, description: 'Nie znaleziono strony.', path: '404.html',
+    body: `<div class="empty" style="margin-top:40px">${LOGO_SVG(26)}<div><b>Nie ma takiej strony</b>Produkt mógł zniknąć z oferty sklepów. Zobacz <a href="/">aktualne okazje</a> albo poszukaj produktu w wyszukiwarce na stronie głównej.</div></div>`,
+  }));
+
+  // okazje w JSON — dla integracji (np. własny bot, arkusz)
+  out.set('data/okazje.json', JSON.stringify({
+    generatedAt: new Date(nowMs).toISOString(),
+    deals: items.filter((it) => deals.get(it)).sort((a, b) => deals.get(b)!.score - deals.get(a)!.score).map((it) => {
+      const d = deals.get(it)!;
+      return { slug: it.slug, name: it.title, category: it.category ?? null, price: it.best.now.price, shop: it.best.shop, url: affiliateLink(it.best.product),
+        score: d.score, gem: d.gem, pct: Math.round(d.pct * 10) / 10, save: Math.round(d.save), reasons: d.reasons.map((x) => ({ kind: x.kind, pct: Math.round(x.pct * 10) / 10, ref: x.ref })) };
+    }),
+  }));
+
+  // PWA: instalacja na telefonie i działanie bez sieci (ostatnio pobrane strony)
+  out.set('manifest.webmanifest', JSON.stringify({
+    name: opts.title, short_name: 'Monitor cen', lang: 'pl', start_url: './', scope: './', display: 'standalone',
+    background_color: '#0f1724', theme_color: '#0f1724', description: 'Okazje i historia cen w polskich sklepach.',
+    icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
+  }));
+  out.set('sw.js', SW_JS.replace('__VERSION__', String(nowMs)));
   out.set('assets/style.css', STYLE_CSS);
   out.set('assets/app.js', APP_JS);
   // Cloudflare Pages / Netlify: ceny zawsze świeże, zasoby krótko w cache, podstawowe nagłówki bezpieczeństwa
@@ -610,7 +705,9 @@ ${cat ? '' : '<section id="more" hidden><div class="sec"><h2>Pozostałe wyniki</
     out.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${esc(opts.url)}/</loc><lastmod>${lastmod}</lastmod></url>
+<url><loc>${esc(`${opts.url}/jak-liczymy${ext}`)}</loc><lastmod>${lastmod}</lastmod></url>
 ${cats.map((c) => `<url><loc>${esc(`${opts.url}/k/${slugify(c)}${ext}`)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}
+${shopsAll.map((sh) => `<url><loc>${esc(`${opts.url}/s/${slugify(sh)}${ext}`)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}
 ${items.map((it) => `<url><loc>${esc(productHref(`${opts.url}/`, it.slug))}</loc><lastmod>${it.best.now.at.slice(0, 10)}</lastmod></url>`).join('\n')}
 </urlset>`);
     out.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${opts.url}/sitemap.xml\n`);

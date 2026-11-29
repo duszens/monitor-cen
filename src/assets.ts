@@ -34,6 +34,9 @@ h1 { font-size:clamp(1.9rem, 4.6vw, 2.6rem) }
 .tabs a:hover { color:var(--text); background:var(--panel) }
 .tabs a[aria-current="page"] { color:var(--text); background:var(--panel-2); box-shadow:inset 0 0 0 1px var(--line-2) }
 .tabs a.all { padding-left:12px }
+.tabn { font-size:.72rem; font-weight:700; background:var(--drop); color:var(--on-drop); border-radius:999px; padding:0 6px; margin-left:2px }
+.chart .reflbl { fill:var(--warn); font-size:12px; font-weight:600 }
+@media (max-width:520px) { .chart .reflbl { font-size:22px } }
 .bell { flex:0 0 auto; display:flex; align-items:center; gap:7px; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:7px 13px; cursor:pointer; font:inherit; font-size:.92rem; font-weight:550 }
 .bell:hover { border-color:var(--line-2) }
 .bell b { background:var(--drop); color:var(--on-drop); border-radius:999px; padding:0 7px; font-size:.78rem }
@@ -268,6 +271,10 @@ th { color:var(--faint); font-weight:600; font-size:.82rem } td.num { font-weigh
 .nores { display:none; color:var(--muted); margin:16px 0 0 } .nores.show { display:block }
 #dnores { margin-top:10px }
 
+.doc { max-width:72ch; padding:30px 0 10px } .doc h1 { margin-bottom:12px } .doc h2 { font-size:1.3rem; margin:30px 0 10px } .doc p { color:var(--muted); line-height:1.65 } .doc p b { color:var(--text) } .doc a { color:var(--brand) }
+.kinds { display:grid; gap:10px; margin:0 } .kinds div { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:12px 14px }
+.kinds .k-omnibus { border-left-color:var(--warn) } .kinds .k-shops { border-left-color:var(--c-elektronika) } .kinds dt { font-weight:700 } .kinds dd { margin:4px 0 0; color:var(--muted) }
+.fnav { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px 18px } .fnav a { color:var(--text); text-decoration:none; font-weight:550 } .fnav a:hover { color:var(--brand) }
 footer { margin-top:56px; border-top:1px solid var(--line); color:var(--faint); font-size:.84rem }
 footer .wrap { display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px 24px; padding-top:24px; padding-bottom:36px; align-items:start }
 footer p { margin:0; max-width:70ch } footer a { color:var(--muted) }
@@ -414,6 +421,20 @@ export const APP_JS = `
     fmin.addEventListener('change', apply); fsort.addEventListener('change', apply);
   }
 
+  // sortowanie listy produktów (kategorie, sklepy)
+  const sortable = document.getElementById('sortable'), sortSel = document.querySelector('[data-sortrows]');
+  if (sortable && sortSel) {
+    const orig = [...sortable.children];
+    sortSel.addEventListener('change', () => {
+      const v = sortSel.value, desc = v.startsWith('-'), k = v.replace('-', '');
+      const items = v ? [...orig].sort((a, b) => {
+        const x = k === 'name' ? a.dataset.name.localeCompare(b.dataset.name, 'pl') : Number(a.dataset[k]) - Number(b.dataset[k]);
+        return desc ? -x : x;
+      }) : orig;
+      sortable.append(...items);
+    });
+  }
+
   // ostatnio oglądane (tylko w tej przeglądarce)
   const RKEY = 'monitor-cen:ostatnio';
   const loadR = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]') || []; } catch { return []; } };
@@ -476,6 +497,10 @@ export const APP_JS = `
 
   // wyszukiwanie na stronie (karty produktów i okazje), bez serwera
   const q = document.getElementById('q');
+  // skrót „/” — przejdź do wyszukiwarki
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && q && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+  });
   if (q) q.addEventListener('input', () => {
     const words = q.value.toLocaleLowerCase('pl-PL').split(/\s+/).filter(Boolean);
     let shown = 0;
@@ -496,7 +521,27 @@ export const APP_JS = `
     if (nores) { nores.classList.toggle('show', words.length > 0 && shown === 0); nores.textContent = 'Nic nie pasuje do „' + q.value + '” na tej stronie. Spróbuj krótszej nazwy albo innej kategorii.'; }
   });
 
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {});
   sync(); render(); renderRecent();
   fetch(ROOT + 'data/ceny.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { prices = d.products || {}; render(); sync(); renderRecent(); }).catch(() => {});
 })();
+`;
+
+/**
+ * Service worker: zasoby (style, skrypt, fonty, ikony) z pamięci podręcznej, a strony i ceny
+ * najpierw z sieci (zawsze świeże), z kopią na wypadek braku internetu.
+ */
+export const SW_JS = `const V = 'mc-__VERSION__';
+self.addEventListener('install', (e) => { self.skipWaiting(); });
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', (e) => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  const asset = /\\/assets\\/|\\.(png|svg|woff2)$/.test(u.pathname);
+  if (asset) {
+    e.respondWith(caches.open(V).then((c) => c.match(r).then((hit) => hit || fetch(r).then((res) => { if (res.ok) c.put(r, res.clone()); return res; }))));
+  } else {
+    e.respondWith(fetch(r).then((res) => { if (res.ok) caches.open(V).then((c) => c.put(r, res.clone())); return res; }).catch(() => caches.match(r).then((hit) => hit || caches.match('./'))));
+  }
+});
 `;

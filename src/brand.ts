@@ -47,7 +47,7 @@ export function staticAssets(): Map<string, Buffer> {
     else console.warn(`Brak fontu ${from} — uruchom npm install (strona użyje fontu systemowego)`);
   }
   out.set('favicon.svg', Buffer.from(FAVICON_SVG));
-  for (const f of ['favicon-32.png', 'apple-touch-icon.png', 'icon-512.png']) {
+  for (const f of ['favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
     const p = new URL(`../static/${f}`, import.meta.url);
     if (existsSync(p)) out.set(f, readFileSync(p));
   }
