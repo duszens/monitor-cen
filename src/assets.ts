@@ -218,6 +218,14 @@ h1 { font-size:clamp(1.9rem, 4.6vw, 2.6rem) }
 .gdiff { font-weight:750; color:var(--drop); white-space:nowrap }
 @media (max-width:760px) { .gaps li { grid-template-columns:24px minmax(0,1fr) auto; } .gbar, .ghi { display:none } .glo { grid-column:2 } .gdiff { grid-row:1; grid-column:3 } }
 .seller { color:var(--warn); font-size:.78rem }
+/* porównanie sklepów (paski) */
+.pbars { list-style:none; margin:0 0 12px; padding:14px 16px; display:grid; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:var(--r) }
+.pbars li { display:grid; grid-template-columns:minmax(90px,160px) minmax(0,1fr) auto; gap:12px; align-items:center }
+.pbn a { color:var(--text); font-weight:600; text-decoration:none } .pbn a:hover { color:var(--brand) }
+.pbb { height:10px; border-radius:5px; background:var(--line); overflow:hidden } .pbb i { display:block; height:100%; width:var(--w); background:var(--line-2); border-radius:5px } .pbb i.best { background:var(--ok) }
+.pbp { text-align:right; font-weight:700; white-space:nowrap } .pbp small { display:block; font-weight:500; color:var(--muted); font-size:.78rem }
+@media (max-width:520px) { .pbars li { grid-template-columns:1fr auto } .pbb { grid-column:1 / -1; grid-row:2 } }
+@media (max-width:640px) { .hero .lead { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden } }
 .linkbtn { background:none; border:0; padding:0; font:inherit; font-size:.9rem; font-weight:600; color:var(--brand); cursor:pointer }
 .linkbtn:hover { text-decoration:underline }
 .share { margin-top:14px }
@@ -418,7 +426,7 @@ export const APP_JS = `
     if (more) more.addEventListener('click', expand);
     const apply = () => {
       expand();
-      const min = Number(fmin.value) || 0, key = fsort.value;
+      const min = Number(fmin.value) || 0, key = fsort.value, fc = document.getElementById('fcat'), cat = fc ? fc.value : '';
       const items = [...deals.children];
       items.sort((a, b) => key === 'new' ? b.dataset.since.localeCompare(a.dataset.since)
         : key === 'price' ? Number(a.dataset.price) - Number(b.dataset.price)
@@ -426,7 +434,7 @@ export const APP_JS = `
       deals.append(...items);
       let n = 0;
       for (const li of items) {
-        const ok = Number(li.dataset.pct) >= min && (!kind || li.dataset.kinds.split(' ').includes(kind));
+        const ok = Number(li.dataset.pct) >= min && (!kind || li.dataset.kinds.split(' ').includes(kind)) && (!cat || li.dataset.cat === cat);
         li.classList.toggle('filtered', !ok); if (ok) n++;
       }
       const c = document.getElementById('dcount'); if (c) c.textContent = String(n);
@@ -438,6 +446,7 @@ export const APP_JS = `
       apply();
     }));
     fmin.addEventListener('change', apply); fsort.addEventListener('change', apply);
+    const fcat = document.getElementById('fcat'); if (fcat) fcat.addEventListener('change', apply);
   }
 
   // sortowanie listy produktów (kategorie, sklepy)

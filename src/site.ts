@@ -411,8 +411,18 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Product', name: it.title,
     ...(it.image ? { image: it.image } : {}),
-    offers: { '@type': 'AggregateOffer', priceCurrency: 'PLN', lowPrice: Math.min(...(prices.length ? prices : [now.price])), highPrice: Math.max(...(prices.length ? prices : [now.price])), offerCount: live.length || 1 },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'PLN', lowPrice: Math.min(...(prices.length ? prices : [now.price])), highPrice: Math.max(...(prices.length ? prices : [now.price])), offerCount: live.length || 1,
+      offers: live.map((o) => ({ '@type': 'Offer', price: o.now.price, priceCurrency: 'PLN', availability: `https://schema.org/${o.now.available === false ? 'OutOfStock' : 'InStock'}`, url: affiliateLink(o.product), seller: { '@type': 'Organization', name: o.shop } })) },
   };
+  const crumbsLd = opts.url ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Wszystko', item: `${opts.url}/` },
+    ...(it.category ? [{ '@type': 'ListItem', position: 2, name: it.category, item: `${opts.url}/k/${slugify(it.category)}${ext}` }] : []),
+    { '@type': 'ListItem', position: it.category ? 3 : 2, name: it.title },
+  ] } : null;
+  // porównanie sklepów jako paski (najtańszy = pełna zieleń, reszta: ile drożej)
+  const liveSorted = [...live].filter((o) => o.now.available !== false).sort((a, b) => a.now.price - b.now.price);
+  const maxP = Math.max(...liveSorted.map((o) => o.now.price), 1);
+  const bars = liveSorted.length > 1 ? `<ul class="pbars">${liveSorted.map((o, i) => `<li><span class="pbn">${shopLink('../', o.shop)}</span><span class="pbb"><i style="--w:${(o.now.price / maxP * 100).toFixed(1)}%" class="${i ? '' : 'best'}"></i></span><span class="pbp">${zl(o.now.price)}${i ? `<small>+${zl0(o.now.price - liveSorted[0].now.price)}</small>` : '<small>najtaniej</small>'}</span></li>`).join('')}</ul>` : '';
   const own = alerts.filter((a) => it.offers.some((o) => o.product.id === a.product_id)).slice(0, 10);
   const deal = dealOf(it, nowMs);
   // krótka historia, ale okazję potwierdza sklep (Omnibus) albo inne sklepy → mówimy to wprost
@@ -453,7 +463,7 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
     </dl>
   </div>
 </div>
-<section><div class="sec"><h2>Ceny w sklepach</h2></div>
+<section><div class="sec"><h2>Ceny w sklepach</h2></div>${bars}
 <div class="box table-wrap" style="padding:6px 10px"><table><thead><tr><th>Sklep</th><th>Cena</th><th>Dostępność</th><th title="Najniższa cena z 30 dni przed obniżką, podana przez sklep (Omnibus)">Najniższa 30 dni wg sklepu</th><th><span class="vh">Link</span></th></tr></thead><tbody>${rows}</tbody></table></div></section>
 ${own.length ? `<section><div class="sec"><h2>Ostatnie zmiany</h2></div>${alertList(own, slugOf, root)}</section>` : ''}
 ${similar ? `<section><div class="sec"><h2>Podobne okazje</h2>${it.category ? `<a href="${catHrefFor(root, it.category)}">Wszystkie w kategorii ${esc(it.category)}</a>` : ''}</div><div class="gems">${similar}</div></section>` : ''}`;
@@ -461,7 +471,7 @@ ${similar ? `<section><div class="sec"><h2>Podobne okazje</h2>${it.category ? `<
     title: `${it.title}: historia ceny, najniższa ${zl(it.min)}`,
     description: `Aktualna cena ${it.title}: ${zl(now.price)} (${it.best.shop}). Najniższa cena w historii: ${zl(it.min)}. Porównanie sklepów i wykres zmian ceny.`,
     path: `p/${it.slug}.html`, body, cat: it.category, viewed: { slug: it.slug, name: it.title, cat: slugify(it.category ?? 'inne') },
-    head: `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
+    head: `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>${crumbsLd ? `<script type="application/ld+json">${JSON.stringify(crumbsLd).replace(/</g, '\\u003c')}</script>` : ''}`,
   });
 }
 
@@ -565,7 +575,7 @@ export function buildSite(db: Db, file: ProductsFile, opts: SiteOpts): Map<strin
       ? `<section id="okazje"><div class="sec"><h2>Wszystkie okazje <span class="count" id="dcount">${ds.length}</span></h2></div>
 <div class="filters" role="group" aria-label="Filtry okazji">
   <div class="fgroup"><button type="button" class="fchip" data-kind="" aria-pressed="true">Wszystkie</button>${kindsHere.map((k) => `<button type="button" class="fchip" data-kind="${k}" aria-pressed="false" title="${esc(KIND_HINT[k])}">${KIND_LABEL[k]}</button>`).join('')}</div>
-  <div class="fgroup"><label class="fsel">Obniżka<select id="fmin"><option value="0">dowolna</option><option value="10">od 10%</option><option value="20">od 20%</option><option value="30">od 30%</option><option value="50">od 50%</option></select></label>
+  <div class="fgroup">${cat ? '' : `<label class="fsel">Kategoria<select id="fcat"><option value="">wszystkie</option>${cats.map((c) => `<option value="${esc(slugify(c))}">${esc(c)}</option>`).join('')}</select></label>`}<label class="fsel">Obniżka<select id="fmin"><option value="0">dowolna</option><option value="10">od 10%</option><option value="20">od 20%</option><option value="30">od 30%</option><option value="50">od 50%</option></select></label>
   <label class="fsel">Sortuj<select id="fsort"><option value="score">indeks okazji</option><option value="pct">największa obniżka</option><option value="save">największa oszczędność</option><option value="price">najtańsze</option><option value="new">najświeższe</option></select></label></div>
 </div>
 <ul class="deals${ds.length > 20 ? ' collapsed' : ''}" id="deals">${ds.map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul>
