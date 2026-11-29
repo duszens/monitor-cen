@@ -248,6 +248,22 @@
       "url": "https://www.sferis.pl/robot-sprzatajacy-irobot-roomba-plus-415-combo-bialy-i733772"
     },
     {
+      "id": "mediamarkt-180957379",
+      "name": "Frytkownica beztłuszczowa COSORI CAF-TF101S-WEUR Biały",
+      "category": "AGD",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_frytkownica-beztluszczowa-cosori-caf-tf101s-weur-bialy-180957379.html",
+      "group": "m-mediamarkt-180957379"
+    },
+    {
+      "id": "sferis-731150",
+      "group": "m-mediamarkt-180957379",
+      "name": "Frytkownica beztłuszczowa COSORI CAF-TF101S-WEUR Biały",
+      "category": "AGD",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/frytkownica-beztluszczowa-cosori-dual-blaze-twinfry-air-fryer-caf-tf101s-weur-10-l-biala-i731150"
+    },
+    {
       "id": "mediamarkt-1505696",
       "group": "m-morele-600277350",
       "name": "Ekspres ciśnieniowy Siemens EQ500 TP553E07",
@@ -270,6 +286,22 @@
       "category": "AGD",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/automatyczny-ekspres-do-kawy-siemens-eq500-iaroma-tp553e07-piano-black-15bar-i736131"
+    },
+    {
+      "id": "morele-600277352",
+      "name": "Ekspres ciśnieniowy Siemens EQ600 TP603E08",
+      "category": "AGD",
+      "shop": "Morele",
+      "url": "https://www.morele.net/ekspres-cisnieniowy-siemens-eq600-tp603e08-600277352/",
+      "group": "m-morele-600277352"
+    },
+    {
+      "id": "sferis-736129",
+      "group": "m-morele-600277352",
+      "name": "Ekspres ciśnieniowy Siemens EQ600 TP603E08",
+      "category": "AGD",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/automatyczny-ekspres-do-kawy-siemens-eq600-iaroma-tp603e08-piano-black-15bar-i736129"
     },
     {
       "id": "mediamarkt-1504510",
@@ -409,13 +441,6 @@
       "category": "AGD",
       "shop": "MediaMarkt",
       "url": "https://mediamarkt.pl/pl/product/_frytkownica-beztluszczowa-cosori-caf-tf102s-aeur-2800-w-10-l-czarny-180004811.html"
-    },
-    {
-      "id": "mediamarkt-180957379",
-      "name": "Frytkownica beztłuszczowa COSORI CAF-TF101S-WEUR Biały",
-      "category": "AGD",
-      "shop": "MediaMarkt",
-      "url": "https://mediamarkt.pl/pl/product/_frytkownica-beztluszczowa-cosori-caf-tf101s-weur-bialy-180957379.html"
     },
     {
       "id": "mediamarkt-181952802",
@@ -598,13 +623,6 @@
       "category": "AGD",
       "shop": "Morele",
       "url": "https://www.morele.net/ekspres-na-kapsulki-krups-nespresso-xn-9404-vertuo-up-ocean-blue-by-xn9404fo-600210724/"
-    },
-    {
-      "id": "morele-600277352",
-      "name": "Ekspres ciśnieniowy Siemens EQ600 TP603E08",
-      "category": "AGD",
-      "shop": "Morele",
-      "url": "https://www.morele.net/ekspres-cisnieniowy-siemens-eq600-tp603e08-600277352/"
     },
     {
       "id": "morele-600306104",
@@ -1207,6 +1225,14 @@
       "url": "https://mediamarkt.pl/pl/product/_sluchawki-apple-airpods-pro-3-bialy-1498049.html"
     },
     {
+      "id": "sferis-647893",
+      "group": "airpods-pro-3",
+      "name": "Apple AirPods Pro 3",
+      "category": "Elektronika",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/apple-airpods-pro-3-i647893"
+    },
+    {
       "id": "iphone-17-pro-512-mediamarkt",
       "group": "iphone-17-pro-512",
       "name": "Apple iPhone 17 Pro 512 GB",
@@ -1231,6 +1257,13 @@
       "url": "https://www.morele.net/czytnik-amazon-kindle-colorsoft-signature-bez-reklam-32gb-czarny-b0cx8ykq2h-14779244/"
     },
     {
+      "id": "lantre-apple-ipad-11-gen-11-cali-128gb-wi-fi-cellular-nie",
+      "name": "Apple iPad 11-generacji 11\" 128GB Wi-Fi + Cellular Niebieski (Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-128gb-wi-fi-cellular-niebieski-blue-md7g4hc-a.html"
+    },
+    {
       "id": "lantre-apple-ipad-11-gen-11-cali-128gb-wi-fi-cellular-roz",
       "name": "Apple iPad 11-generacji 11\" 128GB Wi-Fi + Cellular Różowy (Pink)",
       "category": "Elektronika",
@@ -1243,6 +1276,13 @@
       "category": "Elektronika",
       "shop": "Lantre",
       "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-128gb-wi-fi-cellular-zolty-yellow-md7h4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-11-gen-11-cali-128gb-wi-fi-niebieski-bl",
+      "name": "Apple iPad 11-generacji 11\" 128GB Wi-Fi Niebieski (Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-128gb-wi-fi-niebieski-blue-md4a4hc-a.html"
     },
     {
       "id": "lantre-apple-ipad-11-gen-11-cali-128gb-wi-fi-rozowy-pink",
@@ -1259,6 +1299,13 @@
       "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-128gb-wi-fi-zolty-yellow-md4d4hc-a.html"
     },
     {
+      "id": "lantre-apple-ipad-11-gen-11-cali-256gb-wi-fi-cellular-nie",
+      "name": "Apple iPad 11-generacji 11\" 256GB Wi-Fi + Cellular Niebieski (Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-256gb-wi-fi-cellular-niebieski-blue-md7l4hc-a.html"
+    },
+    {
       "id": "lantre-apple-ipad-11-gen-11-cali-256gb-wi-fi-cellular-roz",
       "name": "Apple iPad 11-generacji 11\" 256GB Wi-Fi + Cellular Różowy (Pink)",
       "category": "Elektronika",
@@ -1271,6 +1318,13 @@
       "category": "Elektronika",
       "shop": "Lantre",
       "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-256gb-wi-fi-cellular-zolty-yellow-md7m4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-11-gen-11-cali-256gb-wi-fi-niebieski-bl",
+      "name": "Apple iPad 11-generacji 11\" 256GB Wi-Fi Niebieski (Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-256gb-wi-fi-niebieski-blue-md4h4hc-a.html"
     },
     {
       "id": "lantre-apple-ipad-11-gen-11-cali-256gb-wi-fi-rozowy-pink",
@@ -1287,6 +1341,13 @@
       "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-256gb-wi-fi-zolty-yellow-md4j4hc-a.html"
     },
     {
+      "id": "lantre-apple-ipad-11-gen-11-cali-512gb-wi-fi-cellular-nie",
+      "name": "Apple iPad 11-generacji 11\" 512GB Wi-Fi + Cellular Niebieski (Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-512gb-wi-fi-cellular-niebieski-blue-md7q4hc-a.html"
+    },
+    {
       "id": "lantre-apple-ipad-11-gen-11-cali-512gb-wi-fi-cellular-roz",
       "name": "Apple iPad 11-generacji 11\" 512GB Wi-Fi + Cellular Różowy (Pink)",
       "category": "Elektronika",
@@ -1299,6 +1360,13 @@
       "category": "Elektronika",
       "shop": "Lantre",
       "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-512gb-wi-fi-cellular-zolty-yellow-md7r4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-11-gen-11-cali-512gb-wi-fi-niebieski-bl",
+      "name": "Apple iPad 11-generacji 11\" 512GB Wi-Fi Niebieski (Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-11-gen-11-cali-512gb-wi-fi-niebieski-blue-md4y4hc-a.html"
     },
     {
       "id": "lantre-apple-ipad-11-gen-11-cali-512gb-wi-fi-rozowy-pink",
@@ -1336,6 +1404,62 @@
       "url": "https://lantre.pl/apple-ipad-air-11-m3-512gb-wi-fi-cellular-5g-fioletowy-purple-mcg74hc-a.html"
     },
     {
+      "id": "lantre-apple-ipad-air-11-m4-128gb-wi-fi-cellular-gwiezdna",
+      "name": "Apple iPad Air 11\" M4 128GB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-128gb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh784hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-11-m4-128gb-wi-fi-gwiezdna-szarosc",
+      "name": "Apple iPad Air 11\" M4 128GB Wi-Fi Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-128gb-wi-fi-gwiezdna-szarosc-space-grey-mh304hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-11-m4-1tb-wi-fi-cellular-gwiezdna-s",
+      "name": "Apple iPad Air 11\" M4 1TB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-1tb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh7m4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-11-m4-1tb-wi-fi-fioletowy-purple-mh",
+      "name": "Apple iPad Air 11\" M4 1TB Wi-Fi Fioletowy (Purple)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-1tb-wi-fi-fioletowy-purple-mh3k4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-11-m4-256gb-wi-fi-cellular-gwiezdna",
+      "name": "Apple iPad Air 11\" M4 256GB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-256gb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh7d4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-11-m4-256gb-wi-fi-gwiezdna-szarosc",
+      "name": "Apple iPad Air 11\" M4 256GB Wi-Fi Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-256gb-wi-fi-gwiezdna-szarosc-space-grey-mh354hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-11-m4-512gb-wi-fi-cellular-gwiezdna",
+      "name": "Apple iPad Air 11\" M4 512GB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-512gb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh7h4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-11-m4-512gb-wi-fi-gwiezdna-szarosc",
+      "name": "Apple iPad Air 11\" M4 512GB Wi-Fi Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-11-m4-512gb-wi-fi-gwiezdna-szarosc-space-grey-mh3a4hc-a.html"
+    },
+    {
       "id": "lantre-apple-ipad-air-13-m3-128gb-wi-fi-cellular-5g-fiole",
       "name": "Apple iPad Air 13\" M3 128GB Wi-Fi + Cellular (5G) Fioletowy (Purple)",
       "category": "Elektronika",
@@ -1348,6 +1472,62 @@
       "category": "Elektronika",
       "shop": "Lantre",
       "url": "https://lantre.pl/apple-ipad-air-13-m3-128gb-wi-fi-cellular-5g-niebieski-blue-mcj24hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-128gb-wi-fi-cellular-gwiezdna",
+      "name": "Apple iPad Air 13\" M4 128GB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-128gb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh9d4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-128gb-wi-fi-gwiezdna-szarosc",
+      "name": "Apple iPad Air 13\" M4 128GB Wi-Fi Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-128gb-wi-fi-gwiezdna-szarosc-space-grey-mh5n4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-1tb-wi-fi-cellular-gwiezdna-s",
+      "name": "Apple iPad Air 13\" M4 1TB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-1tb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh9r4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-1tb-wi-fi-gwiezdna-szarosc-sp",
+      "name": "Apple iPad Air 13\" M4 1TB Wi-Fi Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-1tb-wi-fi-gwiezdna-szarosc-space-grey-mh634hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-256gb-wi-fi-cellular-gwiezdna",
+      "name": "Apple iPad Air 13\" M4 256GB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-256gb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh9h4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-256gb-wi-fi-gwiezdna-szarosc",
+      "name": "Apple iPad Air 13\" M4 256GB Wi-Fi Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-256gb-wi-fi-gwiezdna-szarosc-space-grey-mh5u4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-512gb-wi-fi-cellular-gwiezdna",
+      "name": "Apple iPad Air 13\" M4 512GB Wi-Fi + Cellular (5G) Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-512gb-wi-fi-cellular-gwiezdna-szarosc-space-grey-mh9m4hc-a.html"
+    },
+    {
+      "id": "lantre-apple-ipad-air-13-m4-512gb-wi-fi-gwiezdna-szarosc",
+      "name": "Apple iPad Air 13\" M4 512GB Wi-Fi Gwiezdna Szarość (Space Gray)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-ipad-air-13-m4-512gb-wi-fi-gwiezdna-szarosc-space-grey-mh5y4hc-a.html"
     },
     {
       "id": "lantre-apple-ipad-mini-7-gen-8-3-cala-128gb-wi-fi-cellula",
@@ -1427,11 +1607,319 @@
       "url": "https://lantre.pl/apple-iphone-17-256gb-lawendowy-lavender-mg6m4hx-a.html"
     },
     {
+      "id": "lantre-apple-iphone-17-256gb-szalwia-sage-mg6n4hx-a",
+      "name": "Apple iPhone 17 256GB Szałwia (Sage)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-256gb-szalwia-sage-mg6n4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-17-512gb-czarny-black-mg6p4hx-a",
+      "name": "Apple iPhone 17 512GB Czarny (Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-512gb-czarny-black-mg6p4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-17-512gb-golebi-mist-blue-mg6t4hx-a",
+      "name": "Apple iPhone 17 512GB Gołębi (Mist Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-512gb-golebi-mist-blue-mg6t4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-17-pro-max-1tb-glebinowy-blekit-deep",
+      "name": "Apple iPhone 17 Pro Max 1TB Głębinowy błękit (Deep Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-pro-max-1tb-glebinowy-blekit-deep-blue-mfyx4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-17-pro-max-1tb-kosmiczny-pomarancz-co",
+      "name": "Apple iPhone 17 Pro Max 1TB Kosmiczny pomarańcz (Cosmic Orange)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-pro-max-1tb-kosmiczny-pomarancz-cosmic-orange-mfyw4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-17-pro-max-256gb-kosmiczny-pomarancz",
+      "name": "Apple iPhone 17 Pro Max 256GB Kosmiczny pomarańcz (Cosmic Orange)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-pro-max-256gb-kosmiczny-pomarancz-cosmic-orange-mfyn4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-17-pro-max-2tb-kosmiczny-pomarancz-co",
+      "name": "Apple iPhone 17 Pro Max 2TB Kosmiczny pomarańcz (Cosmic Orange)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-pro-max-2tb-kosmiczny-pomarancz-cosmic-orange-mg004hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-17-pro-max-512gb-kosmiczny-pomarancz",
+      "name": "Apple iPhone 17 Pro Max 512GB Kosmiczny pomarańcz (Cosmic Orange)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-17-pro-max-512gb-kosmiczny-pomarancz-cosmic-orange-mfyt4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-air-1tb-blekitny-sky-blue-mg304hx-a",
+      "name": "Apple iPhone Air 1TB Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-air-1tb-blekitny-sky-blue-mg304hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-air-1tb-jasne-zloto-light-gold-mg2y4h",
+      "name": "Apple iPhone Air 1TB Jasne złoto (Light Gold)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-air-1tb-jasne-zloto-light-gold-mg2y4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-air-256gb-blekitny-sky-blue-mg2p4hx-a",
+      "name": "Apple iPhone Air 256GB Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-air-256gb-blekitny-sky-blue-mg2p4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-iphone-air-512gb-gwiezdna-czern-space-black",
+      "name": "Apple iPhone Air 512GB Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-iphone-air-512gb-gwiezdna-czern-space-black-mg2q4hx-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-10-core-cpu-10-core-gpu-16",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 16GB RAM / 2TB SSD / Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-10-core-cpu-10-core-gpu-16gb-ram-2tb-ssd-blekitny-sky-blue-mdhj4-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-10-core-cpu-10-core-gpu-24",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 24GB RAM / 2TB SSD / Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-10-core-cpu-10-core-gpu-24gb-ram-2tb-ssd-blekitny-sky-blue-mdhk4-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-10-core-cpu-10-core-gpu-32",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 32GB RAM / 1TB SSD / Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-10-core-cpu-10-core-gpu-32gb-ram-1tb-ssd-blekitny-sky-blue-mdhk4-r1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-16gb-1tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 16GB RAM / 1TB SSD / Północ (Midnight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-16gb-1tb-10-core-cpu-10-core-gpu-polnoc-midnight-mdhf4ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-16gb-2tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 16GB RAM / 2TB SSD / Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-16gb-2tb-10-core-cpu-10-core-gpu-blekitny-sky-blue-mdhh4-p1-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-16gb-4tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 16GB RAM / 4TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-16gb-4tb-10-core-cpu-10-core-gpu-srebrny-silver-mdh74-p1-d3.html"
+    },
+    {
       "id": "lantre-apple-macbook-air-13-m5-16gb-512gb-10-core-cpu-10",
       "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 16GB RAM / 512GB SSD / Błękitny (Sky Blue)",
       "category": "Elektronika",
       "shop": "Lantre",
       "url": "https://lantre.pl/apple-macbook-air-13-m5-16gb-512gb-10-core-cpu-10-core-gpu-blekitny-sky-blue-mdhh4-p1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-16gb-512gb-10-core-cpu-8-c",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 8-core GPU / 16GB RAM / 512GB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-16gb-512gb-10-core-cpu-8-core-gpu-srebrny-silver-mdh74ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-24gb-1tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 24GB RAM / 1TB SSD / Północ (Midnight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-24gb-1tb-10-core-cpu-10-core-gpu-polnoc-midnight-mdhg4ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-24gb-2tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 24GB RAM / 2TB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-24gb-2tb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdha4-p1-r1-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-24gb-4tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 24GB RAM / 4TB SSD / Północ (Midnight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-24gb-4tb-10-core-cpu-10-core-gpu-polnoc-midnight-mdhe4-p1-r1-d3.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-24gb-512gb-10-core-cpu-10",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 24GB RAM / 512GB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-24gb-512gb-10-core-cpu-10-core-gpu-srebrny-silver-mdh74-p1-r1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-32gb-1tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 32GB RAM / 1TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-32gb-1tb-10-core-cpu-10-core-gpu-srebrny-silver-mdh74-p1-r2-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-32gb-2tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 32GB RAM / 2TB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-32gb-2tb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdha4-p1-r2-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-32gb-4tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 32GB RAM / 4TB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-32gb-4tb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdha4-p1-r2-d3.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-13-m5-32gb-512gb-10-core-cpu-10",
+      "name": "Apple MacBook Air 13\" M5 10-core CPU + 10-core GPU / 32GB RAM / 512GB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-13-m5-32gb-512gb-10-core-cpu-10-core-gpu-srebrny-silver-mdh74-p1-r2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-16gb-1tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 16GB RAM / 1TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-16gb-1tb-10-core-cpu-10-core-gpu-srebrny-silver-mdv94-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-16gb-2tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 16GB RAM / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-16gb-2tb-10-core-cpu-10-core-gpu-srebrny-silver-mdv94-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-16gb-4tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 16GB RAM / 4TB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-16gb-4tb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdvd4-d3.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-16gb-512gb-10-core-cpu-10",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 16GB RAM / 512GB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-16gb-512gb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdvd4ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-24gb-1tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 24GB RAM / 1TB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-24gb-1tb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdvd4-r1-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-24gb-2tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 24GB RAM / 2TB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-24gb-2tb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdvd4-r1-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-24gb-4tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 24GB RAM / 4TB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-24gb-4tb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdvd4-r1-d3.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-24gb-512gb-10-core-cpu-10",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 24GB RAM / 512GB SSD / Księżycowa poświata (Starlight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-24gb-512gb-10-core-cpu-10-core-gpu-ksiezycowa-poswiata-starlight-mdvd4-r1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-32gb-1tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 32GB RAM / 1TB SSD / Północ (Midnight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-32gb-1tb-10-core-cpu-10-core-gpu-polnoc-midnight-mdvh4-r2-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-32gb-2tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 32GB RAM / 2TB SSD / Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-32gb-2tb-10-core-cpu-10-core-gpu-blekitny-sky-blue-mdvq4-r2-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-32gb-4tb-10-core-cpu-10-co",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 32GB RAM / 4TB SSD / Błękitny (Sky Blue)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-32gb-4tb-10-core-cpu-10-core-gpu-blekitny-sky-blue-mdvq4-r2-d3.html"
+    },
+    {
+      "id": "lantre-apple-macbook-air-15-m5-32gb-512gb-10-core-cpu-10",
+      "name": "Apple MacBook Air 15\" M5 10‑core CPU + 10‑core GPU / 32GB RAM / 512GB SSD / Północ (Midnight)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-air-15-m5-32gb-512gb-10-core-cpu-10-core-gpu-polnoc-midnight-mdvh4-r2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-128gb-2tb-18-core-cpu",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 128GB RAM / 2TB SSD / Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-128gb-2tb-18-core-cpu-40-core-gpu-gwiezdna-czern-space-black-mgdu4-p1-r2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-128gb-4tb-18-core-cpu",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 128GB RAM / 4TB SSD / Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-128gb-4tb-18-core-cpu-40-core-gpu-gwiezdna-czern-space-black-mgdu4-p1-r2-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-128gb-8tb-18-core-cpu",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 128GB RAM / 8TB SSD / Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-128gb-8tb-18-core-cpu-40-core-gpu-gwiezdna-czern-space-black-mgdu4-p1-r2-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-36gb-2tb-18-core-cpu-3",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 32-core GPU / 36GB RAM / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-36gb-2tb-18-core-cpu-32-core-gpu-srebrny-silver-mgdq4ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-36gb-4tb-18-core-cpu-3",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 32-core GPU / 36GB RAM / 4TB SSD / Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-36gb-4tb-18-core-cpu-32-core-gpu-gwiezdna-czern-space-black-mgdu4-d1.html"
     },
     {
       "id": "lantre-apple-macbook-pro-14-m5-max-48gb-2tb-18-core-cpu-4",
@@ -1441,11 +1929,200 @@
       "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-48gb-2tb-18-core-cpu-40-core-gpu-srebrny-silver-mgdq4-p1.html"
     },
     {
+      "id": "lantre-apple-macbook-pro-14-m5-max-48gb-4tb-18-core-cpu-4",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 48GB RAM / 4TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-48gb-4tb-18-core-cpu-40-core-gpu-srebrny-silver-mgdq4-p1-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-48gb-8tb-18-core-cpu-4",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 48GB RAM / 8TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-48gb-8tb-18-core-cpu-40-core-gpu-srebrny-silver-mgdq4-p1-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-64gb-2tb-18-core-cpu-4",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 64GB RAM / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-64gb-2tb-18-core-cpu-40-core-gpu-srebrny-silver-mgdq4-p1-r1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-64gb-4tb-18-core-cpu-4",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 64GB RAM / 4TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-64gb-4tb-18-core-cpu-40-core-gpu-srebrny-silver-mgdq4-p1-r1-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-max-64gb-8tb-18-core-cpu-4",
+      "name": "Apple MacBook Pro 14\" M5 Max 18-core CPU + 40-core GPU / 64GB RAM / 8TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-max-64gb-8tb-18-core-cpu-40-core-gpu-srebrny-silver-mgdq4-p1-r1-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-1tb-24gb-15-core-cpu-1",
+      "name": "Apple MacBook Pro 14\" M5 Pro 15-core CPU + 16-core GPU / 24GB RAM / 1TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-1tb-24gb-15-core-cpu-16-core-gpu-srebrny-silver-mgdn4ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-24gb-1tb-15-core-cpu-1",
+      "name": "Apple MacBook Pro 14\" M5 Pro 15-core CPU + 16-core GPU / 24GB RAM / 1TB SSD / Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-24gb-1tb-15-core-cpu-16-core-gpu-gwiezdna-czern-space-black-mgdr4ze-a.html"
+    },
+    {
       "id": "lantre-apple-macbook-pro-14-m5-pro-24gb-1tb-18-core-cpu-2",
       "name": "Apple MacBook Pro 14\" M5 Pro 18-core CPU + 20-core GPU / 24GB RAM / 1TB SSD / Srebrny (Silver)",
       "category": "Elektronika",
       "shop": "Lantre",
       "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-24gb-1tb-18-core-cpu-20-core-gpu-srebrny-silver-mgdn4-p1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-24gb-2tb-15-core-cpu-1",
+      "name": "Apple MacBook Pro 14\" M5 Pro 15-core CPU + 16-core GPU / 24GB RAM / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-24gb-2tb-15-core-cpu-16-core-gpu-srebrny-silver-mjlv4ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-24gb-2tb-18-core-cpu-2",
+      "name": "Apple MacBook Pro 14\" M5 Pro 18-core CPU + 20-core GPU / 24GB RAM / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-24gb-2tb-18-core-cpu-20-core-gpu-srebrny-silver-mgdp4ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-24gb-4tb-15-core-cpu-1",
+      "name": "Apple MacBook Pro 14\" M5 Pro 15-core CPU + 16-core GPU / 24GB RAM / 4TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-24gb-4tb-15-core-cpu-16-core-gpu-srebrny-silver-mgdn4-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-48gb-1tb-15-core-cpu-1",
+      "name": "Apple MacBook Pro 14\" M5 Pro 15-core CPU + 16-core GPU / 48GB RAM / 1TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-48gb-1tb-15-core-cpu-16-core-gpu-srebrny-silver-mgdn4-r1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-48gb-1tb-18-core-cpu-2",
+      "name": "Apple MacBook Pro 14\" M5 Pro 18-core CPU + 20-core GPU / 48GB RAM / 1TB SSD / Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-48gb-1tb-18-core-cpu-20-core-gpu-gwiezdna-czern-space-black-mgdr4-p1-r1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-48gb-2tb-15-core-cpu-1",
+      "name": "Apple MacBook Pro 14\" M5 Pro 15-core CPU + 16-core GPU / 48GB RAM / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-48gb-2tb-15-core-cpu-16-core-gpu-srebrny-silver-mgdn4-r1-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-14-m5-pro-48gb-4tb-15-core-cpu-1",
+      "name": "Apple MacBook Pro 14\" M5 Pro 15-core CPU + 16-core GPU / 48GB RAM / 4TB SSD / Gwiezdna czerń (Space Black)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-14-m5-pro-48gb-4tb-15-core-cpu-16-core-gpu-gwiezdna-czern-space-black-mgdr4-r1-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-16-m5-max-2tb-48gb-18-core-cpu-4",
+      "name": "Apple MacBook Pro 16\" M5 Max 18-core CPU + 40-core GPU / 48GB / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-16-m5-max-2tb-48gb-18-core-cpu-40-core-gpu-srebrny-silver-mge94ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-16-m5-max-36gb-2tb-18-core-cpu-3",
+      "name": "Apple MacBook Pro 16\" M5 Max 18-core CPU + 32-core GPU / 36GB / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-16-m5-max-36gb-2tb-18-core-cpu-32-core-gpu-srebrny-silver-mge74ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-16-m5-max-36gb-4tb-18-core-cpu-3",
+      "name": "Apple MacBook Pro 16\" M5 Max 18-core CPU + 32-core GPU / 36GB RAM / 4TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-16-m5-max-36gb-4tb-18-core-cpu-32-core-gpu-srebrny-silver-mge74-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-16-m5-max-36gb-8tb-18-core-cpu-3",
+      "name": "Apple MacBook Pro 16\" M5 Max 18-core CPU + 32-core GPU / 36GB RAM / 8TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-16-m5-max-36gb-8tb-18-core-cpu-32-core-gpu-srebrny-silver-mge74-d2.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-16-m5-pro-1tb-24gb-18-core-cpu-2",
+      "name": "Apple MacBook Pro 16\" M5 Pro 18-core CPU + 20-core GPU / 24GB / 1TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-16-m5-pro-1tb-24gb-18-core-cpu-20-core-gpu-srebrny-silver-mge44ze-a.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-16-m5-pro-24gb-2tb-18-core-cpu-2",
+      "name": "Apple MacBook Pro 16” M5 Pro 18-core CPU + 20-core GPU / 24GB RAM / 2TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-16-m5-pro-24gb-2tb-18-core-cpu-20-core-gpu-srebrny-silver-mge44-d1.html"
+    },
+    {
+      "id": "lantre-apple-macbook-pro-16-m5-pro-24gb-4tb-18-core-cpu-2",
+      "name": "Apple MacBook Pro 16” M5 Pro 18-core CPU + 20-core GPU / 24GB RAM / 4TB SSD / Srebrny (Silver)",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-macbook-pro-16-m5-pro-24gb-4tb-18-core-cpu-20-core-gpu-srebrny-silver-mge44-d2.html"
+    },
+    {
+      "id": "lantre-apple-watch-se-3-gps-cellular-koperta-44mm-z-alumi",
+      "name": "Apple Watch SE 3 GPS + Cellular Koperta 44mm z Aluminium w kolorze Księżycowej poświaty z Paskiem sportowym w ",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-watch-se-3-gps-cellular-koperta-44mm-z-aluminium-w-kolorze-ksiezycowej-poswiaty-z-paskiem-sportowym-w-kolorze-ksiezycowej-poswiaty-s-m-mepe4mp-a.html"
+    },
+    {
+      "id": "lantre-apple-watch-se-3-gps-koperta-44mm-z-aluminium-w-ko",
+      "name": "Apple Watch SE 3 GPS Koperta 44mm z Aluminium w kolorze Północy z Paskiem sportowym w kolorze Północy - S/M",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-watch-se-3-gps-koperta-44mm-z-aluminium-w-kolorze-polnocy-z-paskiem-sportowym-w-kolorze-polnocy-s-m-mehn4mp-a.html"
+    },
+    {
+      "id": "lantre-apple-watch-series-11-gps-cellular-koperta-42mm-z",
+      "name": "Apple Watch Series 11 GPS + Cellular Koperta 42mm z Aluminium w kolorze Srebrnym z Paskiem sportowym w kolorze",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-watch-series-11-gps-cellular-koperta-42mm-z-aluminium-w-kolorze-srebrnym-z-paskiem-sportowym-w-kolorze-mlecznego-fioletu-m-l-mf8j4mp-a.html"
+    },
+    {
+      "id": "lantre-apple-watch-series-11-gps-cellular-koperta-46mm-z",
+      "name": "Apple Watch Series 11 GPS + Cellular Koperta 46mm z Aluminium w kolorze Onyksu z Paskiem sportowym w kolorze C",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-watch-series-11-gps-cellular-koperta-46mm-z-aluminium-w-kolorze-onyksu-z-paskiem-sportowym-w-kolorze-czarnym-s-m-mfc24mp-a.html"
+    },
+    {
+      "id": "lantre-apple-watch-series-11-gps-koperta-42mm-z-aluminium",
+      "name": "Apple Watch Series 11 GPS Koperta 42mm z Aluminium w kolorze Gwiezdnej szarości z Paskiem sportowym w kolorze ",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-watch-series-11-gps-koperta-42mm-z-aluminium-w-kolorze-gwiezdnej-szarosci-z-paskiem-sportowym-w-kolorze-czarnym-s-m-meqw4mp-a.html"
+    },
+    {
+      "id": "lantre-apple-watch-series-11-gps-koperta-46mm-z-aluminium",
+      "name": "Apple Watch Series 11 GPS Koperta 46mm z Aluminium w kolorze Onyksu z Paskiem sportowym w kolorze Czarnym - S/",
+      "category": "Elektronika",
+      "shop": "Lantre",
+      "url": "https://lantre.pl/apple-watch-series-11-gps-koperta-46mm-z-aluminium-w-kolorze-onyksu-z-paskiem-sportowym-w-kolorze-czarnym-s-m-meuw4mp-a.html"
     },
     {
       "id": "lantre-apple-watch-ultra-3-gps-cellular-koperta-49mm-z-ty",
@@ -1501,6 +2178,22 @@
       "category": "Elektronika",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/telewizor-samsung-mre65r85hau-micro-rgb-65-4k-ultra-hd-100hz-tizen-dolby-atmos-czarny-i752880"
+    },
+    {
+      "id": "mediamarkt-187267149",
+      "name": "Smartwatch SAMSUNG Galaxy Watch9 40mm Beżowy",
+      "category": "Elektronika",
+      "shop": "MediaMarkt",
+      "url": "https://mediamarkt.pl/pl/product/_smartwatch-samsung-sm-l340-kremowy-187267149.html",
+      "group": "m-mediamarkt-187267149"
+    },
+    {
+      "id": "sferis-743121",
+      "group": "m-mediamarkt-187267149",
+      "name": "Smartwatch SAMSUNG Galaxy Watch9 40mm Beżowy",
+      "category": "Elektronika",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/smartwatch-samsung-galaxy-watch-9-sm-l340-40mm-bt-graphite-i743121"
     },
     {
       "id": "morele-600011277",
@@ -1900,13 +2593,6 @@
       "category": "Elektronika",
       "shop": "MediaMarkt",
       "url": "https://mediamarkt.pl/pl/product/_smartfon-samsung-galaxy-a18-4g-lte-3g-umts-2g-gsm-4-gb-128-gb-niebieski-niebieski-187193642.html"
-    },
-    {
-      "id": "mediamarkt-187267149",
-      "name": "Smartwatch SAMSUNG Galaxy Watch9 40mm Beżowy",
-      "category": "Elektronika",
-      "shop": "MediaMarkt",
-      "url": "https://mediamarkt.pl/pl/product/_smartwatch-samsung-sm-l340-kremowy-187267149.html"
     },
     {
       "id": "mediamarkt-187448456",
@@ -3127,6 +3813,54 @@
       "url": "https://mediamarkt.pl/pl/product/_konsola-do-gier-microsoft-xbox-series-x-1tb-czarny-146857941.html"
     },
     {
+      "id": "morele-7660247",
+      "group": "lego-10280",
+      "name": "LEGO Icons Bukiet kwiatów (10280)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-bukiet-kwiatow-10280-7660247/"
+    },
+    {
+      "id": "planetaklockow-10280",
+      "group": "lego-10280",
+      "name": "LEGO Icons Bukiet kwiatów (10280)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-creator-10280"
+    },
+    {
+      "id": "morele-7660248",
+      "group": "lego-10281",
+      "name": "LEGO Icons Drzewko bonsai (10281)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-drzewko-bonsai-10281-7660248/"
+    },
+    {
+      "id": "planetaklockow-10281",
+      "group": "lego-10281",
+      "name": "LEGO Icons Drzewko bonsai (10281)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-creator-10281"
+    },
+    {
+      "id": "morele-9291925",
+      "group": "lego-10291",
+      "name": "LEGO Icons Expert Queer Eye – Mieszkanie Fab Five (10291)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-expert-queer-eye-mieszkanie-fab-five-10291-9291925/"
+    },
+    {
+      "id": "planetaklockow-lego-icons-10291-queer-eye",
+      "group": "lego-10291",
+      "name": "LEGO Icons Expert Queer Eye – Mieszkanie Fab Five (10291)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-icons-10291-queer-eye"
+    },
+    {
       "id": "mediamarkt-146483221",
       "group": "lego-10295",
       "name": "LEGO Icons Porsche 911 (10295)",
@@ -3159,6 +3893,22 @@
       "url": "https://www.sferis.pl/lego-creator-expert-10295-porsche-911-i355366"
     },
     {
+      "id": "morele-11479892",
+      "group": "lego-10302",
+      "name": "LEGO Icons Optimus Prime (10302)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-optimus-prime-10302-11479892/"
+    },
+    {
+      "id": "planetaklockow-lego-10302-icons",
+      "group": "lego-10302",
+      "name": "LEGO Icons Optimus Prime (10302)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10302-icons"
+    },
+    {
       "id": "lego-10305-mediamarkt",
       "group": "lego-10305",
       "name": "LEGO Icons 10305 Zamek rycerzy herbu Lew",
@@ -3173,6 +3923,22 @@
       "category": "LEGO",
       "shop": "Morele",
       "url": "https://www.morele.net/lego-icons-zamek-rycerzy-herbu-lew-10305-11479887/"
+    },
+    {
+      "id": "morele-10260408",
+      "group": "lego-10311",
+      "name": "LEGO Botanicals Orchidea (10311)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-botanicals-orchidea-10311-10260408/"
+    },
+    {
+      "id": "planetaklockow-lego-10311-icons",
+      "group": "lego-10311",
+      "name": "LEGO Botanicals Orchidea (10311)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10311-icons"
     },
     {
       "id": "mediamarkt-139490792",
@@ -3263,12 +4029,36 @@
       "url": "https://www.morele.net/lego-icons-bukiet-roz-10328-13148985/"
     },
     {
+      "id": "planetaklockow-lego-10328-icons-bukiet-roz",
+      "group": "lego-10328",
+      "name": "LEGO Icons Bukiet róż (10328)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10328-icons-bukiet-roz"
+    },
+    {
       "id": "sferis-371071",
       "group": "lego-10328",
       "name": "LEGO Icons Bukiet róż (10328)",
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-botanical-collection-10328-bukiet-roz-i371071"
+    },
+    {
+      "id": "morele-13137226",
+      "group": "lego-10329",
+      "name": "LEGO Icons Małe roślinki (10329)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-male-roslinki-10329-13137226/"
+    },
+    {
+      "id": "planetaklockow-lego-10329-icons-male-roslinki",
+      "group": "lego-10329",
+      "name": "LEGO Icons Małe roślinki (10329)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10329-icons-male-roslinki"
     },
     {
       "id": "mediamarkt-146427440",
@@ -3301,6 +4091,22 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-icons-10330-mclaren-mp4-4-i-ayrton-senna-i377007"
+    },
+    {
+      "id": "morele-13168122",
+      "group": "lego-10331",
+      "name": "LEGO Icons Zimorodek (10331)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-zimorodek-10331-13168122/"
+    },
+    {
+      "id": "planetaklockow-lego-10331-icons-zimorodek",
+      "group": "lego-10331",
+      "name": "LEGO Icons Zimorodek (10331)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10331-icons-zimorodek"
     },
     {
       "id": "lego-10332-mediamarkt",
@@ -3343,6 +4149,22 @@
       "url": "https://www.sferis.pl/lego-icons-10333-wladca-pierscieni-barad-dur-i499829"
     },
     {
+      "id": "morele-15761515",
+      "group": "lego-10337",
+      "name": "LEGO Icons Lamborghini Countach 5000 Quattrovalvole (10337)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-lamborghini-countach-5000-quattrovalvole-10337-15761515/"
+    },
+    {
+      "id": "planetaklockow-lego-10337-icons-lamborghini-countach-5000-quattro",
+      "group": "lego-10337",
+      "name": "LEGO Icons Lamborghini Countach 5000 Quattrovalvole (10337)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10337-icons-lamborghini-countach-5000-quattrovalvole"
+    },
+    {
       "id": "lego-10341-morele",
       "group": "lego-10341",
       "name": "LEGO Icons 10341 Rakieta SLS NASA Artemis",
@@ -3373,6 +4195,22 @@
       "category": "LEGO",
       "shop": "Planeta Klocków",
       "url": "https://planetaklockow.pl/lego-10342-botanicals-piekny-bukiet-rozowych-kwiatow"
+    },
+    {
+      "id": "morele-14455789",
+      "group": "lego-10343",
+      "name": "LEGO Botanicals Mała orchidea (10343)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-botanicals-mala-orchidea-10343-14455789/"
+    },
+    {
+      "id": "planetaklockow-lego-10343-botanicals-mala-orchidea",
+      "group": "lego-10343",
+      "name": "LEGO Botanicals Mała orchidea (10343)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10343-botanicals-mala-orchidea"
     },
     {
       "id": "mediamarkt-1488938",
@@ -3421,6 +4259,14 @@
       "category": "LEGO",
       "shop": "Morele",
       "url": "https://www.morele.net/lego-icons-maly-bukiet-zoltych-kwiatow-10347-14780097/"
+    },
+    {
+      "id": "planetaklockow-lego-10347-botanicals",
+      "group": "lego-10347",
+      "name": "LEGO Icons Mały bukiet żółtych kwiatów (10347)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10347-botanicals"
     },
     {
       "id": "sferis-466119",
@@ -3551,6 +4397,38 @@
       "url": "https://www.sferis.pl/lego-icons-10358-transformers-soundwave-i643591"
     },
     {
+      "id": "morele-14455787",
+      "group": "lego-10359",
+      "name": "LEGO Icons Fontanna w ogrodzie (10359)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-fontanna-w-ogrodzie-10359-14455787/"
+    },
+    {
+      "id": "planetaklockow-lego-10359-icons",
+      "group": "lego-10359",
+      "name": "LEGO Icons Fontanna w ogrodzie (10359)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10359-icons"
+    },
+    {
+      "id": "morele-14691323",
+      "group": "lego-10362",
+      "name": "LEGO Icons Francuska kawiarenka (10362)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-francuska-kawiarenka-10362-14691323/"
+    },
+    {
+      "id": "planetaklockow-lego-10362-icons",
+      "group": "lego-10362",
+      "name": "LEGO Icons Francuska kawiarenka (10362)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10362-icons"
+    },
+    {
       "id": "mediamarkt-151872157",
       "group": "lego-10363",
       "name": "LEGO Icons Maszyna latająca Leonarda da Vinci (10363)",
@@ -3581,6 +4459,38 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-icons-10363-maszyna-latajaca-leonarda-da-vinci-i460902"
+    },
+    {
+      "id": "morele-15644164",
+      "group": "lego-10365",
+      "name": "LEGO Icons Statek piracki kapitana Jacka Sparrowa (10365)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-statek-piracki-kapitana-jacka-sparrowa-10365-15644164/"
+    },
+    {
+      "id": "planetaklockow-lego-10365-statek-piracki-kapitana-jacka-sparrowa",
+      "group": "lego-10365",
+      "name": "LEGO Icons Statek piracki kapitana Jacka Sparrowa (10365)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10365-statek-piracki-kapitana-jacka-sparrowa-czarna-perla"
+    },
+    {
+      "id": "morele-15238796",
+      "group": "lego-10367",
+      "name": "LEGO Icons Book Nook: The Lord of the Rings - Balrog (10367)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-book-nook-the-lord-of-the-rings-balrog-10367-15238796/"
+    },
+    {
+      "id": "planetaklockow-lego-10367-icons-balrog",
+      "group": "lego-10367",
+      "name": "LEGO Icons Book Nook: The Lord of the Rings - Balrog (10367)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10367-icons-balrog"
     },
     {
       "id": "mediamarkt-1488935",
@@ -3663,6 +4573,118 @@
       "url": "https://www.sferis.pl/lego-botanical-collection-10373-male-drzewka-bonsai-i724092"
     },
     {
+      "id": "morele-15746537",
+      "group": "lego-10374",
+      "name": "LEGO Botanicals Bukiet różowych róż (10374)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-botanicals-bukiet-rozowych-roz-10374-15746537/"
+    },
+    {
+      "id": "planetaklockow-lego-10374-botanicals-bukiet-rozowych-roz",
+      "group": "lego-10374",
+      "name": "LEGO Botanicals Bukiet różowych róż (10374)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10374-botanicals-bukiet-rozowych-roz"
+    },
+    {
+      "id": "morele-13148946",
+      "group": "lego-10412",
+      "name": "LEGO Duplo Pociąg ze zwierzątkami (10412)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-pociag-ze-zwierzatkami-10412-13148946/"
+    },
+    {
+      "id": "planetaklockow-lego-10412-duplo-pociag-ze-zwierzatkami",
+      "group": "lego-10412",
+      "name": "LEGO Duplo Pociąg ze zwierzątkami (10412)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10412-duplo-pociag-ze-zwierzatkami"
+    },
+    {
+      "id": "morele-13178370",
+      "group": "lego-10413",
+      "name": "LEGO Duplo Codzienne czynności — kąpiel (10413)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-codzienne-czynnosci-kapiel-10413-13178370/"
+    },
+    {
+      "id": "planetaklockow-lego-10413-duplo-codzienne-czynnosci-kapiel",
+      "group": "lego-10413",
+      "name": "LEGO Duplo Codzienne czynności — kąpiel (10413)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10413-duplo-codzienne-czynnosci-kapiel"
+    },
+    {
+      "id": "morele-13148948",
+      "group": "lego-10414",
+      "name": "LEGO Duplo Codzienne czynności — jedzenie i pora snu (10414)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-codzienne-czynnosci-jedzenie-i-pora-snu-10414-13148948/"
+    },
+    {
+      "id": "planetaklockow-lego-10414-duplo-codzienne-czynnosci-jedzenie",
+      "group": "lego-10414",
+      "name": "LEGO Duplo Codzienne czynności — jedzenie i pora snu (10414)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10414-duplo-codzienne-czynnosci-jedzenie"
+    },
+    {
+      "id": "morele-13148949",
+      "group": "lego-10415",
+      "name": "LEGO Duplo Moje uczucia i emocje (10415)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-moje-uczucia-i-emocje-10415-13148949/"
+    },
+    {
+      "id": "planetaklockow-lego-10415-duplo-moje-uczucia-i-emocje",
+      "group": "lego-10415",
+      "name": "LEGO Duplo Moje uczucia i emocje (10415)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10415-duplo-moje-uczucia-i-emocje"
+    },
+    {
+      "id": "morele-13148962",
+      "group": "lego-10416",
+      "name": "LEGO Duplo Opieka nad zwierzętami na farmie (10416)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-opieka-nad-zwierzetami-na-farmie-10416-13148962/"
+    },
+    {
+      "id": "planetaklockow-lego-10416-duplo-opieka-nad-zwierzetami-na-farmie",
+      "group": "lego-10416",
+      "name": "LEGO Duplo Opieka nad zwierzętami na farmie (10416)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10416-duplo-opieka-nad-zwierzetami-na-farmie"
+    },
+    {
+      "id": "morele-13179901",
+      "group": "lego-10418",
+      "name": "LEGO Duplo Disney Elza i Bruni w Zaczarowanym Lesie (10418)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-disney-elza-i-bruni-w-zaczarowanym-lesie-10418-13179901/"
+    },
+    {
+      "id": "planetaklockow-lego-10418-duplo-elza-i-bruni-w-zaczarowanym-lesie",
+      "group": "lego-10418",
+      "name": "LEGO Duplo Disney Elza i Bruni w Zaczarowanym Lesie (10418)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10418-duplo-elza-i-bruni-w-zaczarowanym-lesie"
+    },
+    {
       "id": "morele-13148950",
       "group": "lego-10421",
       "name": "LEGO Duplo Ciężarówka z alfabetem (10421)",
@@ -3685,6 +4707,38 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-duplo-10421-ciezarowka-z-alfabetem-i371012"
+    },
+    {
+      "id": "morele-13148972",
+      "group": "lego-10422",
+      "name": "LEGO Duplo Przygoda w promie kosmicznym 3 w 1 (10422)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-przygoda-w-promie-kosmicznym-3-w-1-10422-13148972/"
+    },
+    {
+      "id": "planetaklockow-lego-10422-duplo-przygoda-w-promie-kosmicznym-3w1",
+      "group": "lego-10422",
+      "name": "LEGO Duplo Przygoda w promie kosmicznym 3 w 1 (10422)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10422-duplo-przygoda-w-promie-kosmicznym-3w1"
+    },
+    {
+      "id": "morele-13148963",
+      "group": "lego-10423",
+      "name": "LEGO Duplo Ludziki z emocjami (10423)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-ludziki-z-emocjami-10423-13148963/"
+    },
+    {
+      "id": "planetaklockow-lego-10423-duplo-ludziki-z-emocjami",
+      "group": "lego-10423",
+      "name": "LEGO Duplo Ludziki z emocjami (10423)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10423-duplo-ludziki-z-emocjami"
     },
     {
       "id": "morele-14455782",
@@ -3733,6 +4787,102 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-duplo-10428-duzy-interaktywny-pociag-miejski-i461007"
+    },
+    {
+      "id": "morele-13230211",
+      "group": "lego-10433",
+      "name": "LEGO Duplo Urodzinowy domek Peppy (10433)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-urodzinowy-domek-peppy-10433-13230211/"
+    },
+    {
+      "id": "planetaklockow-lego-10433-duplo-peppa-pig-urodzinowy-domek-peppy",
+      "group": "lego-10433",
+      "name": "LEGO Duplo Urodzinowy domek Peppy (10433)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10433-duplo-peppa-pig-urodzinowy-domek-peppy"
+    },
+    {
+      "id": "morele-13230437",
+      "group": "lego-10435",
+      "name": "LEGO Duplo Disney Magiczny podwodny pałac Arielki (10435)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-disney-magiczny-podwodny-palac-arielki-10435-13230437/"
+    },
+    {
+      "id": "planetaklockow-lego-10435-duplo-disney",
+      "group": "lego-10435",
+      "name": "LEGO Duplo Disney Magiczny podwodny pałac Arielki (10435)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10435-duplo-disney"
+    },
+    {
+      "id": "morele-14455780",
+      "group": "lego-10440",
+      "name": "LEGO Duplo Balansujące drzewko (10440)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-balansujace-drzewko-10440-14455780/"
+    },
+    {
+      "id": "planetaklockow-lego-10440-duplo-balansujace-drzewko",
+      "group": "lego-10440",
+      "name": "LEGO Duplo Balansujące drzewko (10440)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10440-duplo-balansujace-drzewko"
+    },
+    {
+      "id": "morele-15237547",
+      "group": "lego-10441",
+      "name": "LEGO Duplo Sorter kształtów: dom szczeniaczków (10441)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-sorter-ksztaltow-dom-szczeniaczkow-10441-15237547/"
+    },
+    {
+      "id": "planetaklockow-lego-10441-duplo-sorter-ksztaltow-dom-szczeniaczko",
+      "group": "lego-10441",
+      "name": "LEGO Duplo Sorter kształtów: dom szczeniaczków (10441)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10441-duplo-sorter-ksztaltow-dom-szczeniaczkow"
+    },
+    {
+      "id": "morele-14455779",
+      "group": "lego-10442",
+      "name": "LEGO Duplo Rodziny dzikich zwierząt: pingwiny i lwy (10442)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-rodziny-dzikich-zwierzat-pingwiny-i-lwy-10442-14455779/"
+    },
+    {
+      "id": "planetaklockow-lego-10442-duplo-rodziny-dzikich-zwierzat-pingwiny",
+      "group": "lego-10442",
+      "name": "LEGO Duplo Rodziny dzikich zwierząt: pingwiny i lwy (10442)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10442-duplo-rodziny-dzikich-zwierzat-pingwiny-i-lwy"
+    },
+    {
+      "id": "morele-15237548",
+      "group": "lego-10443",
+      "name": "LEGO Duplo Pierwszy raz na lotnisku (10443)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-pierwszy-raz-na-lotnisku-10443-15237548/"
+    },
+    {
+      "id": "planetaklockow-lego-10443-duplo-pierwszy-raz-na-lotnisku",
+      "group": "lego-10443",
+      "name": "LEGO Duplo Pierwszy raz na lotnisku (10443)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10443-duplo-pierwszy-raz-na-lotnisku"
     },
     {
       "id": "mediamarkt-152352762",
@@ -3789,6 +4939,38 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-duplo-10445-bolidy-i-kierowcy-f1-i460904"
+    },
+    {
+      "id": "morele-14455777",
+      "group": "lego-10446",
+      "name": "LEGO Duplo Rodziny dzikich zwierząt 3 w 1 (10446)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-rodziny-dzikich-zwierzat-3-w-1-10446-14455777/"
+    },
+    {
+      "id": "planetaklockow-lego-10446-duplo-rodziny-dzikich-zwierzat-3-w-1",
+      "group": "lego-10446",
+      "name": "LEGO Duplo Rodziny dzikich zwierząt 3 w 1 (10446)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10446-duplo-rodziny-dzikich-zwierzat-3-w-1"
+    },
+    {
+      "id": "morele-14455774",
+      "group": "lego-10447",
+      "name": "LEGO Duplo Karetka z kierowcą (10447)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-karetka-z-kierowca-10447-14455774/"
+    },
+    {
+      "id": "planetaklockow-lego-10447-duplo-karetka-z-kierowca",
+      "group": "lego-10447",
+      "name": "LEGO Duplo Karetka z kierowcą (10447)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10447-duplo-karetka-z-kierowca"
     },
     {
       "id": "morele-15237574",
@@ -3887,6 +5069,38 @@
       "url": "https://www.sferis.pl/lego-duplo-10452-wyprawa-na-biwak-i461379"
     },
     {
+      "id": "morele-14691320",
+      "group": "lego-10453",
+      "name": "LEGO Duplo Świnka Peppa Wesołe miasteczko (10453)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-swinka-peppa-wesole-miasteczko-10453-14691320/"
+    },
+    {
+      "id": "planetaklockow-lego-10453-duplo-peppa-pig",
+      "group": "lego-10453",
+      "name": "LEGO Duplo Świnka Peppa Wesołe miasteczko (10453)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10453-duplo-peppa-pig"
+    },
+    {
+      "id": "morele-15237578",
+      "group": "lego-10456",
+      "name": "LEGO Duplo Wizyta McQueena w warsztacie Wójta (10456)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-wizyta-mcqueena-w-warsztacie-wojta-10456-15237578/"
+    },
+    {
+      "id": "planetaklockow-lego-10456-duplo-wizyta-mcqueena-w-warsztacie-wojt",
+      "group": "lego-10456",
+      "name": "LEGO Duplo Wizyta McQueena w warsztacie Wójta (10456)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10456-duplo-wizyta-mcqueena-w-warsztacie-wojta"
+    },
+    {
       "id": "mediamarkt-159688948",
       "group": "lego-10458",
       "name": "LEGO Duplo Wyprawa po lody z Blue (10458)",
@@ -3951,6 +5165,38 @@
       "url": "https://www.sferis.pl/lego-duplo-bluey-10459-dom-rodzinny-blue-z-gra-pamieciowa-i609690"
     },
     {
+      "id": "morele-14455771",
+      "group": "lego-10460",
+      "name": "LEGO Duplo Zielona płytka konstrukcyjna (10460)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-zielona-plytka-konstrukcyjna-10460-14455771/"
+    },
+    {
+      "id": "planetaklockow-lego-10460-duplo-zielona-plytka-konstrukcyjna",
+      "group": "lego-10460",
+      "name": "LEGO Duplo Zielona płytka konstrukcyjna (10460)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10460-duplo-zielona-plytka-konstrukcyjna"
+    },
+    {
+      "id": "morele-16241647",
+      "group": "lego-10462",
+      "name": "LEGO Duplo Kraina Lodu Kreatywne pudełko z Elzą i Olafem (10462)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-kraina-lodu-kreatywne-pudelko-z-elza-i-olafem-10462-16241647/"
+    },
+    {
+      "id": "planetaklockow-lego-10462-duplo-kraina-lodu-kreatywne-pudelko-z-e",
+      "group": "lego-10462",
+      "name": "LEGO Duplo Kraina Lodu Kreatywne pudełko z Elzą i Olafem (10462)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10462-duplo-kraina-lodu-kreatywne-pudelko-z-elza-i-olafem"
+    },
+    {
       "id": "mediamarkt-172715031",
       "group": "lego-10463",
       "name": "LEGO Marvel Dinozaur Spidey-Rex i Zielony Goblin (10463)",
@@ -3983,6 +5229,70 @@
       "url": "https://www.sferis.pl/lego-duplo-10463-dinozaur-spidey-rex-i-zielony-goblin-i651736"
     },
     {
+      "id": "morele-16241663",
+      "group": "lego-10464",
+      "name": "LEGO Marvel Kryjówka Pajęczej Drużyny (10464)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-marvel-kryjowka-pajeczej-druzyny-10464-16241663/"
+    },
+    {
+      "id": "planetaklockow-lego-10464-duplo-kryjowka-pajeczej-druzyny",
+      "group": "lego-10464",
+      "name": "LEGO Marvel Kryjówka Pajęczej Drużyny (10464)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10464-duplo-kryjowka-pajeczej-druzyny"
+    },
+    {
+      "id": "morele-15827222",
+      "group": "lego-10465",
+      "name": "LEGO Duplo Klub Myszki Miki z Minnie i Pluto (10465)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-klub-myszki-miki-z-minnie-i-pluto-10465-15827222/"
+    },
+    {
+      "id": "planetaklockow-lego-10465-duplo-klub-myszki-miki-z-minnie-i-pluto",
+      "group": "lego-10465",
+      "name": "LEGO Duplo Klub Myszki Miki z Minnie i Pluto (10465)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10465-duplo-klub-myszki-miki-z-minnie-i-pluto"
+    },
+    {
+      "id": "morele-15827225",
+      "group": "lego-10467",
+      "name": "LEGO Duplo Świnka Peppa Dom rodzinny (10467)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-swinka-peppa-dom-rodzinny-10467-15827225/"
+    },
+    {
+      "id": "planetaklockow-lego-10467-duplo-dom-rodzinny",
+      "group": "lego-10467",
+      "name": "LEGO Duplo Świnka Peppa Dom rodzinny (10467)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10467-duplo-dom-rodzinny"
+    },
+    {
+      "id": "morele-15827229",
+      "group": "lego-10468",
+      "name": "LEGO Duplo Ciągnik i rynek (10468)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-ciagnik-i-rynek-10468-15827229/"
+    },
+    {
+      "id": "planetaklockow-lego-10468-duplo-ciagnik-i-rynek",
+      "group": "lego-10468",
+      "name": "LEGO Duplo Ciągnik i rynek (10468)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10468-duplo-ciagnik-i-rynek"
+    },
+    {
       "id": "mediamarkt-177080100",
       "group": "lego-10469",
       "name": "LEGO Duplo Pizzerki z muffinką i Blue (10469)",
@@ -4013,6 +5323,70 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-duplo-10469-pizzerki-z-muffinka-i-blue-i668778"
+    },
+    {
+      "id": "morele-15716419",
+      "group": "lego-10470",
+      "name": "LEGO DUPLO Nowoczesny dom rodzinny 3 w 1 z figurkami (10470)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-nowoczesny-dom-rodzinny-3-w-1-z-figurkami-10470-15716419/"
+    },
+    {
+      "id": "planetaklockow-lego-10470-duplo-nowoczesny-dom-rodzinny-3-w-1",
+      "group": "lego-10470",
+      "name": "LEGO DUPLO Nowoczesny dom rodzinny 3 w 1 z figurkami (10470)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10470-duplo-nowoczesny-dom-rodzinny-3-w-1"
+    },
+    {
+      "id": "morele-16241665",
+      "group": "lego-10472",
+      "name": "LEGO Duplo Gra w budowanie zwierzątek (10472)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-gra-w-budowanie-zwierzatek-10472-16241665/"
+    },
+    {
+      "id": "planetaklockow-lego-10472-duplo-gra-w-budowanie-zwierzatek",
+      "group": "lego-10472",
+      "name": "LEGO Duplo Gra w budowanie zwierzątek (10472)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10472-duplo-gra-w-budowanie-zwierzatek"
+    },
+    {
+      "id": "morele-15716421",
+      "group": "lego-10473",
+      "name": "LEGO DUPLO Wóz strażacki z wężem i strażakiem, klocki (10473)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-woz-strazacki-z-wezem-i-strazakiem-klocki-10473-15716421/"
+    },
+    {
+      "id": "planetaklockow-lego-duplo-10473-woz-strazacki-z-wezem-i-strazakie",
+      "group": "lego-10473",
+      "name": "LEGO DUPLO Wóz strażacki z wężem i strażakiem, klocki (10473)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-duplo-10473-woz-strazacki-z-wezem-i-strazakiem"
+    },
+    {
+      "id": "morele-15716422",
+      "group": "lego-10474",
+      "name": "LEGO Duplo Kreatywne pojazdy (10474)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-kreatywne-pojazdy-10474-15716422/"
+    },
+    {
+      "id": "planetaklockow-lego-10474-duplo-kreatywne-pojazdy",
+      "group": "lego-10474",
+      "name": "LEGO Duplo Kreatywne pojazdy (10474)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10474-duplo-kreatywne-pojazdy"
     },
     {
       "id": "lego-10475-morele",
@@ -4055,6 +5429,22 @@
       "url": "https://planetaklockow.pl/lego-10476-duplo-plac-budowy-z-pojazdami-3-w-1"
     },
     {
+      "id": "morele-15716425",
+      "group": "lego-10477",
+      "name": "LEGO Duplo Kreatywne zwierzaki 3w1 (10477)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-kreatywne-zwierzaki-3w1-10477-15716425/"
+    },
+    {
+      "id": "planetaklockow-lego-10477-duplo-kreatywne-zwierzaki-3-w-1",
+      "group": "lego-10477",
+      "name": "LEGO Duplo Kreatywne zwierzaki 3w1 (10477)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10477-duplo-kreatywne-zwierzaki-3-w-1"
+    },
+    {
       "id": "lego-10478-mediamarkt",
       "group": "lego-10478",
       "name": "LEGO Duplo Kreatywne rampy 3 w 1 z pojazdami (10478)",
@@ -4077,6 +5467,22 @@
       "category": "LEGO",
       "shop": "Planeta Klocków",
       "url": "https://planetaklockow.pl/lego-10478-duplo-kreatywne-rampy-3-w-1-z-pojazdami"
+    },
+    {
+      "id": "morele-16241669",
+      "group": "lego-10479",
+      "name": "LEGO Duplo Kreatywne pudełko pełne kolorów (10479)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-kreatywne-pudelko-pelne-kolorow-10479-16241669/"
+    },
+    {
+      "id": "planetaklockow-lego-10479-duplo-kreatywne-pudelko-pelne-kolorow",
+      "group": "lego-10479",
+      "name": "LEGO Duplo Kreatywne pudełko pełne kolorów (10479)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10479-duplo-kreatywne-pudelko-pelne-kolorow"
     },
     {
       "id": "lego-10480-mediamarkt",
@@ -4471,6 +5877,22 @@
       "url": "https://planetaklockow.pl/lego-10989-duplo"
     },
     {
+      "id": "planetaklockow-lego-11501-botanicals-bukiet-tulipanow",
+      "group": "lego-11501",
+      "name": "LEGO Botanical Collection 11501 - Bukiet tulipanów",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-11501-botanicals-bukiet-tulipanow"
+    },
+    {
+      "id": "sferis-645239",
+      "group": "lego-11501",
+      "name": "LEGO Botanical Collection 11501 - Bukiet tulipanów",
+      "category": "LEGO",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/lego-botanical-collection-11501-bukiet-tulipanow-i645239"
+    },
+    {
       "id": "lego-21034-mediamarkt",
       "group": "lego-21034",
       "name": "LEGO Architecture Londyn (21034)",
@@ -4773,6 +6195,14 @@
       "category": "LEGO",
       "shop": "MediaMarkt",
       "url": "https://mediamarkt.pl/pl/product/_zabawki-do-budowania-lego-21248-minecraft-dyniowa-farma-wielokolorowy-107753349.html"
+    },
+    {
+      "id": "morele-12992203",
+      "group": "lego-21248",
+      "name": "LEGO 21248 MINECRAFT DYNIOWA FARMA",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-minecraft-dyniowa-farma-21248-12992203/"
     },
     {
       "id": "lego-21253-mediamarkt",
@@ -5623,6 +7053,22 @@
       "url": "https://www.sferis.pl/lego-minecraft-21583-przygoda-steve-a-w-tajdze-i645240"
     },
     {
+      "id": "morele-15716438",
+      "group": "lego-21584",
+      "name": "LEGO Minecraft Podróż przez portal Netheru i Kresu (21584)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-minecraft-podroz-przez-portal-netheru-i-kresu-21584-15716438/"
+    },
+    {
+      "id": "planetaklockow-lego-21584-minecraft-podroz-przez-portal-netheru",
+      "group": "lego-21584",
+      "name": "LEGO Minecraft Podróż przez portal Netheru i Kresu (21584)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-21584-minecraft-podroz-przez-portal-netheru"
+    },
+    {
       "id": "lego-21585-mediamarkt",
       "group": "lego-21585",
       "name": "LEGO Minecraft Farma kurczaków (21585)",
@@ -5975,6 +7421,38 @@
       "url": "https://www.sferis.pl/lego-minecraft-21597-stacja-ghasta-i668779"
     },
     {
+      "id": "planetaklockow-lego-40460-roze",
+      "group": "lego-40460",
+      "name": "LEGO Okolicznościowe 40460 - Róże",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-40460-roze"
+    },
+    {
+      "id": "sferis-669890",
+      "group": "lego-40460",
+      "name": "LEGO Okolicznościowe 40460 - Róże",
+      "category": "LEGO",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/lego-okolicznosciowe-40460-roze-i669890"
+    },
+    {
+      "id": "planetaklockow-lego-40524-sloneczniki",
+      "group": "lego-40524",
+      "name": "LEGO Okolicznościowe 40524 - Słoneczniki",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-40524-sloneczniki"
+    },
+    {
+      "id": "sferis-669816",
+      "group": "lego-40524",
+      "name": "LEGO Okolicznościowe 40524 - Słoneczniki",
+      "category": "LEGO",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/lego-okolicznosciowe-40524-sloneczniki-i669816"
+    },
+    {
       "id": "lego-42115-mediamarkt",
       "group": "lego-42115",
       "name": "LEGO Technic 42115 Lamborghini Sián FKP 37",
@@ -6069,6 +7547,22 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-technic-42172-mclaren-p1-i448316"
+    },
+    {
+      "id": "planetaklockow-lego-43303-disney-princess-mala-dzasmina-i-roszpun",
+      "group": "lego-43303",
+      "name": "LEGO Disney 43303 - Mała Dżasmina i Roszpunka",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-43303-disney-princess-mala-dzasmina-i-roszpunka"
+    },
+    {
+      "id": "sferis-646494",
+      "group": "lego-43303",
+      "name": "LEGO Disney 43303 - Mała Dżasmina i Roszpunka",
+      "category": "LEGO",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/lego-disney-43303-mala-dzasmina-i-roszpunka-i646494"
     },
     {
       "id": "lego-75355-morele",
@@ -6325,6 +7819,138 @@
       "category": "LEGO",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/lego-harry-potter-75978-ulica-pokatna-i783496"
+    },
+    {
+      "id": "morele-15343534",
+      "group": "lego-76970",
+      "name": "LEGO Jurassic World Mały dinozaur Dolores: aquilops (76970)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-jurassic-world-maly-dinozaur-dolores-aquilops-76970-15343534/"
+    },
+    {
+      "id": "planetaklockow-lego-76970-jurassic-world",
+      "group": "lego-76970",
+      "name": "LEGO Jurassic World Mały dinozaur Dolores: aquilops (76970)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-76970-jurassic-world"
+    },
+    {
+      "id": "morele-15343537",
+      "group": "lego-76972",
+      "name": "LEGO Jurassic World Ucieczka terenówką przed raptorem (76972)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-jurassic-world-ucieczka-terenowka-przed-raptorem-76972-15343537/"
+    },
+    {
+      "id": "planetaklockow-lego-76972-jurassic-world",
+      "group": "lego-76972",
+      "name": "LEGO Jurassic World Ucieczka terenówką przed raptorem (76972)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-76972-jurassic-world"
+    },
+    {
+      "id": "morele-15373380",
+      "group": "lego-76973",
+      "name": "LEGO Jurassic World Na tropie tytanozaura i raptora (76973)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-jurassic-world-na-tropie-tytanozaura-i-raptora-76973-15373380/"
+    },
+    {
+      "id": "planetaklockow-lego-76973-jurassic-world",
+      "group": "lego-76973",
+      "name": "LEGO Jurassic World Na tropie tytanozaura i raptora (76973)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-76973-jurassic-world"
+    },
+    {
+      "id": "morele-15389173",
+      "group": "lego-76976",
+      "name": "LEGO Jurassic World Powietrzna misja z kecalkoatlem i spinozaurem (76976)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-jurassic-world-powietrzna-misja-z-kecalkoatlem-i-spinozaurem-76976-15389173/"
+    },
+    {
+      "id": "planetaklockow-lego-76976-jurassic-world",
+      "group": "lego-76976",
+      "name": "LEGO Jurassic World Powietrzna misja z kecalkoatlem i spinozaurem (76976)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-76976-jurassic-world"
+    },
+    {
+      "id": "sferis-609721",
+      "group": "lego-76976",
+      "name": "LEGO Jurassic World Powietrzna misja z kecalkoatlem i spinozaurem (76976)",
+      "category": "LEGO",
+      "shop": "Sferis",
+      "url": "https://www.sferis.pl/lego-jurassic-world-76976-powietrzna-misja-z-kecalkoatlem-i-spinozaurem-i609721"
+    },
+    {
+      "id": "morele-12992562",
+      "group": "lego-76992",
+      "name": "LEGO Sonic the Hedgehog Sonic Wyspa dla zwierząt Amy (76992)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-sonic-the-hedgehog-sonic-wyspa-dla-zwierzat-amy-76992-12992562/"
+    },
+    {
+      "id": "planetaklockow-lego-76992-sonic",
+      "group": "lego-76992",
+      "name": "LEGO Sonic the Hedgehog Sonic Wyspa dla zwierząt Amy (76992)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-76992-sonic"
+    },
+    {
+      "id": "morele-13273383",
+      "group": "lego-76999",
+      "name": "LEGO Sonic the Hedgehog Super Sonic kontra Egg Drillster (76999)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-sonic-the-hedgehog-super-sonic-kontra-egg-drillster-76999-13273383/"
+    },
+    {
+      "id": "planetaklockow-lego-76999-sonic-super-sonic-kontra-egg-drillster",
+      "group": "lego-76999",
+      "name": "LEGO Sonic the Hedgehog Super Sonic kontra Egg Drillster (76999)",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-76999-sonic-super-sonic-kontra-egg-drillster"
+    },
+    {
+      "id": "morele-12598281",
+      "name": "LEGO Icons Bukiet z polnych kwiatów (10313)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-icons-bukiet-z-polnych-kwiatow-10313-12598281/"
+    },
+    {
+      "id": "morele-9907547",
+      "name": "LEGO Duplo Motocykl policyjny (10967)",
+      "category": "LEGO",
+      "shop": "Morele",
+      "url": "https://www.morele.net/lego-duplo-motocykl-policyjny-10967-9907547/"
+    },
+    {
+      "id": "planetaklockow-lego-10457-duplo-przyjecie-urodzinowe-kubusia-puch",
+      "name": "LEGO 10457",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10457-duplo-przyjecie-urodzinowe-kubusia-puchatka"
+    },
+    {
+      "id": "planetaklockow-lego-10471-duplo-niebieski-motocykl-policyjny",
+      "name": "LEGO 10471",
+      "category": "LEGO",
+      "shop": "Planeta Klocków",
+      "url": "https://planetaklockow.pl/lego-10471-duplo-niebieski-motocykl-policyjny"
     }
   ]
 }
