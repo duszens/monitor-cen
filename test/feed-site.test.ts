@@ -292,3 +292,14 @@ test('oferta zewnętrznego sprzedawcy nie jest odniesieniem dla „taniej niż g
   assert.equal(dealOf(it, Date.now(), 4), null); // 50% „taniej” niż zawyżona oferta zewnętrzna — to nie okazja
   assert.match(buildSite(db, f, { title: 'x' }).get('p/g.html')!, /sprzedawca: DROGO/);
 });
+
+test('Omnibus od zewnętrznego sprzedawcy nie tworzy okazji', async () => {
+  const db = openDb(':memory:');
+  const f: ProductsFile = { rules: file().rules, products: [{ id: 'm', name: 'TV', shop: 'MediaMarkt', url: 'https://mediamarkt.pl/pl/product/_tv-777.html' }] };
+  const mm = (market: boolean) => `<script type="application/ld+json">{"@type":"Product","offers":{"price":1799}}</script>"__typename":"CofrPriceFeature","id":"Media:pl:777","isProductOfTypeMarketplace":${market},"marketplaceSeller":{"sellerName":"Action"},"strikePrice":{"__typename":"S","amount":6496,"shouldBeStruck":true,"type":"LOP"},"vatRate":1`;
+  await checkAll(db, f, { feed: async () => '', page: async () => mm(true) });
+  assert.equal(dealOf(collectItems(db, f)[0], Date.now(), 4), null);
+  const db2 = openDb(':memory:');
+  await checkAll(db2, f, { feed: async () => '', page: async () => mm(false) });
+  assert.equal(dealOf(collectItems(db2, f)[0], Date.now(), 4)!.kind, 'omnibus'); // od samego sklepu — tak
+});

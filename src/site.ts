@@ -153,7 +153,9 @@ export function dealOf(it: Item, nowMs: number, minHistory = 4): Deal | null {
       if (pct >= 3) reasons.push({ kind: 'history', pct, ref, label: 'zwykle' });
     }
   }
-  if (now.lowest30 && now.lowest30 > cur) {
+  // Omnibus tylko od samego sklepu — zewnętrzni sprzedawcy (marketplace) podają niewiarygodne wartości
+  // (np. telewizor 43" z „najniższą ceną z 30 dni” 6 496 zł)
+  if (now.lowest30 && now.lowest30 > cur && !now.seller) {
     const pct = (now.lowest30 - cur) / now.lowest30 * 100;
     if (pct >= 3) reasons.push({ kind: 'omnibus', pct, ref: now.lowest30, label: `najniższa z 30 dni wg ${best.shop}` });
   }
