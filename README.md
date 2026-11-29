@@ -30,11 +30,22 @@ npm run site     # out/ — strona gotowa do wysłania na hosting
 - **Dobór produktów** (29.11.2026): automatycznie z map stron sklepów (sitemap), czyli typów i popularnych marek, bez akcesoriów, outletu, ekspozycji, sprzętu poleasingowego i retro. Warianty kolorystyczne są skracane do jednego, a pierwszeństwo mają nowsze modele. LEGO: zestawy w ≥ 2 sklepach od 60 zł, łączone po numerze zestawu. Pozostałe kategorie są łączone między sklepami tylko przy mocnym dopasowaniu: rzadki kod modelu, ta sama marka i pamięć. Laptopów nie łączymy, bo ten sam procesor nie oznacza tego samego modelu. Oferta droższa > 1,4× od najtańszej w grupie wypada. Oferta z ceną > 1,8× najtańszej w grupie jest odrzucana jako prawdopodobny zewnętrzny sprzedawca.
 - Dodając nowy produkt, sprawdź go przez `npm run check`. Przed rozwojem warto przejrzeć regulaminy sklepów (sekcja „Prawo”).
 
-## Indeks okazji
-- „Zwykle” to mediana **najlepszej ceny** produktu z 30 dni przed obecną serią. Różnice między sklepami nie są traktowane jako obniżka.
-- Wynik: 3 pkt za każdy 1% obniżki, +20 za najniższą cenę od 90 dni, do +10 za przewagę nad innymi sklepami (maks. 100). Opisy: ≥ 75 „Świetna okazja”, ≥ 50 „Dobra okazja”, poniżej „Okazja”.
-- Okazja wymaga co najmniej `minHistory` pomiarów i obniżki ≥ 3%. Przez pierwsze dni strona pokazuje więc tylko produkty i ceny, bez okazji.
-- Wygląd celowo nie naśladuje Peppera: nie ma „temperatury”, głosowania ani ich nazewnictwa. Sortowanie: „Największa obniżka” i „Najświeższe”.
+## Okazje i perełki
+Okazja wymaga co najmniej jednego z trzech **uczciwych powodów** (szczegóły na stronie `/jak-liczymy`):
+
+| Powód | Odniesienie | Próg | Na stronie |
+|---|---|---|---|
+| Spadek ceny | mediana najlepszej ceny z 30 dni przed obecną serią (nasza historia) | ≥ 3% | „zwykle: ~~X zł~~” |
+| Promocja w sklepie | **najniższa cena z 30 dni przed obniżką podana przez sklep (Omnibus)**: MediaMarkt (`LOP`), Morele, Sferis; cena sugerowana producenta (RRP) jest pomijana | ≥ 3% | „najniższa z 30 dni wg sklepu: ~~X zł~~” |
+| Taniej niż gdzie indziej | następna najtańsza oferta tego samego produktu u **samego sklepu** (oferty zewnętrznych sprzedawców nie są odniesieniem) | ≥ 8% | „w Sklepie Y: X zł” (bez przekreślenia) |
+
+- **Indeks 0–100**: 3 pkt za 1% największej obniżki, +20 za najniższą cenę od 90 dni, +8 za każdy dodatkowy powód.
+- **Perełka**: oszczędność ≥ 25%. Najmocniejsza jest „Perełką dnia” na górze strony.
+- Ceny odniesienia są brane tylko z bloku **produktu z danej strony**, a nie z produktów polecanych (testy w `test/core.test.ts`).
+- Oferty zewnętrznych sprzedawców MediaMarkt (marketplace) są pokazywane z podpisem „sprzedawca: …”.
+
+## Funkcje strony
+Pasek notowań z najnowszymi okazjami, Perełka dnia, siatka perełek, lista okazji z filtrami (powód, minimalna obniżka) i sortowaniem (indeks, %, zł, cena, świeżość), oznaczenie „Nowa” od ostatniej wizyty, karty kategorii, największe różnice między sklepami, ostatnio oglądane, wyszukiwarka po wszystkich produktach (skrót `/`), strony kategorii i sklepów (`/k/…`, `/s/…`) z sortowaniem. Na podstronie produktu: wykres z linią Omnibusa, powody okazji, tabela sklepów z ceną Omnibus, podobne okazje i udostępnianie. Dodatkowo: obserwowanie z powiadomieniem na stronie, RSS, `data/okazje.json`, PWA (instalacja na telefonie i podstawowe działanie bez sieci) i własna strona 404.
 
 ## Konfiguracja (`config/products.json`)
 - **`feeds`**: `id`, `shop` (nazwa sklepu na stronie), `url` (http(s) albo ścieżka do pliku), `format` (`google` / `ceneo` / `csv` z mapowaniem kolumn w `csv.columns`).

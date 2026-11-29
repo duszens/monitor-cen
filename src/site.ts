@@ -362,7 +362,7 @@ function gemCard(it: Item, d: Deal, root: string, lead = false): string {
   <h3><a href="${productHref(root, it.slug)}">${esc(it.title)}</a></h3>
   <p class="gem-price"><b>${zl(it.best.now.price)}</b>${refHtml(d)}</p>
   <p class="chips">${reasonChips(d)}</p>
-  <div class="gem-cta"><a class="btn" href="${esc(affiliateLink(it.best.product))}" rel="sponsored noopener" target="_blank">Do sklepu ${esc(it.best.shop)}</a>${starBtn(it)}</div>
+  <div class="gem-cta"><a class="btn" href="${esc(affiliateLink(it.best.product))}" rel="sponsored noopener" target="_blank">Zobacz w ${esc(it.best.shop)}</a>${starBtn(it)}</div>
 </article>`;
 }
 
@@ -413,6 +413,12 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
   };
   const own = alerts.filter((a) => it.offers.some((o) => o.product.id === a.product_id)).slice(0, 10);
   const deal = dealOf(it, nowMs);
+  // krótka historia, ale okazję potwierdza sklep (Omnibus) albo inne sklepy → mówimy to wprost
+  if (deal && /Za mało pomiarów/.test(v.text)) {
+    v.text = deal.kind === 'omnibus' ? `Dobry moment: cena o ${Math.round(deal.pct)}% niższa niż najniższa z 30 dni podana przez sklep.`
+      : deal.kind === 'shops' ? `Dobry moment: o ${Math.round(deal.pct)}% taniej niż w innych sklepach.` : v.text;
+    v.cls = 'good';
+  }
   const body = `
 <p class="crumbs"><a href="${homeHref(root)}">Wszystko</a>${it.category ? ` / <a href="${catHrefFor(root, it.category)}">${esc(it.category)}</a>` : ''}</p>
 <div class="phead">
@@ -560,12 +566,22 @@ export function buildSite(db: Db, file: ProductsFile, opts: SiteOpts): Map<strin
   <div class="fgroup"><label class="fsel">Obniżka<select id="fmin"><option value="0">dowolna</option><option value="10">od 10%</option><option value="20">od 20%</option><option value="30">od 30%</option><option value="50">od 50%</option></select></label>
   <label class="fsel">Sortuj<select id="fsort"><option value="score">indeks okazji</option><option value="pct">największa obniżka</option><option value="save">największa oszczędność</option><option value="price">najtańsze</option><option value="new">najświeższe</option></select></label></div>
 </div>
-<ul class="deals" id="deals">${ds.slice(0, cat ? ds.length : 60).map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul>
-${!cat && ds.length > 60 ? `<p class="note" style="margin-top:10px">Pokazano 60 z ${ds.length} okazji. Pozostałe znajdziesz w kategoriach.</p>` : ''}
+<ul class="deals${ds.length > 20 ? ' collapsed' : ''}" id="deals">${ds.map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul>
+${ds.length > 20 ? `<button type="button" class="btn ghost more" id="dmore">Pokaż wszystkie okazje (${ds.length})</button>` : ''}
 <p class="nores" id="dnores">Żadna okazja nie spełnia wybranych filtrów.</p></section>`
       : `<section><div class="sec"><h2>Okazje</h2></div><div class="empty">${LOGO_SVG(26)}<div><b>Jeszcze nic nie potaniało</b>${firstAt ? `Ceny śledzimy od ${fmtTime(firstAt).split(',')[0]}. ` : ''}Okazja pojawi się, gdy cena spadnie poniżej typowej, poniżej najniższej z 30 dni podanej przez sklep albo wyraźnie poniżej cen w innych sklepach. Oznacz produkty gwiazdką, a powiadomimy Cię na tej stronie.</div></div></section>`;
 
     const list = (arr: Item[]) => `<ul class="rows">\n${arr.map((it) => productRow(it, root)).join('\n')}\n</ul>`;
+    const catCards = cat ? '' : `<section><div class="sec"><h2>Kategorie</h2></div><div class="catcards">${cats.map((c) => {
+      const inCat = its.filter((it) => it.category === c);
+      const cd = inCat.filter((it) => deals.get(it));
+      const bestPct = cd.length ? Math.max(...cd.map((it) => deals.get(it)!.pct)) : 0;
+      const share = inCat.length ? cd.length / inCat.length : 0;
+      return `<a class="catcard ${catClass(c)}" href="${catHref(root, c)}">${catIcon(c, 'md')}<span class="cn">${esc(c)}</span>
+  <span class="cs"><b>${cd.length}</b> ${plural(cd.length, 'okazja', 'okazje', 'okazji')} z ${inCat.length}</span>
+  <span class="cbar" style="--w:${Math.round(share * 100)}%"><i></i></span>
+  <span class="cb">${bestPct ? `najlepsza: <b>−${Math.round(bestPct)}%</b>` : 'na razie bez okazji'}</span></a>`;
+    }).join('')}</div></section>`;
     const products = cat
       ? `<section><div class="sec"><h2>Wszystkie produkty</h2>${sortSelect()}</div>${list(its).replace('<ul class="rows">', '<ul class="rows" id="sortable">')}</section>`
       : cats.map((c) => {
@@ -577,6 +593,7 @@ ${!cat && ds.length > 60 ? `<p class="note" style="margin-top:10px">Pokazano 60 
 ${hero}
 ${gemsHtml}
 ${dealsHtml}
+${catCards}
 ${gapsHtml(root, its)}
 <section id="recent" hidden><div class="sec"><h2>Ostatnio oglądane</h2><button type="button" class="linkbtn" id="recent-clear">Wyczyść</button></div><ul class="rows" id="recent-list"></ul></section>
 ${products}

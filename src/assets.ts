@@ -13,6 +13,7 @@ export const STYLE_CSS = FONT_CSS + `
   --body:'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --r:14px; --r-sm:9px; }
 * { box-sizing:border-box }
+[hidden] { display:none !important }
 html { -webkit-text-size-adjust:100% }
 body { margin:0; font-family:var(--body); font-size:16px; line-height:1.5; background:var(--ink); color:var(--text);
   font-feature-settings:'tnum' 1; -webkit-font-smoothing:antialiased }
@@ -154,7 +155,9 @@ h1 { font-size:clamp(1.9rem, 4.6vw, 2.6rem) }
 .gem-price { margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px }
 .gem-price b { font-family:var(--display); font-size:1.45rem; color:var(--text) }
 .ref { color:var(--muted); font-size:.86rem } .ref s { text-decoration-thickness:1.5px }
-.gem-cta { margin-top:auto; display:flex; gap:8px } .gem-cta .btn { flex:1; padding:10px 12px }
+.gem-cta { margin-top:auto; display:flex; gap:8px } .gem-cta .btn { flex:1; min-width:0; padding:10px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; text-align:center }
+.deals.collapsed > li:nth-child(n+21) { display:none }
+.btn.more { width:100%; margin-top:10px }
 .gem.lead { padding:22px; background:color-mix(in srgb, var(--cat) 7%, var(--panel)); border-color:color-mix(in srgb, var(--cat) 35%, var(--line)) }
 .gem.lead .gem-pct b { font-size:3.4rem }
 .gem.lead h3 { font-size:1.25rem }
@@ -195,6 +198,14 @@ h1 { font-size:clamp(1.9rem, 4.6vw, 2.6rem) }
 }
 .empty { display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px dashed var(--line-2); border-radius:var(--r); padding:18px 20px; color:var(--muted); margin:0 }
 .empty b { color:var(--text); display:block; margin-bottom:2px }
+
+/* karty kategorii */
+.catcards { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px }
+.catcard { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; align-items:center; text-decoration:none; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px }
+.catcard:hover { border-color:color-mix(in srgb, var(--cat) 50%, var(--line)) }
+.catcard .ico { grid-row:1 / span 2 } .cn { font-family:var(--display); font-weight:700; font-size:1.1rem } .cs { color:var(--muted); font-size:.86rem } .cs b { color:var(--text) }
+.cbar { grid-column:1 / -1; height:6px; border-radius:3px; background:var(--line-2); position:relative; overflow:hidden; margin-top:6px } .cbar i { position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--cat); border-radius:3px }
+.cb { grid-column:1 / -1; color:var(--muted); font-size:.84rem } .cb b { color:var(--drop) }
 
 /* różnice między sklepami */
 .gaps { list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); overflow:hidden }
@@ -402,7 +413,11 @@ export const APP_JS = `
   if (deals) {
     let kind = '';
     const fmin = document.getElementById('fmin'), fsort = document.getElementById('fsort');
+    const more = document.getElementById('dmore');
+    const expand = () => { deals.classList.remove('collapsed'); if (more) more.hidden = true; };
+    if (more) more.addEventListener('click', expand);
     const apply = () => {
+      expand();
       const min = Number(fmin.value) || 0, key = fsort.value;
       const items = [...deals.children];
       items.sort((a, b) => key === 'new' ? b.dataset.since.localeCompare(a.dataset.since)
