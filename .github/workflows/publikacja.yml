@@ -1,0 +1,151 @@
+# Co 4 godziny: feedy + strony produktów → historia cen → strona z okazjami → publikacja.
+# Zużycie: ok. 1–2 min na uruchomienie (≈ 300 min/mies. z 2000 darmowych dla repozytorium prywatnego).
+#
+# Wymagane: config/products.json w repozytorium (bez niego automat kończy się bez błędu i nic nie publikuje).
+#
+# Publikacja — wybierz jedną (sekrety: Settings → Secrets and variables → Actions):
+#   A) Cloudflare Pages (darmowo, jak stokradar) — CLOUDFLARE_API_TOKEN (Account → Cloudflare Pages → Edit)
+#      i CLOUDFLARE_ACCOUNT_ID. Projekt Pages: monitor-cen (https://monitor-cen.pages.dev).
+#   B) FTP (np. seohost) — FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_DIR (katalog względem startowego FTP,
+#      np. domains/twojadomena.pl/public_html).
+#   Bez sekretów strona jest tylko budowana i zapisywana jako artefakt „strona”.
+# Zmienne (Settings → Variables): SITE_URL (np. https://monitor-cen.pages.dev albo własna domena), SITE_TITLE.
+name: Ceny i publikacja
+
+on:
+  schedule:
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+
+concurrency:
+  group: publikacja
+  cancel-in-progress: false
+
+jobs:
+  publikacja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      SITE_TITLE: ${{ vars.SITE_TITLE || 'Monitor cen' }}
+      DB_PATH: data/ceny.db
+      OUT_DIR: out/site
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Czy jest konfiguracja?
+        id: cfg
+        run: |
+          if [ -f config/products.json ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Brak config/products.json — nic do sprawdzania. Skopiuj config/products.example.json, wpisz feedy i wypchnij."; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - if: steps.cfg.outputs.ok == 'true'
+        run: npm ci
+
+      - if: steps.cfg.outputs.ok == 'true'
+        run: npm test
+
+      # historia cen przechodzi między uruchomieniami przez cache (każde uruchomienie zapisuje nową kopię)
+      - name: Przywróć bazę cen
+        if: steps.cfg.outputs.ok == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: monitor-cen-db-${{ github.run_id }}
+          restore-keys: monitor-cen-db-
+
+      - name: Sprawdź ceny
+        if: steps.cfg.outputs.ok == 'true'
+        run: npm run check
+
+      - name: Zapisz bazę cen
+        if: always() && steps.cfg.outputs.ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: monitor-cen-db-${{ github.run_id }}
+
+      # zapasowa kopia bazy (cache GitHuba znika po 7 dniach bez użycia)
+      - uses: actions/upload-artifact@v4
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          name: baza-cen
+          path: data/ceny.db
+          retention-days: 30
+
+      # Cloudflare Pages obsługuje adresy bez .html — linki i sitemap od razu bez przekierowań
+      - name: Zbuduj stronę
+        if: steps.cfg.outputs.ok == 'true'
+        run: CLEAN_URLS=${{ env.HAS_CF == 'true' && '1' || '0' }} npm run site
+
+      - uses: actions/upload-artifact@v4
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          name: strona
+          path: out/site
+          retention-days: 7
+
+      - name: Publikacja na Cloudflare Pages
+        if: steps.cfg.outputs.ok == 'true' && env.HAS_CF == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out/site --project-name monitor-cen --branch main --commit-dirty=true
+
+      - name: Wyślij na FTP
+        if: steps.cfg.outputs.ok == 'true' && env.HAS_CF != 'true' && env.HAS_FTP == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          if [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ] || [ -z "$FTP_DIR" ]; then
+            echo "::error::Niepełne sekrety FTP (potrzebne FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_DIR)"; exit 1
+          fi
+          trim() { printf '%s' "$1" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'; }
+          FTP_SERVER=$(trim "$FTP_SERVER"); FTP_USERNAME=$(trim "$FTP_USERNAME"); FTP_DIR=$(trim "$FTP_DIR")
+          FTP_PASSWORD=$(printf '%s' "$FTP_PASSWORD" | tr -d '\r\n')
+          sudo apt-get install -y -qq lftp >/dev/null
+          # najpierw podstrony, dane i zasoby, na końcu index.html; --delete tylko w p/ (nasze podstrony produktów).
+          # Bez mkdir: zła ścieżka FTP_DIR przerywa wysyłkę zamiast zakładać nowy katalog.
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<EOF
+          set ftp:ssl-allow yes
+          set ssl:verify-certificate no
+          set net:max-retries 3
+          set net:timeout 30
+          set cmd:fail-exit yes
+          cd "$FTP_DIR"
+          mirror -R --verbose=1 --parallel=4 --exclude-glob index.html --exclude ^p/ out/site .
+          mirror -R --delete --parallel=4 out/site/p p
+          put out/site/index.html -o index.html
+          bye
+          EOF
+
+      - name: Bez publikacji
+        if: steps.cfg.outputs.ok == 'true' && env.HAS_CF != 'true' && env.HAS_FTP != 'true'
+        run: echo "::warning::Brak sekretów Cloudflare i FTP — strona zbudowana, ale nie opublikowana (artefakt „strona”)."
+
+      - name: Sprawdź stronę na żywo
+        if: steps.cfg.outputs.ok == 'true' && env.SITE_URL != '' && (env.HAS_CF == 'true' || env.HAS_FTP == 'true')
+        run: |
+          want=$(node -p "require('./out/site/data/ceny.json').generatedAt")
+          for i in 1 2 3 4 5; do
+            got=$(curl -fsS "$SITE_URL/data/ceny.json?v=$GITHUB_RUN_ID" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).generatedAt)}catch{console.log('-')}})" || echo "-")
+            [ "$got" = "$want" ] && { echo "✔ $SITE_URL ma dane z $want"; exit 0; }
+            echo "próba $i: na stronie '$got', oczekiwane '$want'"; sleep 10
+          done
+          echo "::error::Opublikowano, ale $SITE_URL nie pokazuje nowych danych (FTP: sprawdź FTP_DIR; Cloudflare: zmienną SITE_URL)."
+          exit 1

@@ -1,0 +1,58 @@
+{
+  "rules": {
+    "dropPercent": 10,
+    "lowestDays": 90,
+    "minHistory": 3
+  },
+  "targets": {
+    "lego-10305": 1199
+  },
+  "feeds": [
+    {
+      "id": "sklep1",
+      "shop": "Sklep 1",
+      "url": "https://SIEC-AFILIACYJNA.pl/feed/TWOJ_TOKEN/sklep1.xml",
+      "format": "google",
+      "filter": { "brand": "LEGO", "titleExcludes": ["kompatybilne", "zamiennik"] },
+      "groupPattern": "\\b(\\d{5})\\b",
+      "groupPrefix": "lego-",
+      "category": "LEGO"
+    },
+    {
+      "id": "sklep2",
+      "shop": "Sklep 2",
+      "url": "https://sklep2.pl/feeds/ceneo.xml",
+      "format": "ceneo",
+      "filter": { "titleIncludes": ["lego"] },
+      "groupPattern": "\\b(\\d{5})\\b",
+      "groupPrefix": "lego-",
+      "category": "LEGO",
+      "affiliateUrl": "https://PROGRAM-PARTNERSKI.pl/klik?url={url}&id=TWOJE_ID"
+    },
+    {
+      "id": "sklep3",
+      "shop": "Sklep 3",
+      "url": "https://SIEC-AFILIACYJNA.pl/feed/sklep3.csv",
+      "format": "csv",
+      "csv": {
+        "delimiter": ";",
+        "columns": { "id": "product_id", "title": "name", "link": "deeplink", "price": "price", "salePrice": "sale_price", "availability": "availability", "image": "image_url", "gtin": "ean" }
+      },
+      "filter": { "brand": "LEGO", "maxItems": 300 },
+      "groupPattern": "\\b(\\d{5})\\b",
+      "groupPrefix": "lego-",
+      "category": "LEGO"
+    }
+  ],
+  "products": [
+    {
+      "id": "lego-10305-sklep4",
+      "group": "lego-10305",
+      "name": "LEGO Icons 10305 Zamek Lwiego Rycerza",
+      "category": "LEGO",
+      "shop": "Sklep 4",
+      "url": "https://SKLEP-4.pl/produkt/lego-10305",
+      "affiliateUrl": "https://PROGRAM-PARTNERSKI.pl/klik?url={url}&id=TWOJE_ID"
+    }
+  ]
+}

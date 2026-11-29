@@ -1,0 +1,23 @@
+{
+  "name": "monitor-cen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monitor cen i dostępności produktów w wybranej niszy: historia cen, alerty (Telegram) i strona z okazjami (linki partnerskie)",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "check": "node --disable-warning=ExperimentalWarning src/cli-check.ts",
+    "site": "node --disable-warning=ExperimentalWarning src/cli-site.ts",
+    "demo": "node --disable-warning=ExperimentalWarning src/cli-demo.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p .",
+    "deploy": "CLEAN_URLS=1 npm run site && npx wrangler@3 pages deploy out/site --project-name monitor-cen --branch main --commit-dirty=true",
+    "deploy:demo": "CLEAN_URLS=1 npm run demo && npx wrangler@3 pages deploy out/demo --project-name monitor-cen --branch main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<offers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1"><group name="other">
+<o id="777" url="https://zabawki.example/lego-10305?utm=ceneo" price="1449.00" avail="1" stock="3">
+  <cat><![CDATA[Klocki/LEGO]]></cat><name><![CDATA[Klocki LEGO Icons 10305]]></name>
+  <imgs><main url="https://zabawki.example/img/10305.jpg"/></imgs>
+  <attrs><a name="Producent"><![CDATA[LEGO]]></a><a name="EAN"><![CDATA[5702017154558]]></a></attrs>
+</o>
+<o id="778" url="https://zabawki.example/lego-10316" price="2199.00" avail="99"><name>LEGO Icons 10316 Rivendell</name></o>
+<o id="779" url="https://zabawki.example/lego-75313" price="3499.00" avail="1" stock="0"><name>LEGO 75313 AT-AT</name></o>
+</group></offers>

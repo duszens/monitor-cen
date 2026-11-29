@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Sklep</title>
+<item>
+  <g:id>SKU-10305</g:id>
+  <g:title><![CDATA[LEGO® Icons 10305 Zamek Lwiego Rycerza & smok]]></g:title>
+  <g:link>https://aff.example/c?u=https%3A%2F%2Fsklep.pl%2F10305&amp;id=7</g:link>
+  <g:price>1 499,00 PLN</g:price>
+  <g:sale_price>1349.99 PLN</g:sale_price>
+  <g:availability>in_stock</g:availability>
+  <g:image_link>https://img.example/10305.jpg</g:image_link>
+  <g:gtin>5702017154558</g:gtin>
+  <g:brand>LEGO</g:brand>
+</item>
+<item>
+  <g:id>SKU-42143</g:id><g:title>LEGO Technic 42143 Ferrari</g:title><g:link>https://aff.example/42143</g:link>
+  <g:price>1799.00 PLN</g:price><g:availability>out of stock</g:availability><g:brand>LEGO</g:brand>
+</item>
+<item><g:id>X1</g:id><g:title>Klocki zamienniki 10305</g:title><g:link>https://aff.example/x1</g:link><g:price>199.00 PLN</g:price><g:brand>NoName</g:brand></item>
+<item><g:id>BAD</g:id><g:title>Bez ceny</g:title><g:link>https://aff.example/bad</g:link></item>
+</channel></rss>

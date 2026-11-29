@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { checkAll } from '../src/check.ts';
+import { openDb, recentAlerts, storedProducts } from '../src/db.ts';
+import { feedAvailability, filterItems, groupKey, itemToProduct, parseCeneoFeed, parseCsv, parseCsvFeed, parseGoogleFeed, slugify } from '../src/feed.ts';
+import { buildSite, collectItems, verdict } from '../src/site.ts';
+import type { FeedSource, ProductsFile } from '../src/types.ts';
+
+const fx = (f: string) => readFileSync(new URL(`fixtures/${f}`, import.meta.url), 'utf8');
+const lego: Partial<FeedSource> = { groupPattern: '\\b(\\d{5})\\b', groupPrefix: 'lego-' };
+
+test('feed Google Merchant: cena promocyjna, encje, CDATA, pomija pozycje bez ceny', () => {
+  const items = parseGoogleFeed(fx('google-feed.xml'));
+  assert.equal(items.length, 3);
+  const [a, b] = items;
+  assert.equal(a.title, 'LEGO® Icons 10305 Zamek Lwiego Rycerza & smok');
+  assert.equal(a.price, 1349.99);
+  assert.equal(a.currency, 'PLN');
+  assert.equal(a.available, true);
+  assert.equal(a.link, 'https://aff.example/c?u=https%3A%2F%2Fsklep.pl%2F10305&id=7');
+  assert.equal(a.gtin, '5702017154558');
+  assert.equal(b.available, false);
+});
+
+test('feed Ceneo: avail, stock=0, EAN i zdjęcie', () => {
+  const [a, b, c] = parseCeneoFeed(fx('ceneo-feed.xml'));
+  assert.deepEqual([a.id, a.price, a.available, a.gtin, a.brand, a.image], ['777', 1449, true, '5702017154558', 'LEGO', 'https://zabawki.example/img/10305.jpg']);
+  assert.equal(b.available, false); // avail=99
+  assert.equal(c.available, false); // stock=0
+});
+
+test('CSV: cudzysłowy, średnik, mapowanie kolumn', () => {
+  assert.deepEqual(parseCsv('a;b\n"x; y";"z ""q"""\n'), [['a', 'b'], ['x; y', 'z "q"']]);
+  const src: FeedSource = { id: 's', shop: 'S', url: 'f.csv', format: 'csv',
+    csv: { columns: { id: 'ID', title: 'Nazwa', link: 'URL', price: 'Cena', salePrice: 'Promocja', availability: 'Dostępność' } } };
+  const items = parseCsvFeed('ID;Nazwa;URL;Cena;Promocja;Dostępność\n1;"LEGO 10305; zamek";https://a.pl/1;1 499,00 zł;1399,00;tak\n2;LEGO 10316;https://a.pl/2;2199;;nie\n', src);
+  assert.deepEqual(items.map((i) => [i.id, i.title, i.price, i.available]), [['1', 'LEGO 10305; zamek', 1399, true], ['2', 'LEGO 10316', 2199, false]]);
+  assert.throws(() => parseCsvFeed('A;B\n1;2', src), /brak kolumny/);
+});
+
+test('dostępność z feedów', () => {
+  assert.equal(feedAvailability('in_stock'), true);
+  assert.equal(feedAvailability('preorder'), true);
+  assert.equal(feedAvailability('out of stock'), false);
+  assert.equal(feedAvailability('3'), true);
+  assert.equal(feedAvailability('99'), false);
+  assert.equal(feedAvailability(''), null);
+});
+
+test('filtr, grupa po numerze zestawu, a bez dopasowania po EAN', () => {
+  const src = { id: 'k', shop: 'K', url: '', format: 'google', ...lego, filter: { brand: 'lego' } } as FeedSource;
+  const items = filterItems(parseGoogleFeed(fx('google-feed.xml')), src);
+  assert.deepEqual(items.map((i) => i.id), ['SKU-10305', 'SKU-42143']);
+  assert.equal(groupKey(items[0], src), 'lego-10305');
+  assert.equal(groupKey({ ...items[0], title: 'Zamek' }, src), 'ean-5702017154558');
+  const p = itemToProduct(items[0], src, { 'lego-10305': 1300 });
+  assert.deepEqual([p.id, p.group, p.targetPrice, p.shop, p.source], ['k-sku-10305', 'lego-10305', 1300, 'K', 'feed']);
+  assert.equal(slugify('Zażółć gęślą jaźń — Łódź'), 'zazolc-gesla-jazn-lodz');
+});
+
+const file = (): ProductsFile => ({
+  rules: { dropPercent: 10, lowestDays: 90, minHistory: 3 },
+  feeds: [
+    { id: 'a', shop: 'Sklep A', url: 'A', format: 'google', ...lego },
+    { id: 'b', shop: 'Sklep B', url: 'B', format: 'google', ...lego },
+  ],
+  products: [],
+});
+const feedXml = (price: number, avail = 'in_stock') =>
+  `<rss><channel><item><g:id>1</g:id><g:title>LEGO 10305 Zamek</g:title><g:link>https://x.pl/1</g:link><g:price>${price} PLN</g:price><g:availability>${avail}</g:availability></item></channel></rss>`;
+
+async function run(prices: [number, number][]) {
+  const db = openDb(':memory:');
+  const sent = [];
+  for (let d = 0; d < prices.length; d++) {
+    const at = new Date(Date.UTC(2026, 10, 1 + d)).toISOString();
+    const [pa, pb] = prices[d];
+    sent.push(await checkAll(db, file(), { page: async () => '', feed: async (u) => feedXml(u === 'A' ? pa : pb) }, () => at));
+  }
+  return { db, sent };
+}
+
+test('w grupie alert dostaje tylko najtańsza oferta, i tylko jeden', async () => {
+  // oba sklepy tanieją o >10% tego samego dnia → jeden alert, ze sklepu B (taniej)
+  const r1 = await run([[1500, 1500], [1300, 1250]]);
+  assert.equal(r1.sent[1].length, 1);
+  assert.equal(r1.sent[1][0].product.id, 'b-1');
+  // A tanieje o 10%, ale B i tak jest tańszy → brak alertu
+  const r2 = await run([[1500, 1000], [1350, 1000]]);
+  assert.deepEqual(r2.sent[1], []);
+  assert.equal(recentAlerts(r1.db).length, 1);
+  assert.equal(storedProducts(r1.db, 'feed').length, 2);
+});
+
+test('błąd jednego feedu nie zatrzymuje reszty', async () => {
+  const db = openDb(':memory:');
+  await checkAll(db, file(), { page: async () => '', feed: async (u) => { if (u === 'A') throw new Error('HTTP 500'); return feedXml(1000); } });
+  assert.deepEqual(storedProducts(db).map((p) => p.id), ['b-1']);
+});
+
+test('strona: podstrona grupy, ceny.json, RSS, sitemap, escapowanie', async () => {
+  const { db } = await run([[1500, 1600], [1450, 1600], [1400, 1600], [1200, 1590]]);
+  const items = collectItems(db, file());
+  assert.equal(items.length, 1);
+  assert.equal(items[0].slug, 'lego-10305');
+  assert.equal(items[0].best.shop, 'Sklep A');
+  assert.equal(verdict(items[0]).cls, 'good');
+
+  const site = buildSite(db, file(), { title: 'Okazje <LEGO>', url: 'https://okazje.example', now: new Date(Date.UTC(2026, 10, 5)) });
+  const page = site.get('p/lego-10305.html')!;
+  assert.match(page, /<svg class="chart"/);
+  assert.match(page, /"@type":"AggregateOffer".*"offerCount":2/);
+  assert.match(page, /rel="sponsored noopener"/);
+  assert.match(site.get('index.html')!, /Okazje &lt;LEGO&gt;/);
+  assert.doesNotMatch(site.get('index.html')!, /Okazje <LEGO>/);
+  const data = JSON.parse(site.get('data/ceny.json')!);
+  assert.equal(data.products['lego-10305'].price, 1200);
+  assert.match(site.get('okazje.xml')!, /<item><title>🔥|<item><title>📉/);
+  assert.match(site.get('sitemap.xml')!, /https:\/\/okazje\.example\/p\/lego-10305\.html/);
+  assert.ok(site.has('robots.txt') && site.has('assets/app.js'));
+  assert.ok(!buildSite(db, file(), { title: 'x' }).has('sitemap.xml'));
+});
+
+test('oferta bez świeżych danych (zniknęła z feedu) nie jest „najtańsza”', async () => {
+  const db = openDb(':memory:');
+  const f = file();
+  await checkAll(db, f, { page: async () => '', feed: async (u) => feedXml(u === 'A' ? 900 : 1500) }, () => '2026-11-01T00:00:00.000Z');
+  await checkAll(db, { ...f, feeds: [f.feeds![1]] }, { page: async () => '', feed: async () => feedXml(1500) }, () => '2026-11-20T00:00:00.000Z');
+  const [it] = collectItems(db, f);
+  assert.equal(it.best.shop, 'Sklep B');
+  assert.equal(it.offers.find((o) => o.shop === 'Sklep A')!.stale, true);
+});
+
+test('cleanUrls (Cloudflare Pages): linki, canonical i sitemap bez .html; demo nie jest indeksowane', async () => {
+  const { db } = await run([[1500, 1600], [1200, 1600]]);
+  const site = buildSite(db, file(), { title: 'x', url: 'https://o.example', cleanUrls: true });
+  assert.match(site.get('index.html')!, /href="p\/lego-10305"/);
+  assert.match(site.get('p/lego-10305.html')!, /<link rel="canonical" href="https:\/\/o\.example\/p\/lego-10305">/);
+  assert.match(site.get('p/lego-10305.html')!, /data-ext=""/);
+  assert.match(site.get('sitemap.xml')!, /<loc>https:\/\/o\.example\/p\/lego-10305<\/loc>/);
+  assert.match(site.get('_headers')!, /\/data\/\*\n {2}Cache-Control: no-cache/);
+  const demo = buildSite(db, file(), { title: 'x', url: 'https://o.example', demo: true });
+  assert.match(demo.get('index.html')!, /Wersja demonstracyjna/);
+  assert.equal(demo.get('robots.txt'), 'User-agent: *\nDisallow: /\n');
+  assert.ok(!demo.has('sitemap.xml'));
+  // bez cleanUrls (FTP) zostaje .html
+  assert.match(buildSite(db, file(), { title: 'x' }).get('index.html')!, /href="p\/lego-10305\.html"/);
+});
