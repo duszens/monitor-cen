@@ -235,3 +235,18 @@ test('nazwy ze sklepów: wersaliki tylko dla skrótów i kodów', () => {
   assert.equal(niceName('Telewizor PHILIPS 4K OLED 55OLED911'), 'Telewizor Philips 4K OLED 55OLED911');
   assert.equal(niceName('Ekspres DeLonghi ECAM 22.110.B'), 'Ekspres DeLonghi ECAM 22.110.B');
 });
+
+test('sklep, który przestał odpowiadać, jest pomijany po kilku błędach z rzędu', async () => {
+  const db = openDb(':memory:');
+  const products = Array.from({ length: 20 }, (_, i) => ({ id: `z${i}`, name: `Z${i}`, url: `https://zly.pl/${i}` }))
+    .concat([{ id: 'ok', name: 'OK', url: 'https://dobry.pl/1' }]);
+  let calls = 0;
+  await checkAll(db, { rules: file().rules, products }, { feed: async () => '', page: async (u) => {
+    if (u.includes('zly.pl')) { calls++; throw new TypeError('fetch failed'); }
+    return '<script type="application/ld+json">{"@type":"Product","offers":{"price":10}}</script>';
+  } });
+  assert.equal(calls, 5); // HOST_GIVE_UP
+  assert.deepEqual(storedPrices(db), ['ok']);
+  const meta = db.prepare("SELECT last_error FROM meta WHERE product_id = 'z19'").get() as { last_error: string };
+  assert.match(meta.last_error, /pominięto/);
+});

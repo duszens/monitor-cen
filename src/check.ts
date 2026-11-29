@@ -12,6 +12,9 @@ export interface Fetchers {
 }
 
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
+/** Po tylu błędach połączenia z rzędu (fetch failed, timeout, 403/405/429/5xx) pomijamy resztę stron sklepu w przebiegu. */
+export const HOST_GIVE_UP = 5;
+const isNetworkError = (e: unknown) => /fetch failed|timeout|aborted|ECONN|ENOTFOUND|EAI_AGAIN|HTTP (403|405|429|5\d\d)/i.test(errMsg(e) + ' ' + String((e as { cause?: unknown })?.cause ?? ''));
 
 /**
  * Jeden przebieg: feedy + strony produktów → zapis cen → alerty.
@@ -47,12 +50,18 @@ export async function checkAll(db: Db, file: ProductsFile, get: Fetchers, at = (
   });
   const pages: { i: number; p: Product; offer: Offer }[] = [];
   await Promise.all([...queues.values()].map(async (queue) => {
+    let netFails = 0;
     for (const { i, p } of queue) {
+      // sklep nie odpowiada kilka razy z rzędu (blokada, awaria) → nie męczymy go dalej w tym przebiegu
+      if (netFails >= HOST_GIVE_UP) { saveError(db, p.id, 'pominięto: sklep nie odpowiada w tym przebiegu'); continue; }
       try {
         const offer = extractOffer(await get.page(p.url));
         if (!offer) throw new Error('nie znaleziono ceny (brak danych schema.org na stronie)');
         pages.push({ i, p, offer });
+        netFails = 0;
       } catch (e) {
+        if (isNetworkError(e)) netFails++;
+        if (netFails === HOST_GIVE_UP) console.error(`${host(p.url)}: ${HOST_GIVE_UP} błędów połączenia z rzędu — pomijam resztę stron tego sklepu w tym przebiegu`);
         saveError(db, p.id, errMsg(e));
         console.error(`${p.id}: BŁĄD — ${errMsg(e)}`);
       }
