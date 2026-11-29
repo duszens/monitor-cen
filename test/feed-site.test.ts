@@ -7,6 +7,7 @@ import { feedAvailability, filterItems, groupKey, itemToProduct, parseCeneoFeed,
 import { bestTimeline, buildSite, collectItems, dealOf, verdict } from '../src/site.ts';
 import type { FeedSource, ProductsFile } from '../src/types.ts';
 
+const storedPrices = (db: ReturnType<typeof openDb>) => (db.prepare('SELECT product_id FROM prices ORDER BY rowid').all() as { product_id: string }[]).map((r) => r.product_id);
 const fx = (f: string) => readFileSync(new URL(`fixtures/${f}`, import.meta.url), 'utf8');
 const lego: Partial<FeedSource> = { groupPattern: '\\b(\\d{5})\\b', groupPrefix: 'lego-' };
 
@@ -207,4 +208,23 @@ test('jeden przebieg = jeden znacznik czasu dla wszystkich ofert', async () => {
   const [it] = collectItems(db, file());
   assert.equal(it.timeline.length, 1);
   assert.doesNotMatch(buildSite(db, file(), { title: 'x' }).get('index.html')!, /class="badge">−\d+%/);
+});
+
+test('sklepy są sprawdzane równolegle, kolejność zapisu zgodna z plikiem', async () => {
+  const db = openDb(':memory:');
+  const f: ProductsFile = { rules: file().rules, products: [
+    { id: 'a1', name: 'A1', url: 'https://a.pl/1' }, { id: 'b1', name: 'B1', url: 'https://b.pl/1' },
+    { id: 'a2', name: 'A2', url: 'https://a.pl/2' }, { id: 'b2', name: 'B2', url: 'https://b.pl/2' },
+  ] };
+  const log: string[] = [];
+  let active = 0, maxActive = 0;
+  const page = async (u: string) => {
+    active++; maxActive = Math.max(maxActive, active); log.push(u);
+    await new Promise((r) => setTimeout(r, 20)); active--;
+    return '<script type="application/ld+json">{"@type":"Product","offers":{"price":10}}</script>';
+  };
+  await checkAll(db, f, { page, feed: async () => '' });
+  assert.equal(maxActive, 2); // dwa sklepy naraz, nigdy dwa zapytania do jednego sklepu
+  assert.deepEqual(log.filter((u) => u.includes('a.pl')), ['https://a.pl/1', 'https://a.pl/2']);
+  assert.deepEqual(storedPrices(db), ['a1', 'b1', 'a2', 'b2']);
 });

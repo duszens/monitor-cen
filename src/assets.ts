@@ -95,6 +95,10 @@ th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line) }
   .deal .thumb { width:64px; height:64px; font-size:1.8rem }
   .deal .cta { grid-column:1 / -1; flex-direction:row; min-width:0 } .deal .cta .btn { flex:1 }
 }
+.search { margin:14px 0 0 } .search input { width:100%; max-width:460px; font:inherit; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text) }
+.search input:focus { outline:2px solid var(--brand); outline-offset:1px }
+.catsec { display:flex; justify-content:space-between; align-items:baseline; gap:12px } .catsec a { font-size:.9rem; font-weight:600; color:var(--brand); text-decoration:none; white-space:nowrap }
+.hidden-by-search { display:none !important }
 .empty { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:16px; color:var(--muted); margin:0 }
 footer { color:var(--muted); font-size:.8rem; padding:32px 0 }
 `;
@@ -216,6 +220,22 @@ export const APP_JS = `
     items.sort((a, c) => key === 'new' ? c.dataset.since.localeCompare(a.dataset.since) : Number(c.dataset.score) - Number(a.dataset.score));
     deals.append(...items);
   }));
+
+  // wyszukiwanie na stronie (karty produktów i okazje), bez serwera
+  const q = document.getElementById('q');
+  if (q) q.addEventListener('input', () => {
+    const words = q.value.toLocaleLowerCase('pl-PL').split(/\s+/).filter(Boolean);
+    document.querySelectorAll('.card, .deal').forEach((el) => {
+      const t = el.textContent.toLocaleLowerCase('pl-PL');
+      el.classList.toggle('hidden-by-search', !words.every((w) => t.includes(w)));
+    });
+    document.querySelectorAll('.grid, .deals').forEach((ul) => {
+      const sec = ul.previousElementSibling;
+      const empty = ![...ul.children].some((li) => !li.classList.contains('hidden-by-search'));
+      ul.classList.toggle('hidden-by-search', empty && words.length > 0);
+      if (sec && sec.classList.contains('catsec')) sec.classList.toggle('hidden-by-search', empty && words.length > 0);
+    });
+  });
 
   sync(); render();
   fetch(ROOT + 'data/ceny.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { prices = d.products || {}; render(); sync(); }).catch(() => {});

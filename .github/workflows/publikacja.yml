@@ -1,5 +1,6 @@
-# Co 4 godziny: feedy + strony produktów → historia cen → strona z okazjami → publikacja.
-# Zużycie: ok. 1–2 min na uruchomienie (≈ 300 min/mies. z 2000 darmowych dla repozytorium prywatnego).
+# Co 8 godzin: feedy + strony produktów → historia cen → strona z okazjami → publikacja.
+# Zużycie: ok. 18 min na uruchomienie przy ~500 ofertach (≈ 1700 min/mies. z 2000 darmowych dla repozytorium prywatnego).
+# Częściej = więcej minut: przy repozytorium publicznym minuty są bez limitu.
 #
 # Wymagane: config/products.json w repozytorium (bez niego automat kończy się bez błędu i nic nie publikuje).
 #
@@ -14,7 +15,7 @@ name: Ceny i publikacja
 
 on:
   schedule:
-    - cron: '23 */4 * * *'
+    - cron: '23 */8 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -27,11 +28,13 @@ concurrency:
 jobs:
   publikacja:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       SITE_TITLE: ${{ vars.SITE_TITLE || 'Monitor cen' }}
       DB_PATH: data/ceny.db
+      # odstęp między zapytaniami do jednego sklepu (sklepy idą równolegle)
+      HOST_DELAY_MS: 4000
       OUT_DIR: out/site
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
       HAS_FTP: ${{ secrets.FTP_SERVER != '' }}

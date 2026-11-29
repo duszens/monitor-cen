@@ -12,7 +12,7 @@
 npm install
 npm run demo     # symulacja 8 dni bez internetu: 2 feedy + 1 strona → alerty w konsoli + out/demo/
 python3 -m http.server -d out/demo 8000   # podgląd z działającym „Obserwuj” (http://localhost:8000)
-npm test         # 28 testów
+npm test         # 29 testów
 ```
 
 Na prawdziwych danych:
@@ -24,9 +24,10 @@ npm run site     # out/ — strona gotowa do wysłania na hosting
 ```
 
 ## Aktualne źródła (29.11.2026)
-`config/products.json`: 24 produkty, 39 ofert ze stron **MediaMarkt**, **Morele** i **Planeta Klocków**. Każdy adres został sprawdzony: `robots.txt` pozwala, sklep odpowiada naszemu botowi, a cena jest w schema.org. Linki są zwykłe, bez prowizji, dopóki nie podepniesz programów partnerskich.
+`config/products.json`: **310 produktów, 443 oferty** ze stron **MediaMarkt**, **Morele** i **Planeta Klocków** (elektronika 101, LEGO 97, AGD 66, gry i konsole 46). Każdy adres został sprawdzony: `robots.txt` pozwala, sklep odpowiada naszemu botowi, a cena jest w schema.org. Linki są zwykłe, bez prowizji, dopóki nie podepniesz programów partnerskich.
 - **Odrzucone sklepy**, bo blokują boty (403): x-kom, al.to, Media Expert, Neonet, RTV Euro AGD, OleOle, Avans, electro.pl, Allegro, lego.com. Empik: brak ceny w danych strukturalnych.
 - **Odrzucone oferty:** produkt po ekspozycji oraz ceny zewnętrznych sprzedawców i zestawów, które wyglądałyby na „okazję”.
+- **Dobór produktów** (29.11.2026): automatycznie z map stron sklepów (sitemap), czyli typów i popularnych marek, bez akcesoriów, outletu, ekspozycji, sprzętu poleasingowego i retro. Warianty kolorystyczne są skracane do jednego, a pierwszeństwo mają nowsze modele. LEGO: zestawy w ≥ 2 sklepach od 60 zł. Oferta z ceną > 1,8× najtańszej w grupie jest odrzucana jako prawdopodobny zewnętrzny sprzedawca.
 - Dodając nowy produkt, sprawdź go przez `npm run check`. Przed rozwojem warto przejrzeć regulaminy sklepów (sekcja „Prawo”).
 
 ## Indeks okazji
@@ -70,7 +71,7 @@ Od 29.11.2026 opublikowana jest **prawdziwa strona** (ceny z MediaMarkt, Morele 
 Alternatywa: zwykły hosting przez FTP (seohost). `npm run site` z `CLEAN_URLS=0` daje linki z `.html`, które działają na Apache.
 
 ### Automat (`.github/workflows/publikacja.yml`)
-Co 4 godziny: testy → `check` → `site` → publikacja. Historia cen jest przenoszona między uruchomieniami w cache Actions, a dodatkowo zapisywana jako artefakt na 30 dni.
+Co 8 godzin: testy → `check` → `site` → publikacja. Sklepy są sprawdzane równolegle, każdy z własną kolejką i 4 s odstępu, co przy ~440 ofertach daje ~18 min na przebieg i ~1 700 z 2 000 darmowych minut/mies. Częściej: repozytorium publiczne (minuty bez limitu) albo mniej produktów. Historia cen jest przenoszona między uruchomieniami w cache Actions, a dodatkowo zapisywana jako artefakt na 30 dni.
 1. Wypchnij repozytorium na GitHub (najlepiej prywatne) razem z `config/products.json`. Bez tego pliku automat kończy się bez błędu i nic nie robi.
 2. Sekrety dla **Cloudflare**: `CLOUDFLARE_API_TOKEN` (Account → Cloudflare Pages → Edit) i `CLOUDFLARE_ACCOUNT_ID`. Dla **FTP**: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR`. Jeśli ustawione są oba, wygrywa Cloudflare.
 3. Zmienne `SITE_URL` (np. `https://monitor-cen.pages.dev`) i `SITE_TITLE`.

@@ -37,17 +37,28 @@ export async function checkAll(db: Db, file: ProductsFile, get: Fetchers, at = (
     }
   }
 
-  for (const p0 of file.products) {
+  // Strony produktów: każdy sklep ma własną kolejkę (odstęp między zapytaniami pilnuje politeGet),
+  // a sklepy są sprawdzane równolegle — setki produktów mieszczą się w kilkunastu minutach.
+  const host = (u: string) => { try { return new URL(u).host; } catch { return u; } };
+  const queues = new Map<string, { i: number; p: Product }[]>();
+  file.products.forEach((p0, i) => {
     const p = { ...p0, targetPrice: p0.targetPrice ?? (p0.group ? file.targets?.[p0.group] : undefined) };
-    try {
-      const offer = extractOffer(await get.page(p.url));
-      if (!offer) throw new Error('nie znaleziono ceny (brak danych schema.org na stronie)');
-      found.push({ p, offer });
-    } catch (e) {
-      saveError(db, p.id, errMsg(e));
-      console.error(`${p.id}: BŁĄD — ${errMsg(e)}`);
+    queues.set(host(p.url), [...(queues.get(host(p.url)) ?? []), { i, p }]);
+  });
+  const pages: { i: number; p: Product; offer: Offer }[] = [];
+  await Promise.all([...queues.values()].map(async (queue) => {
+    for (const { i, p } of queue) {
+      try {
+        const offer = extractOffer(await get.page(p.url));
+        if (!offer) throw new Error('nie znaleziono ceny (brak danych schema.org na stronie)');
+        pages.push({ i, p, offer });
+      } catch (e) {
+        saveError(db, p.id, errMsg(e));
+        console.error(`${p.id}: BŁĄD — ${errMsg(e)}`);
+      }
     }
-  }
+  }));
+  for (const { p, offer } of pages.sort((a, b) => a.i - b.i)) found.push({ p, offer });
 
   // 1) zapis wszystkich cen, 2) alerty — dopiero wtedy wiadomo, która oferta w grupie jest najtańsza
   const candidates: Alert[] = [];

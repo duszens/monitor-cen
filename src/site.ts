@@ -381,17 +381,29 @@ export function buildSite(db: Db, file: ProductsFile, opts: SiteOpts): Map<strin
       `<a href="${catHref(root, c)}"${c === cat ? ' aria-current="page"' : ''}>${catIcon(c)} ${esc(c)}</a>`).join('')}</nav>`;
     const dealsHtml = ds.length
       ? `<div class="sortbar" role="group" aria-label="Sortowanie"><button type="button" data-sort="score" aria-pressed="true">Największa obniżka</button><button type="button" data-sort="new" aria-pressed="false">Najświeższe</button></div>
-<ul class="deals" id="deals">${ds.map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul>`
+<ul class="deals" id="deals">${ds.slice(0, cat ? ds.length : 40).map((it) => dealCard(it, deals.get(it)!, root)).join('\n')}</ul>${!cat && ds.length > 40 ? `<p class="note">Pokazano 40 z ${ds.length} okazji — więcej w kategoriach.</p>` : ''}`
       : `<p class="empty">${firstAt ? `Śledzimy ceny od ${fmtTime(firstAt).split(',')[0]}. ` : ''}Okazja pojawia się, gdy cena spadnie poniżej typowej z ostatnich dni. Kliknij „Obserwuj” przy produkcie, a powiadomimy Cię na stronie.</p>`;
     return `${tabs}
 <h1>${cat ? `${catIcon(cat)} ${esc(cat)} — okazje` : esc(opts.title)}</h1>
 <p class="sub">Aktualizacja: ${updated} · ${its.length} produktów · ${ds.length} ${ds.length === 1 ? 'okazja' : 'okazji'} teraz</p>
+<form class="search" role="search" onsubmit="return false"><input type="search" id="q" placeholder="${cat ? `Szukaj w kategorii ${esc(cat)}…` : 'Szukaj na tej stronie…'}" aria-label="Szukaj produktu" autocomplete="off"></form>
 <h2 class="sec">${ds.length ? 'Okazje teraz' : 'Brak okazji w tej chwili'}</h2>
 ${dealsHtml}
-<h2 class="sec">Wszystkie produkty</h2>
-<ul class="grid">
+${cat
+  ? `<h2 class="sec">Wszystkie produkty (${its.length})</h2>
+<ul class="grid" data-search>
 ${its.map((it) => card(it, root)).join('\n')}
-</ul>
+</ul>`
+  : cats.map((c) => {
+    const inCat = its.filter((it) => it.category === c);
+    return `<h2 class="sec catsec"><span>${catIcon(c)} ${esc(c)}</span> <a href="${catHref(root, c)}">Wszystkie (${inCat.length}) →</a></h2>
+<ul class="grid">
+${inCat.slice(0, 8).map((it) => card(it, root)).join('\n')}
+</ul>`;
+  }).join('\n') + (its.some((it) => !it.category) ? `<h2 class="sec catsec"><span>${catIcon()} Pozostałe</span></h2>
+<ul class="grid">
+${its.filter((it) => !it.category).map((it) => card(it, root)).join('\n')}
+</ul>` : '')}
 <h2 class="sec">Ostatnie zmiany cen</h2>
 ${alertList(alerts.filter((a) => !cat || its.some((it) => it.offers.some((o) => o.product.id === a.product_id))).slice(0, 10), slugOf, root)}`;
   };
