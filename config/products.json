@@ -96,14 +96,6 @@
       "url": "https://www.morele.net/ekspres-cisnieniowy-siemens-eq-6-plus-s800-te658209rw-6135624/"
     },
     {
-      "id": "vobis-ekspres-cisnieniowy-siemens-te658209rw",
-      "group": "m-ekspres-cisnieniowy-siemens-te658209rw",
-      "name": "Ekspres ciśnieniowy Siemens TE658209RW",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-cisnieniowy-siemens-te658209rw.html"
-    },
-    {
       "id": "mediamarkt-147015336",
       "group": "m-ekspres-do-espresso-de-longhi-ecam38085sb-czarny-srebrny",
       "name": "Ekspres ciśnieniowy DeLonghi ECAM 380.85.SB",
@@ -238,14 +230,6 @@
       "category": "AGD",
       "shop": "Morele",
       "url": "https://www.morele.net/ekspres-przelewowy-philips-hd7411-00-bialy-14863336/"
-    },
-    {
-      "id": "vobis-ekspres-przelewowy-philips-3000-hd7411-70-niebiesk",
-      "group": "m-ekspres-przelewowy-philips-hd741100-seria-3000-polarna-biel",
-      "name": "Ekspres przelewowy Philips HD7411/00 Biały",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-przelewowy-philips-3000-hd7411-70-niebieski.html"
     },
     {
       "id": "mediamarkt-179677360",
@@ -760,14 +744,6 @@
       "url": "https://mediamarkt.pl/pl/product/_robot-odkurzajacy-roborock-saros-10-bialy-154894616.html"
     },
     {
-      "id": "vobis-robot-sprzatajacy-roborock-saros-10-bialy",
-      "group": "roborock-saros-10",
-      "name": "Robot Roborock Saros 10",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/robot-sprzatajacy-roborock-saros-10-bialy.html"
-    },
-    {
       "id": "sferis-382284",
       "name": "Odkurzacz pionowy Samsung Bespoke Jet Plus Pro Extra VS20B95973B/GE",
       "category": "AGD",
@@ -1223,146 +1199,6 @@
       "url": "https://www.sferis.pl/odkurzacz-pionowy-roborock-f25-ace-szary-i783734"
     },
     {
-      "id": "vobis-ekspres-cisnieniowy-de-longhi-eletta-explore-ecam4",
-      "name": "Ekspres ciśnieniowy De&#039;Longhi Eletta Explore ECAM450.65.S srebrny",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-cisnieniowy-de-longhi-eletta-explore-ecam450-65-s-srebrny.html"
-    },
-    {
-      "id": "vobis-ekspres-de-longhi-lattissima-one-en510-b-czarny",
-      "name": "Ekspres De&#039;Longhi Lattissima One EN510.B czarny",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-de-longhi-lattissima-one-en510-b-czarny.html"
-    },
-    {
-      "id": "vobis-ekspres-de-longhi-magnifica-evo-ecam290-22-b-czarn",
-      "name": "Ekspres De&#039;Longhi Magnifica Evo ECAM290.22.B czarny",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-de-longhi-magnifica-evo-ecam290-22-b-czarny.html"
-    },
-    {
-      "id": "vobis-ekspres-de-longhi-vertuo-pop-env90-b-czarny",
-      "name": "Ekspres De&#039;Longhi Vertuo Pop ENV90.B czarny",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-de-longhi-vertuo-pop-env90-b-czarny.html"
-    },
-    {
-      "id": "vobis-ekspres-do-kawy-philips-hd7435-20-przelewowy",
-      "name": "Ekspres do kawy Philips HD7430/90 przelewowy",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-do-kawy-philips-hd7435-20-przelewowy.html"
-    },
-    {
-      "id": "vobis-ekspres-przelewowy-philips-hd7435-20-0-6-l",
-      "name": "Ekspres przelewowy Philips HD7435/20 0,6 l",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-przelewowy-philips-hd7435-20-0-6-l.html"
-    },
-    {
-      "id": "vobis-ekspres-przelewowy-philips-hd7459-20",
-      "name": "Ekspres przelewowy Philips HD7459/20",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/ekspres-przelewowy-philips-hd7459-20.html"
-    },
-    {
-      "id": "vobis-frytkownica-beztluszczowa-ninja-foodi-flexdrawer-a",
-      "name": "Frytkownica beztłuszczowa Ninja Foodi FlexDrawer AF500EU czarna",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/frytkownica-beztluszczowa-ninja-foodi-flexdrawer-af500eu-czarna.html"
-    },
-    {
-      "id": "vobis-frytkownica-beztluszczowa-philips-ovi-dual-basket",
-      "name": "Frytkownica beztłuszczowa Philips Ovi Dual Basket 9 l",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/frytkownica-beztluszczowa-philips-ovi-dual-basket-9-l.html"
-    },
-    {
-      "id": "vobis-frytkownica-beztluszczowa-philips-ovi-xl-6-2-l",
-      "name": "Frytkownica beztłuszczowa Philips Ovi XL 6,2 l",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/frytkownica-beztluszczowa-philips-ovi-xl-6-2-l.html"
-    },
-    {
-      "id": "vobis-frytkownica-beztluszczowa-philips-ovi-xl-na130-00",
-      "name": "Frytkownica beztłuszczowa Philips Ovi XL NA130/00 6,2 l",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/frytkownica-beztluszczowa-philips-ovi-xl-na130-00-6-2-l.html"
-    },
-    {
-      "id": "vobis-odkurzacz-philips-xb2122-09-bezworkowy",
-      "name": "Odkurzacz Philips XB2122/09 bezworkowy",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/odkurzacz-philips-xb2122-09-bezworkowy.html"
-    },
-    {
-      "id": "vobis-odkurzacz-pionowy-dreame-h12-pro-ultra-mopujacy",
-      "name": "Odkurzacz pionowy Dreame H12 Pro Ultra mopujący",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/odkurzacz-pionowy-dreame-h12-pro-ultra-mopujacy.html"
-    },
-    {
-      "id": "vobis-odkurzacz-pionowy-dreame-h14-ae-mopujacy",
-      "name": "Odkurzacz pionowy Dreame H14 AE mopujący",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/odkurzacz-pionowy-dreame-h14-ae-mopujacy.html"
-    },
-    {
-      "id": "vobis-odkurzacz-pionowy-dreame-r20-27000-pa-szaro-srebrn",
-      "name": "Odkurzacz pionowy Dreame R20 27000 Pa szaro-srebrny",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/odkurzacz-pionowy-dreame-r20-27000-pa-szaro-srebrny.html"
-    },
-    {
-      "id": "vobis-odkurzacz-pionowy-dreame-z20-station-26000-pa-czar",
-      "name": "Odkurzacz pionowy Dreame Z20 Station 26000 Pa czarno-złoty",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/odkurzacz-pionowy-dreame-z20-station-26000-pa-czarno-zloty.html"
-    },
-    {
-      "id": "vobis-odkurzacz-pionowy-dreame-z30-28000-pa-czarny",
-      "name": "Odkurzacz pionowy Dreame Z30 28000 Pa czarny",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/odkurzacz-pionowy-dreame-z30-28000-pa-czarny.html"
-    },
-    {
-      "id": "vobis-robot-sprzatajacy-dreame-aqua10-roller-bialy",
-      "name": "Robot sprzątający Dreame Aqua10 Roller biały",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/robot-sprzatajacy-dreame-aqua10-roller-bialy.html"
-    },
-    {
-      "id": "vobis-robot-sprzatajacy-dreame-aqua10-ultra-track-comple",
-      "name": "Robot sprzątający Dreame Aqua10 Ultra Track Complete biały",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/robot-sprzatajacy-dreame-aqua10-ultra-track-complete-bialy.html"
-    },
-    {
-      "id": "vobis-robot-sprzatajacy-dreame-matrix-10-ultra-bialy",
-      "name": "Robot sprzatający Dreame Matrix 10 Ultra biały",
-      "category": "AGD",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/robot-sprzatajacy-dreame-matrix-10-ultra-bialy.html"
-    },
-    {
       "id": "airpods-pro-3-mediamarkt",
       "group": "airpods-pro-3",
       "name": "Apple AirPods Pro 3",
@@ -1635,14 +1471,6 @@
       "url": "https://mediamarkt.pl/pl/product/_apple-iphone-duo-5g-2-tb-gwiezdna-biel-mk2k4hxa-1507401.html"
     },
     {
-      "id": "vobis-smartfon-apple-iphone-duo-2tb-gwiezdna-biel",
-      "group": "m-apple-iphone-duo-5g-2-tb-gwiezdna-biel-mk2k4hxa",
-      "name": "Smartfon Apple iPhone Duo 2TB gwiezdna biel",
-      "category": "Elektronika",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/smartfon-apple-iphone-duo-2tb-gwiezdna-biel.html"
-    },
-    {
       "id": "mediamarkt-173707470",
       "name": "Słuchawki APPLE AirPods Max 2 Północ MHWK4ZM/A",
       "category": "Elektronika",
@@ -1683,14 +1511,6 @@
       "group": "m-morele-600011277"
     },
     {
-      "id": "vobis-smartfon-xiaomi-redmi-12c-3-64gb-grafitowy",
-      "group": "m-morele-600011277",
-      "name": "Tablet Xiaomi Redmi Pad 2 9.7\" 64 GB Grafitowy (76950)",
-      "category": "Elektronika",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/smartfon-xiaomi-redmi-12c-3-64gb-grafitowy.html"
-    },
-    {
       "id": "sferis-673506",
       "group": "m-samsung-galaxy-s26-ultra-sm-s948b-5g-12-256gb-black",
       "name": "Samsung Galaxy S26 Ultra (SM-S948B) 5G 12/256GB Black",
@@ -1699,28 +1519,12 @@
       "url": "https://www.sferis.pl/samsung-galaxy-s26-ultra-sm-s948b-5g-12-256gb-black-i673506"
     },
     {
-      "id": "vobis-samsung-galaxy-s26-ultra-sm-s948blbdeue-256gb-jasn",
-      "group": "m-samsung-galaxy-s26-ultra-sm-s948b-5g-12-256gb-black",
-      "name": "Samsung Galaxy S26 Ultra (SM-S948B) 5G 12/256GB Black",
-      "category": "Elektronika",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/samsung-galaxy-s26-ultra-sm-s948blbdeue-256gb-jasnoniebieski.html"
-    },
-    {
       "id": "lantre-apple-iphone-17e-256gb-bialy-white-mhrw4hx-a",
       "group": "m-smartfon-apple-iphone-17e-256gb-bialy",
       "name": "Apple iPhone 17e 256GB Biały (White)",
       "category": "Elektronika",
       "shop": "Lantre",
       "url": "https://lantre.pl/apple-iphone-17e-256gb-bialy-white-mhrw4hx-a.html"
-    },
-    {
-      "id": "vobis-smartfon-apple-iphone-17e-256gb-bialy",
-      "group": "m-smartfon-apple-iphone-17e-256gb-bialy",
-      "name": "Apple iPhone 17e 256GB Biały (White)",
-      "category": "Elektronika",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/smartfon-apple-iphone-17e-256gb-bialy.html"
     },
     {
       "id": "lantre-apple-ipad-mini-7-gen-8-3-cala-256gb-wi-fi-cellula",
@@ -1753,14 +1557,6 @@
       "category": "Elektronika",
       "shop": "Morele",
       "url": "https://www.morele.net/tablet-samsung-galaxy-tab-s12-ultra-14-6-1-tb-5g-szary-sm-x946bzateub-600587783/"
-    },
-    {
-      "id": "vobis-tablet-samsung-galaxy-tab-s12-ultra-16-1tb-5g-szar",
-      "group": "m-tablet-samsung-galaxy-tab-s12-ultra-14-6-1-tb-5g-szary-sm-x9",
-      "name": "Tablet Samsung Galaxy Tab S12 Ultra 16/1TB 5G szary",
-      "category": "Elektronika",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/tablet-samsung-galaxy-tab-s12-ultra-16-1tb-5g-szary.html"
     },
     {
       "id": "mediamarkt-150525158",
@@ -2941,20 +2737,6 @@
       "url": "https://mediamarkt.pl/pl/product/_sluchawki-sony-wh-1000xm6-czarny-1493411.html"
     },
     {
-      "id": "vobis-apple-watch-ultra-4",
-      "name": "Smartwatch Apple Watch Ultra 4 GPS + Cellular 49mm czarny tytan + bransoletka mediolańska z tytanu M",
-      "category": "Elektronika",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/apple-watch-ultra-4.html"
-    },
-    {
-      "id": "vobis-laptop-apple-macbook-air-2023-15-3-retina-m2-8-512",
-      "name": "Laptop Apple MacBook Air 2023 15.3&quot; Retina M2 8/512GB Srebrny",
-      "category": "Elektronika",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/laptop-apple-macbook-air-2023-15-3-retina-m2-8-512gb-srebrny.html"
-    },
-    {
       "id": "dualsense-bialy-mediamarkt",
       "group": "dualsense-bialy",
       "name": "Kontroler Sony DualSense (biały)",
@@ -2971,28 +2753,12 @@
       "url": "https://www.sferis.pl/konsola-microsoft-xbox-series-s-512-gb-biala-i614245"
     },
     {
-      "id": "vobis-konsola-microsoft-xbox-series-s-512-gb",
-      "group": "m-konsola-microsoft-xbox-series-s-512-gb-biala",
-      "name": "Konsola Microsoft Xbox Series S 512 GB",
-      "category": "Gry i konsole",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/konsola-microsoft-xbox-series-s-512-gb.html"
-    },
-    {
       "id": "sferis-656817",
       "group": "m-konsola-sony-playstation-5-pro-digital-2-tb-cfi-7121",
       "name": "Konsola Sony PlayStation 5 Pro 2TB Digital",
       "category": "Gry i konsole",
       "shop": "Sferis",
       "url": "https://www.sferis.pl/konsola-sony-playstation-5-pro-digital-2-tb-cfi-7121-i656817"
-    },
-    {
-      "id": "vobis-konsola-sony-playstation-5-pro-2tb-digital",
-      "group": "m-konsola-sony-playstation-5-pro-digital-2-tb-cfi-7121",
-      "name": "Konsola Sony PlayStation 5 Pro 2TB Digital",
-      "category": "Gry i konsole",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/konsola-sony-playstation-5-pro-2tb-digital.html"
     },
     {
       "id": "mediamarkt-149609122",
@@ -3351,20 +3117,6 @@
       "category": "Gry i konsole",
       "shop": "MediaMarkt",
       "url": "https://mediamarkt.pl/pl/product/_konsola-nintendo-switch-2-mario-kart-world-nso-3m-czarny-1507984.html"
-    },
-    {
-      "id": "vobis-kontroler-microsoft-xbox-series-wireless-robot-whi",
-      "name": "Kontroler Microsoft Xbox Series Wireless Robot White",
-      "category": "Gry i konsole",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/kontroler-microsoft-xbox-series-wireless-robot-white.html"
-    },
-    {
-      "id": "vobis-kontroler-microsoft-xbox-series-wireless-velocity",
-      "name": "Kontroler Microsoft Xbox Series Wireless Velocity Green",
-      "category": "Gry i konsole",
-      "shop": "Vobis",
-      "url": "https://vobis.pl/kontroler-microsoft-xbox-series-wireless-velocity-green.html"
     },
     {
       "id": "xbox-series-x-mediamarkt",
@@ -5397,14 +5149,6 @@
       "category": "LEGO",
       "shop": "Planeta Klocków",
       "url": "https://planetaklockow.pl/lego-21277-minecraft"
-    },
-    {
-      "id": "sferis-541619",
-      "group": "lego-21277",
-      "name": "LEGO Minecraft Kilofowa kopalnia (21277)",
-      "category": "LEGO",
-      "shop": "Sferis",
-      "url": "https://www.sferis.pl/lego-minecraft-21277-kilofowa-kopalnia-i541619"
     },
     {
       "id": "lego-21278-morele",
