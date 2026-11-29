@@ -24,10 +24,10 @@ npm run site     # out/ — strona gotowa do wysłania na hosting
 ```
 
 ## Aktualne źródła (29.11.2026)
-`config/products.json`: **310 produktów, 443 oferty** ze stron **MediaMarkt**, **Morele** i **Planeta Klocków** (elektronika 101, LEGO 97, AGD 66, gry i konsole 46). Każdy adres został sprawdzony: `robots.txt` pozwala, sklep odpowiada naszemu botowi, a cena jest w schema.org. Linki są zwykłe, bez prowizji, dopóki nie podepniesz programów partnerskich.
-- **Odrzucone sklepy**, bo blokują boty (403): x-kom, al.to, Media Expert, Neonet, RTV Euro AGD, OleOle, Avans, electro.pl, Allegro, lego.com. Empik: brak ceny w danych strukturalnych.
+`config/products.json`: **573 produkty, 871 ofert** z 7 sklepów: **MediaMarkt** (272), **Sferis** (232), **Morele** (201), **Planeta Klocków** (94), **Lantre** (35, Apple), **Vobis** (34), **Proline** (3). Kategorie: elektronika 213, AGD 161, LEGO 142, gry i konsole 57. **157 produktów jest porównywanych w ≥ 2 sklepach** (106 w ≥ 3). Każdy adres został sprawdzony: `robots.txt` pozwala, sklep odpowiada naszemu botowi, a cena jest w schema.org. Linki są zwykłe, bez prowizji, dopóki nie podepniesz programów partnerskich.
+- **Odrzucone sklepy**, bo blokują boty (403): x-kom, al.to, Media Expert, Neonet, neo24, RTV Euro AGD, OleOle, Avans, electro.pl, cyfrowe.pl, Decathlon, Allegro, lego.com. Inne: Empik (brak ceny w danych), iStore (błąd TLS), Smyk (brak mapy XML), Kidsland (domena nieaktywna), Komputronik i Ultima (brak mapy strony), Muve (klucze cyfrowe, inny rodzaj produktu).
 - **Odrzucone oferty:** produkt po ekspozycji oraz ceny zewnętrznych sprzedawców i zestawów, które wyglądałyby na „okazję”.
-- **Dobór produktów** (29.11.2026): automatycznie z map stron sklepów (sitemap), czyli typów i popularnych marek, bez akcesoriów, outletu, ekspozycji, sprzętu poleasingowego i retro. Warianty kolorystyczne są skracane do jednego, a pierwszeństwo mają nowsze modele. LEGO: zestawy w ≥ 2 sklepach od 60 zł. Oferta z ceną > 1,8× najtańszej w grupie jest odrzucana jako prawdopodobny zewnętrzny sprzedawca.
+- **Dobór produktów** (29.11.2026): automatycznie z map stron sklepów (sitemap), czyli typów i popularnych marek, bez akcesoriów, outletu, ekspozycji, sprzętu poleasingowego i retro. Warianty kolorystyczne są skracane do jednego, a pierwszeństwo mają nowsze modele. LEGO: zestawy w ≥ 2 sklepach od 60 zł, łączone po numerze zestawu. Pozostałe kategorie są łączone między sklepami tylko przy mocnym dopasowaniu: rzadki kod modelu, ta sama marka i pamięć. Laptopów nie łączymy, bo ten sam procesor nie oznacza tego samego modelu. Oferta droższa > 1,4× od najtańszej w grupie wypada. Oferta z ceną > 1,8× najtańszej w grupie jest odrzucana jako prawdopodobny zewnętrzny sprzedawca.
 - Dodając nowy produkt, sprawdź go przez `npm run check`. Przed rozwojem warto przejrzeć regulaminy sklepów (sekcja „Prawo”).
 
 ## Indeks okazji
@@ -71,7 +71,7 @@ Od 29.11.2026 opublikowana jest **prawdziwa strona** (ceny z MediaMarkt, Morele 
 Alternatywa: zwykły hosting przez FTP (seohost). `npm run site` z `CLEAN_URLS=0` daje linki z `.html`, które działają na Apache.
 
 ### Automat (`.github/workflows/publikacja.yml`)
-Co 8 godzin: testy → `check` → `site` → publikacja. Sklepy są sprawdzane równolegle, każdy z własną kolejką i 4 s odstępu, co przy ~440 ofertach daje ~18 min na przebieg i ~1 700 z 2 000 darmowych minut/mies. Częściej: repozytorium publiczne (minuty bez limitu) albo mniej produktów. Historia cen jest przenoszona między uruchomieniami w cache Actions, a dodatkowo zapisywana jako artefakt na 30 dni.
+Co 8 godzin: testy → `check` → `site` → publikacja. Sklepy są sprawdzane równolegle, każdy z własną kolejką i 4 s odstępu, co przy ~870 ofertach (najwięcej 272 na sklep) daje ~18 min na przebieg i ~1 700 z 2 000 darmowych minut/mies. Częściej: repozytorium publiczne (minuty bez limitu) albo mniej produktów. Historia cen jest przenoszona między uruchomieniami w cache Actions, a dodatkowo zapisywana jako artefakt na 30 dni.
 1. Wypchnij repozytorium na GitHub (najlepiej prywatne) razem z `config/products.json`. Bez tego pliku automat kończy się bez błędu i nic nie robi.
 2. Sekrety dla **Cloudflare**: `CLOUDFLARE_API_TOKEN` (Account → Cloudflare Pages → Edit) i `CLOUDFLARE_ACCOUNT_ID`. Dla **FTP**: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_DIR`. Jeśli ustawione są oba, wygrywa Cloudflare.
 3. Zmienne `SITE_URL` (np. `https://monitor-cen.pages.dev`) i `SITE_TITLE`.
