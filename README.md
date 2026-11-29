@@ -57,6 +57,13 @@ npm run site     # out/ — strona gotowa do wysłania na hosting
 - Alerty są pokazywane w sekcji **„Ostatnie okazje”** na stronie głównej i na podstronach, a także w kanale **RSS** `okazje.xml`, który można subskrybować bez konta.
 - **„Obserwuj”**: odwiedzający klika przycisk przy produkcie (opcjonalnie ustawia cenę docelową na podstronie). Lista jest zapisana w jego przeglądarce (localStorage), bez konta i bez serwera. Przy kolejnej wizycie strona porównuje ceny z `data/ceny.json` i pokazuje powiadomienie oraz licznik przy 🔔. Ograniczenie: powiadomienie jest widoczne dopiero po wejściu na stronę.
 
+## Wygląd
+- **Jeden ciemny motyw**: tło granatowo-łupkowe, akcent morski. Każda kategoria ma swój kolor (LEGO bursztyn, elektronika błękit, AGD malina, gry fiolet), używany w ikonach, zakładkach i kartach okazji.
+- **Znak**: metka cenowa ze schodkową linią ceny w dół (`src/brand.ts`). Favicony PNG w `static/` są wyrenderowane z tego samego SVG.
+- **Fonty**: Bricolage Grotesque (nagłówki) i Onest (tekst, cyfry tabelaryczne), licencja OFL. Są **hostowane u nas** z pakietów `@fontsource-variable/*`, bez Google Fonts, które w UE są problemem z RODO.
+- **Bez zdjęć produktów** (decyzja właściciela, 29.11.2026): zdjęcia ze sklepów są chronione prawem autorskim. Zamiast nich są własne ikony kategorii. Zdjęcia mogą przyjść z licencjonowanych feedów partnerskich (pole `image`).
+- Produkty są pokazane jako **tablica cen** (wiersz: ikona, nazwa, sklepy, historia, cena, ☆). Wyszukiwarka na stronie głównej przeszukuje wszystkie produkty (z `data/ceny.json`).
+
 ## Strona (`npm run site`)
 `index.html` i `k/<kategoria>.html` (okazje + wszystkie produkty) · `p/<grupa>.html` (wykres ceny w każdym sklepie, najniższa 30/90 dni, ocena „czy to dobra cena”, tabela sklepów, JSON-LD `AggregateOffer`) · `okazje.xml` (RSS) · `data/ceny.json` · `sitemap.xml` i `robots.txt` (gdy ustawiony `SITE_URL`). Oferta bez nowego pomiaru od 7 dni (np. zniknęła z feedu) nie jest liczona jako najtańsza.
 

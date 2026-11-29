@@ -1,3 +1,4 @@
+import { staticAssets } from './brand.ts';
 import { rmSync } from 'node:fs';
 import { config } from './config.ts';
 import { checkAll } from './check.ts';
@@ -47,4 +48,5 @@ for (let day = 0; day < 8; day++) {
 rmSync('out/demo', { recursive: true, force: true });
 const files = buildSite(db, file, { title: 'Okazje LEGO — demo monitora cen', now: new Date(Date.UTC(2026, 10, 8, 9)), demo: true, cleanUrls: config.cleanUrls });
 writeSite('out/demo', files);
+writeSite('out/demo', staticAssets());
 console.log(`\nStrona: out/demo/index.html (${files.size} plików). Podgląd z działającym „Obserwuj”: npx serve out/demo  albo  python3 -m http.server -d out/demo`);

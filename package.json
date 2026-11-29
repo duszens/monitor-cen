@@ -17,6 +17,8 @@
     "deploy:demo": "CLEAN_URLS=1 npm run demo && npx wrangler@3 pages deploy out/demo --project-name monitor-cen --branch main --commit-dirty=true"
   },
   "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/onest": "^5.3.1",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0"
   }

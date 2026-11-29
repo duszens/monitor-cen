@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { checkAll } from '../src/check.ts';
 import { openDb, recentAlerts, storedProducts } from '../src/db.ts';
 import { feedAvailability, filterItems, groupKey, itemToProduct, parseCeneoFeed, parseCsv, parseCsvFeed, parseGoogleFeed, slugify } from '../src/feed.ts';
-import { bestTimeline, buildSite, collectItems, dealOf, verdict } from '../src/site.ts';
+import { bestTimeline, buildSite, collectItems, dealOf, niceName, verdict } from '../src/site.ts';
 import type { FeedSource, ProductsFile } from '../src/types.ts';
 
 const storedPrices = (db: ReturnType<typeof openDb>) => (db.prepare('SELECT product_id FROM prices ORDER BY rowid').all() as { product_id: string }[]).map((r) => r.product_id);
@@ -163,7 +163,7 @@ test('indeks okazji: odniesienie z historii najlepszej ceny, nie z różnic mię
   assert.equal(d.score, Math.min(100, Math.round(20 * 3 + 20 + Math.min(10, (1600 - 1200) / 1200 * 100))));
   assert.equal(d.since, new Date(Date.UTC(2026, 10, 5)).toISOString());
   const page = buildSite(db, file(), { title: 'x', now: new Date(now) }).get('index.html')!;
-  assert.match(page, /class="deal" data-score="\d+"/);
+  assert.match(page, /class="deal c-[a-z-]+" data-score="\d+"/);
   assert.match(page, /zwykle 1500,00 zł/);
 });
 
@@ -173,7 +173,7 @@ test('bez okazji: za krótka historia albo tylko tańszy sklep bez spadku ceny',
   const flat = await run([[1000, 1600], [1000, 1600], [1000, 1600], [1000, 1600], [1000, 1600]]);
   const [it] = collectItems(flat.db, file());
   assert.equal(dealOf(it, Date.UTC(2026, 10, 6), 4), null);
-  assert.match(buildSite(flat.db, file(), { title: 'x' }).get('index.html')!, /Brak okazji w tej chwili/);
+  assert.match(buildSite(flat.db, file(), { title: 'x' }).get('index.html')!, /Jeszcze nic nie potaniało/);
 });
 
 test('strony kategorii i brak zdjęć ze stron sklepów', async () => {
@@ -197,7 +197,7 @@ test('różnica cen między sklepami pierwszego dnia nie jest „obniżką” an
   const html = buildSite(db, file(), { title: 'x' }).get('index.html')!;
   assert.doesNotMatch(html, /class="badge">−\d+%/);
   assert.doesNotMatch(html, /badge low">najniższa/);
-  assert.match(html, /2 sklepy: 669,00 zł – 1058,00 zł/);
+  assert.match(html, /2 sklepy, do 1058,00 zł/);
   assert.match(verdict(collectItems(db, file())[0]).text, /Za mało pomiarów/);
 });
 
@@ -227,4 +227,11 @@ test('sklepy są sprawdzane równolegle, kolejność zapisu zgodna z plikiem', a
   assert.equal(maxActive, 2); // dwa sklepy naraz, nigdy dwa zapytania do jednego sklepu
   assert.deepEqual(log.filter((u) => u.includes('a.pl')), ['https://a.pl/1', 'https://a.pl/2']);
   assert.deepEqual(storedPrices(db), ['a1', 'b1', 'a2', 'b2']);
+});
+
+test('nazwy ze sklepów: wersaliki tylko dla skrótów i kodów', () => {
+  assert.equal(niceName('Słuchawki SONY WH-1000XM5 ANC Czarny'), 'Słuchawki Sony WH-1000XM5 ANC Czarny');
+  assert.equal(niceName('Klocki LEGO 10989 DUPLO PARK WODNY'), 'Klocki LEGO 10989 Duplo Park Wodny');
+  assert.equal(niceName('Telewizor PHILIPS 4K OLED 55OLED911'), 'Telewizor Philips 4K OLED 55OLED911');
+  assert.equal(niceName('Ekspres DeLonghi ECAM 22.110.B'), 'Ekspres DeLonghi ECAM 22.110.B');
 });
