@@ -115,7 +115,8 @@ test('MediaMarkt: Omnibus (LOP) produktu ze strony, nie polecanego; RRP pomijane
   assert.deepEqual([extractOffer(ld(1349) + other + own, url)!.lowest30, extractOffer(ld(1349) + other + own, url)!.strike], [1577, undefined]);
   const rrp = mmPrice('123', '{"__typename":"S","amount":1999,"shouldBeStruck":true,"type":"RRP"}');
   assert.equal(extractOffer(ld(1349) + rrp, url)!.lowest30, undefined);
-  assert.equal(extractOffer(ld(1349) + mmPrice('123', 'null', true), url)!.marketplace, true);
+  const mp = extractOffer(ld(1349) + mmPrice('123', 'null', true).replace('"price":', '"marketplaceSeller":{"sellerName":"GAMEFINITY"},"price":'), url)!;
+  assert.deepEqual([mp.marketplace, mp.seller], [true, 'GAMEFINITY']);
 });
 
 test('Morele: najniższa z 30 dni i cena przekreślona', () => {

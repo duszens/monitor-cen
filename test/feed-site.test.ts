@@ -275,3 +275,20 @@ test('strony sklepów, „jak liczymy”, 404, okazje.json, PWA', async () => {
   assert.match(site.get('sitemap.xml')!, /\/s\/sklep-a</);
   assert.match(site.get('index.html')!, /<a href="s\/sklep-b">Sklep B<\/a>/); // stopka
 });
+
+test('oferta zewnętrznego sprzedawcy nie jest odniesieniem dla „taniej niż gdzie indziej”', async () => {
+  const db = openDb(':memory:');
+  const f: ProductsFile = { rules: file().rules, products: [
+    { id: 'a', name: 'X', group: 'g', shop: 'Sklep A', url: 'https://a.pl/1' },
+    { id: 'm', name: 'X', group: 'g', shop: 'MediaMarkt', url: 'https://mediamarkt.pl/pl/product/_x-555.html' },
+  ] };
+  const pages: Record<string, string> = {
+    'https://a.pl/1': '<script type="application/ld+json">{"@type":"Product","offers":{"price":1000}}</script>',
+    'https://mediamarkt.pl/pl/product/_x-555.html': '<script type="application/ld+json">{"@type":"Product","offers":{"price":2000}}</script>"__typename":"CofrPriceFeature","id":"Media:pl:555","isProductOfTypeMarketplace":true,"marketplaceSeller":{"sellerName":"DROGO"},"vatRate":1',
+  };
+  await checkAll(db, f, { feed: async () => '', page: async (u) => pages[u] });
+  const [it] = collectItems(db, f);
+  assert.equal(it.offers.find((o) => o.shop === 'MediaMarkt')!.now.seller, 'DROGO');
+  assert.equal(dealOf(it, Date.now(), 4), null); // 50% „taniej” niż zawyżona oferta zewnętrzna — to nie okazja
+  assert.match(buildSite(db, f, { title: 'x' }).get('p/g.html')!, /sprzedawca: DROGO/);
+});

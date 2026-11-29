@@ -12,7 +12,7 @@ export function extractOffer(html: string, url?: string): Offer | null {
   const refs = shopRefs(html, url);
   // przyjmujemy tylko sensowne wartości: odniesienie wyższe od ceny (inaczej to nie obniżka), w granicach 5× ceny
   const sane = (v?: number) => (v != null && v > o.price && v < o.price * 5 ? v : undefined);
-  return { ...o, lowest30: sane(refs.lowest30), strike: sane(refs.strike), ...(refs.marketplace ? { marketplace: true } : {}) };
+  return { ...o, lowest30: sane(refs.lowest30), strike: sane(refs.strike), ...(refs.marketplace ? { marketplace: true, seller: refs.seller } : {}) };
 }
 
 /**
@@ -20,7 +20,7 @@ export function extractOffer(html: string, url?: string): Offer | null {
  * i cena przekreślona. Każdy sklep ma inny zapis — bierzemy wartości przypisane do produktu z tej strony,
  * a nie do produktów polecanych na tej samej stronie.
  */
-export function shopRefs(html: string, url: string): { lowest30?: number; strike?: number; marketplace?: boolean } {
+export function shopRefs(html: string, url: string): { lowest30?: number; strike?: number; marketplace?: boolean; seller?: string } {
   let host = '';
   try { host = new URL(url).host.replace(/^www\./, ''); } catch { return {}; }
   if (host === 'mediamarkt.pl') {
@@ -31,8 +31,9 @@ export function shopRefs(html: string, url: string): { lowest30?: number; strike
     body = body.slice(0, body.indexOf('"vatRate"') > 0 ? body.indexOf('"vatRate"') : undefined);
     const st = body.match(/"strikePrice":\{"__typename":"[^"]+","amount":([\d.]+)[^}]*"type":"(\w+)"/);
     const marketplace = /"isProductOfTypeMarketplace":true/.test(body);
+    const seller = body.match(/"sellerName":"([^"]+)"/)?.[1];
     // LOP = najniższa cena z 30 dni (Omnibus); RRP = cena sugerowana producenta — jej nie używamy
-    return { ...(st && st[2] === 'LOP' ? { lowest30: Number(st[1]) } : {}), ...(marketplace ? { marketplace } : {}) };
+    return { ...(st && st[2] === 'LOP' ? { lowest30: Number(st[1]) } : {}), ...(marketplace ? { marketplace, seller: seller ?? 'zewnętrzny sprzedawca' } : {}) };
   }
   if (host === 'morele.net') {
     const low = html.match(/data-testid="product-lowest-price">([^<]+)</)?.[1];

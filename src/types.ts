@@ -88,8 +88,9 @@ export interface Offer {
   lowest30?: number;
   /** Cena przekreślona pokazywana przez sklep (np. „było”). */
   strike?: number;
-  /** Oferta zewnętrznego sprzedawcy (marketplace) — nie traktujemy jej jak oferty sklepu. */
+  /** Oferta zewnętrznego sprzedawcy (marketplace) — pokazujemy go i nie używamy tej ceny jako odniesienia. */
   marketplace?: boolean;
+  seller?: string;
 }
 
 export interface PricePoint {
@@ -99,6 +100,8 @@ export interface PricePoint {
   /** Omnibus i cena przekreślona z tego pomiaru (gdy sklep je podał). */
   lowest30?: number | null;
   strike?: number | null;
+  /** Zewnętrzny sprzedawca (marketplace), gdy to nie sam sklep. */
+  seller?: string | null;
 }
 
 export interface Alert {

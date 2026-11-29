@@ -44,20 +44,21 @@ export function openDb(path: string) {
   // migracje: nowe kolumny w istniejących bazach (np. z cache GitHub Actions)
   const cols = new Set((db.prepare('PRAGMA table_info(prices)').all() as { name: string }[]).map((c) => c.name));
   if (!cols.has('lowest30')) db.exec('ALTER TABLE prices ADD COLUMN lowest30 REAL');  // Omnibus: najniższa z 30 dni wg sklepu
-  if (!cols.has('strike')) db.exec('ALTER TABLE prices ADD COLUMN strike REAL');  // cena przekreślona wg sklepu
+  if (!cols.has('strike')) db.exec('ALTER TABLE prices ADD COLUMN strike REAL');
+  if (!cols.has('seller')) db.exec('ALTER TABLE prices ADD COLUMN seller TEXT');  // sprzedawca z marketplace (NULL = sam sklep)  // cena przekreślona wg sklepu
   return db;
 }
 export type Db = ReturnType<typeof openDb>;
 
 export function history(db: Db, productId: string): PricePoint[] {
-  const rows = db.prepare('SELECT at, price, available, lowest30, strike FROM prices WHERE product_id = ? ORDER BY at').all(productId) as unknown as
-    { at: string; price: number; available: number | null; lowest30: number | null; strike: number | null }[];
-  return rows.map((r) => ({ at: r.at, price: r.price, available: r.available == null ? null : r.available === 1, lowest30: r.lowest30, strike: r.strike }));
+  const rows = db.prepare('SELECT at, price, available, lowest30, strike, seller FROM prices WHERE product_id = ? ORDER BY at').all(productId) as unknown as
+    { at: string; price: number; available: number | null; lowest30: number | null; strike: number | null; seller: string | null }[];
+  return rows.map((r) => ({ at: r.at, price: r.price, available: r.available == null ? null : r.available === 1, lowest30: r.lowest30, strike: r.strike, seller: r.seller }));
 }
 
 export function savePrice(db: Db, productId: string, offer: Offer, at = new Date().toISOString()) {
-  db.prepare('INSERT OR REPLACE INTO prices (product_id, at, price, currency, available, lowest30, strike) VALUES (?,?,?,?,?,?,?)')
-    .run(productId, at, offer.price, offer.currency, offer.available == null ? null : offer.available ? 1 : 0, offer.lowest30 ?? null, offer.strike ?? null);
+  db.prepare('INSERT OR REPLACE INTO prices (product_id, at, price, currency, available, lowest30, strike, seller) VALUES (?,?,?,?,?,?,?,?)')
+    .run(productId, at, offer.price, offer.currency, offer.available == null ? null : offer.available ? 1 : 0, offer.lowest30 ?? null, offer.strike ?? null, offer.marketplace ? offer.seller ?? 'zewnętrzny sprzedawca' : null);
   db.prepare(`INSERT INTO meta (product_id, title, image, last_error, checked_at) VALUES (?,?,?,NULL,?)
     ON CONFLICT(product_id) DO UPDATE SET title = COALESCE(excluded.title, title), image = COALESCE(excluded.image, image),
     last_error = NULL, checked_at = excluded.checked_at`).run(productId, offer.name ?? null, offer.image ?? null, at);

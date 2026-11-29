@@ -157,7 +157,8 @@ export function dealOf(it: Item, nowMs: number, minHistory = 4): Deal | null {
     const pct = (now.lowest30 - cur) / now.lowest30 * 100;
     if (pct >= 3) reasons.push({ kind: 'omnibus', pct, ref: now.lowest30, label: `najniższa z 30 dni wg ${best.shop}` });
   }
-  const others = it.offers.filter((o) => o !== best && !o.stale && o.now.available !== false && o.now.price > cur);
+  // odniesieniem „taniej niż gdzie indziej” jest tylko oferta samego sklepu (zewnętrzny sprzedawca bywa zawyżony)
+  const others = it.offers.filter((o) => o !== best && !o.stale && o.now.available !== false && o.now.price > cur && !o.now.seller);
   if (others.length) {
     const next = others.reduce((a, b) => (b.now.price < a.now.price ? b : a));
     const pct = (next.now.price - cur) / next.now.price * 100;
@@ -319,7 +320,7 @@ function productRow(it: Item, root: string): string {
   const shops = it.offers.filter((o) => !o.stale).length;
   const sub = [
     shops > 1 ? `<span>${shops} ${shops < 5 ? 'sklepy' : 'sklepów'}${live.length > 1 ? `, do ${zl(Math.max(...live))}` : ''}</span>` : '',
-    `<span>najtaniej: ${esc(it.best.shop)}</span>`,
+    `<span>najtaniej: ${esc(it.best.shop)}${now.seller ? ` (sprzedawca: ${esc(now.seller)})` : ''}</span>`,
     off >= 5 ? `<span class="badge">−${off}%</span>` : '',
     isLowest ? '<span class="badge low">najniższa</span>' : '',
   ].join('');
@@ -399,7 +400,7 @@ function productPage(it: Item, opts: SiteOpts, alerts: StoredAlert[], slugOf: Ma
   const first = it.allPoints.reduce((m, p) => (p.at < m ? p.at : m), now.at);
   const live = it.offers.filter((o) => !o.stale);
   const rows = it.offers.map((o) => `<tr>
-    <td>${shopLink('../', o.shop)}${o === it.best ? ' <span class="badge low">najtaniej</span>' : ''}</td>
+    <td>${shopLink('../', o.shop)}${o.now.seller ? `<br><small class="seller">sprzedawca: ${esc(o.now.seller)}</small>` : ''}${o === it.best ? ' <span class="badge low">najtaniej</span>' : ''}</td>
     <td class="num">${zl(o.now.price)}</td>
     <td>${o.stale ? 'brak danych' : o.now.available === false ? 'niedostępny' : o.now.available ? 'dostępny' : '—'}</td>
     <td>${o.now.lowest30 ? zl(o.now.lowest30) : '–'}</td>

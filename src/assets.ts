@@ -177,6 +177,9 @@ h1 { font-size:clamp(1.9rem, 4.6vw, 2.6rem) }
 .deal { display:grid; grid-template-columns:46px minmax(0,1fr) auto; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cat); border-radius:var(--r); padding:12px 14px }
 .deal.is-gem { background:color-mix(in srgb, var(--warn) 4%, var(--panel)) }
 .deal.filtered { display:none }
+.deal.is-new, .gem.is-new { box-shadow:0 0 0 1px color-mix(in srgb, var(--brand) 55%, transparent) }
+.deal.is-new h3 a::before, .gem.is-new h3 a::before { content:'Nowa'; font-size:.7rem; font-weight:750; color:var(--on-brand); background:var(--brand); border-radius:5px; padding:1px 6px; margin-right:8px; vertical-align:2px }
+.newcount { font-size:.84rem; font-weight:650; color:var(--brand); margin-left:12px }
 .deal h3 { font-family:var(--body); font-size:1rem; font-weight:650; letter-spacing:0; margin:4px 0 6px; line-height:1.3 } .deal h3 a { text-decoration:none } .deal h3 a:hover { text-decoration:underline }
 .drow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0; font-size:.8rem; color:var(--muted) }
 .dside { text-align:right; display:grid; gap:4px; justify-items:end }
@@ -203,6 +206,7 @@ h1 { font-size:clamp(1.9rem, 4.6vw, 2.6rem) }
 .gbar i { position:absolute; inset:0 auto 0 0; width:var(--w); background:linear-gradient(90deg, var(--ok), var(--drop)); border-radius:3px }
 .gdiff { font-weight:750; color:var(--drop); white-space:nowrap }
 @media (max-width:760px) { .gaps li { grid-template-columns:24px minmax(0,1fr) auto; } .gbar, .ghi { display:none } .glo { grid-column:2 } .gdiff { grid-row:1; grid-column:3 } }
+.seller { color:var(--warn); font-size:.78rem }
 .linkbtn { background:none; border:0; padding:0; font:inherit; font-size:.9rem; font-weight:600; color:var(--brand); cursor:pointer }
 .linkbtn:hover { text-decoration:underline }
 .share { margin-top:14px }
@@ -434,6 +438,20 @@ export const APP_JS = `
       sortable.append(...items);
     });
   }
+
+  // nowe okazje od ostatniej wizyty (tylko w tej przeglądarce)
+  const VKEY = 'monitor-cen:wizyta';
+  let lastVisit = null; try { lastVisit = localStorage.getItem(VKEY); } catch {}
+  if (lastVisit) {
+    let n = 0;
+    document.querySelectorAll('.deal[data-since], .gem[data-since]').forEach((el) => {
+      if (el.dataset.since > lastVisit) { el.classList.add('is-new'); n += el.classList.contains('deal') ? 1 : 0; }
+    });
+    const h = document.querySelector('#okazje h2');
+    if (n && h) { const b = document.createElement('span'); b.className = 'newcount'; b.textContent = n + (n === 1 ? ' nowa' : ' nowych') + ' od ostatniej wizyty'; h.after(b); }
+  }
+  // zapisz wizytę dopiero po chwili, żeby odświeżenie strony nie kasowało oznaczeń
+  setTimeout(() => { try { localStorage.setItem(VKEY, new Date().toISOString()); } catch {} }, 8000);
 
   // ostatnio oglądane (tylko w tej przeglądarce)
   const RKEY = 'monitor-cen:ostatnio';

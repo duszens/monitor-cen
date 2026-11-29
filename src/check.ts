@@ -57,8 +57,6 @@ export async function checkAll(db: Db, file: ProductsFile, get: Fetchers, at = (
       try {
         const offer = extractOffer(await get.page(p.url), p.url);
         if (!offer) throw new Error('nie znaleziono ceny (brak danych schema.org na stronie)');
-        // oferta zewnętrznego sprzedawcy (np. marketplace MediaMarkt) — ceny bywają zawyżone, nie porównujemy jej
-        if (offer.marketplace) throw new Error('oferta zewnętrznego sprzedawcy (marketplace) — pominięta');
         pages.push({ i, p, offer });
         netFails = 0;
       } catch (e) {
@@ -77,7 +75,7 @@ export async function checkAll(db: Db, file: ProductsFile, get: Fetchers, at = (
     const prev = history(db, p.id);
     const point = { at: runAt, price: offer.price, available: offer.available };
     savePrice(db, p.id, offer, point.at);
-    console.log(`${p.id}: ${offer.price} ${offer.currency}${offer.available === false ? ' (brak)' : ''} [${offer.source}]${offer.lowest30 ? ` omnibus ${offer.lowest30}` : ''}${offer.strike ? ` było ${offer.strike}` : ''}`);
+    console.log(`${p.id}: ${offer.price} ${offer.currency}${offer.available === false ? ' (brak)' : ''} [${offer.source}]${offer.lowest30 ? ` omnibus ${offer.lowest30}` : ''}${offer.strike ? ` było ${offer.strike}` : ''}${offer.marketplace ? ` sprzedawca: ${offer.seller}` : ''}`);
     const a = strongest(evaluate(p, prev, point, file.rules));
     if (a) candidates.push(a);
   }
