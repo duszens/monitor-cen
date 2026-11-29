@@ -205,6 +205,7 @@ function layout(opts: SiteOpts, root: string, page: { title: string; description
   return `<!doctype html>
 <html lang="pl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121823"><meta name="color-scheme" content="dark">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">` : ''}
